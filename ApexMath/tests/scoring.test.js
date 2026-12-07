@@ -136,7 +136,7 @@ test('option order is a permutation and is stable per seed+index', () => {
 test('room codes round-trip through seeds', () => {
   const seed = seedFromCode('K7M2Q');
   assert.equal(seed, seedFromCode('k7m2q'));
-  assert.equal(codeFromSeed(seed).length, 5);
+  assert.equal(codeFromSeed(seed).length, 6);
 });
 
 test('replay links round-trip and reject junk', () => {

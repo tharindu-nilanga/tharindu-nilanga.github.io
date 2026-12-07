@@ -1,52 +1,40 @@
-/** Solo drill flow. No timers by default; scoring uses the same pure functions as duels. */
-import { h, clear, optionCard, rich, tex } from './ui.js';
-import { renderAutopsy } from './feedback.js';
+/** Solo drill: select → lock in → verdict → next (§7.2). */
+import { h, clear, optionCard, tex, rich, steps, chip, eyebrow, fmt } from './ui.js';
 import { questionScore, nextStreak, displayScore, accuracy, levelConfig } from '../shared/scoring.js';
 import { presentQuestion } from './bank.js';
 import { recordAnswer } from './storage.js';
 import { play, primeAudio } from './audio.js';
+import { autopsyText } from '../shared/errorKinds.js';
 
 export function runDrill({ root, records, level, count, seed, onFinish }) {
   const cfg = levelConfig(level);
   const questions = records.slice(0, count).map((rec, i) => presentQuestion(rec, seed, i));
 
   let index = 0;
-  let pick = null;
+  let selected = null;
+  let committed = false;
   let streak = 0;
+  let maxStreak = 0;
   let raw = 0;
-  let answered = false;
-
+  let startedAt = Date.now();
   const results = [];
 
-  const shell = h('div', { class: 'drill-shell' });
+  const shell = h('div', { class: 'stack' });
   const head = h('div');
   const body = h('div');
-  const foot = h('div');
-  shell.append(head, body, foot);
+  const bar = h('div', { class: 'commit-bar' });
+  shell.append(head, body, bar);
   clear(root).appendChild(shell);
+  root.classList.add('play');
 
-  function current() {
-    return questions[index];
-  }
+  const current = () => questions[index];
 
   function renderHead() {
-    clear(head).appendChild(
-      h('div', { class: 'section-head', style: 'margin-top:0' },
-        h('h2', {}, `Level ${level} · ${cfg.name}`),
-        h('span', { class: 'hint num' }, `${index + 1} / ${questions.length}`)
-      )
-    );
+    clear(head);
     head.appendChild(
-      h('div', { class: 'match-bar' },
-        h('div', { class: 'match-side' },
-          h('span', { class: 'match-name' }, 'score'),
-          h('span', { class: 'match-score num' }, String(displayScore(raw)))
-        ),
-        h('div', { class: 'match-round' }, 'drill'),
-        h('div', { class: 'match-side right' },
-          h('span', { class: 'match-score num' }, String(Math.max(0, questions.length - index - 1))),
-          h('span', { class: 'match-name' }, 'left')
-        )
+      h('div', { class: 'round-eyebrow', style: 'margin-top:0' },
+        eyebrow(`L${level} · ${cfg.name}`),
+        eyebrow(`question ${index + 1} / ${questions.length}`)
       )
     );
   }
@@ -56,80 +44,130 @@ export function runDrill({ root, records, level, count, seed, onFinish }) {
     renderHead();
     clear(body);
 
-    const card = h('div', { class: 'q-card' },
-      h('div', { class: 'q-meta' },
-        h('span', { class: 'chip chip-quiet' }, q.subtopic || 'trigonometry'),
-        h('span', { class: 'chip chip-quiet num' }, `${cfg.basePoints} pts`)
-      ),
-      h('div', { class: 'q-prompt' })
+    body.appendChild(
+      h('div', { class: 'q-card' },
+        h('div', { class: 'q-sub' }, eyebrow(String(q.subtopic || 'trigonometry').replace(/-/g, ' '))),
+        h('div', { class: 'q-prompt ruled' }, h('p', {}, rich(q.prompt)))
+      )
     );
-    card.querySelector('.q-prompt').appendChild(h('p', {}, rich(q.prompt)));
-    body.appendChild(card);
 
     const grid = h('div', { class: 'options' });
     q.options.forEach((expr, i) => {
-      const btn = optionCard({
-        index: i,
-        expr,
-        disabled: answered,
-        state: answered ? (i === q.correctIndex ? 'correct' : i === pick ? 'wrong' : 'dim') : null,
-        onPick: choose,
-      });
-      grid.appendChild(btn);
+      let state = 'idle';
+      if (committed) {
+        if (i === q.correctIndex) state = 'correct';
+        else if (i === selected) state = 'wrong';
+        else state = 'dimmed';
+      } else if (i === selected) {
+        state = 'selected';
+      }
+      grid.appendChild(optionCard({ index: i, expr, state, disabled: committed, onPick: choose }));
     });
     body.appendChild(grid);
 
-    if (answered) {
-      body.appendChild(renderAutopsy(q, pick));
-      clear(foot).appendChild(
-        h('div', { class: 'actions' },
-          h('button', { class: 'btn-primary', onclick: next },
-            index + 1 >= questions.length ? 'See results ▸' : 'Next question ▸')
+    if (committed) body.appendChild(verdictBlock(q));
+    renderBar();
+  }
+
+  function verdictBlock(q) {
+    const correct = selected === q.correctIndex;
+    const wrap = h('div', { class: 'verdict' });
+
+    wrap.appendChild(
+      h('div', { class: 'result-row' },
+        h('span', { class: 'pick' }, `your pick · ${'ABCD'[selected]}`),
+        h('span', { class: 'result-word ' + (correct ? 'hit' : 'miss') }, correct ? 'Hit' : 'Miss')
+      )
+    );
+
+    if (!correct) {
+      const meta = (q.distractors || {})[String(selected)] || {};
+      wrap.appendChild(
+        h('div', { class: 'why' },
+          h('div', { class: 'why-head' }, `why ${'ABCD'[selected]} was wrong`),
+          h('div', { class: 'why-body' }, autopsyText(meta.kind || 'unknown', meta.note))
         )
       );
-    } else {
-      clear(foot).appendChild(
-        h('div', { class: 'actions' }, h('span', { class: 'hint' }, 'Press 1–4 to answer'))
+    }
+
+    const lines = q.working && q.working.length ? q.working : (q.explanation ? [q.explanation] : []);
+    if (lines.length) {
+      wrap.appendChild(h('div', { class: 'working' },
+        h('div', { class: 'working-head' }, 'working'),
+        steps(lines)
+      ));
+    }
+    return wrap;
+  }
+
+  function renderBar() {
+    clear(bar);
+    if (!committed) {
+      bar.append(
+        h('button', {
+          class: 'btn btn-primary',
+          disabled: selected == null,
+          onclick: commit,
+        }, selected == null ? 'Pick an answer' : 'Lock in'),
+        h('p', { class: 'microcopy' }, 'A miss costs a hit. One shot, no changes.')
       );
+    } else {
+      bar.append(h('button', { class: 'btn btn-primary', onclick: next },
+        index + 1 >= questions.length ? 'See results' : 'Next question'));
     }
   }
 
   function choose(i) {
-    if (answered) return;
+    if (committed) return;
     primeAudio();
-    const q = current();
-    answered = true;
-    pick = i;
+    selected = i;
+    play('select');
+    render();
+  }
 
-    const correct = i === q.correctIndex;
+  function commit() {
+    if (committed || selected == null) return;
+    const q = current();
+    committed = true;
+    play('commit');
+
+    const correct = selected === q.correctIndex;
     streak = nextStreak(streak, correct);
+    maxStreak = Math.max(maxStreak, streak);
     const delta = questionScore({ basePoints: cfg.basePoints, timeLeftMs: 0, timeLimitMs: 0, streak, correct });
     raw += delta;
-
     recordAnswer(correct, streak);
-    results.push({ index, correct, pick: i, delta });
-    play(correct ? 'correct' : 'wrong');
+
+    results.push({
+      index, correct, pick: selected, delta,
+      ms: Date.now() - startedAt,
+      prompt: q.prompt, options: q.options, correctIndex: q.correctIndex,
+      working: q.working, explanation: q.explanation,
+      distractors: q.distractors, subtopic: q.subtopic,
+    });
+
+    setTimeout(() => play(correct ? 'correct' : 'wrong'), 40);
     render();
   }
 
   function next() {
-    if (!answered) return;
+    if (!committed) return;
     index += 1;
     if (index >= questions.length) {
       const correct = results.filter((r) => r.correct).length;
+      const totalMs = results.reduce((s, r) => s + r.ms, 0);
       onFinish({
-        questions,
-        results,
-        raw,
-        accuracy: accuracy(correct, questions.length),
-        correct,
+        questions, results, level, raw, correct,
         total: questions.length,
-        level,
+        accuracy: accuracy(correct, questions.length),
+        streak: maxStreak,
+        avgMs: totalMs / Math.max(1, questions.length),
       });
       return;
     }
-    answered = false;
-    pick = null;
+    committed = false;
+    selected = null;
+    startedAt = Date.now();
     render();
   }
 
@@ -137,13 +175,15 @@ export function runDrill({ root, records, level, count, seed, onFinish }) {
 
   return {
     onKey(key) {
-      if (answered) {
-        if (key === 'Enter' || key === ' ') next();
-        return;
+      const k = key.toLowerCase();
+      if (!committed) {
+        if (['1', '2', '3', '4'].includes(k)) choose(Number(k) - 1);
+        else if (['a', 'b', 'c', 'd'].includes(k)) choose('abcd'.indexOf(k));
+        else if (k === 'enter' || k === ' ') commit();
+      } else if (k === 'enter' || k === ' ') {
+        next();
       }
-      if (['1', '2', '3', '4'].includes(key)) choose(Number(key) - 1);
-      else if (['a', 'b', 'c', 'd'].includes(key.toLowerCase())) choose('abcd'.indexOf(key.toLowerCase()));
     },
-    destroy() {},
+    destroy() { root.classList.remove('play'); },
   };
 }

@@ -49,7 +49,7 @@ The answer key lives in a file anyone can open. **Answer secrecy is impossible, 
 - Affects stats and streaks. **Never rating.**
 
 ### Duels — Live (peer-to-peer)
-- Create a room → 6-character code → opponent joins → both READY → match runs over a WebRTC data channel.
+- Create a room → **6-character code** (ambiguity-free alphabet, no I/L/O) → opponent joins → both READY → match runs over a WebRTC data channel.
 - Both players see the identical question at the same instant with identical option ordering.
 - Lockstep rounds (§3), live tug-of-war, momentum callouts, post-match breakdown, one-tap rematch.
 - **Rating:** zero-sum Elo, exchanged at match start and written to each player's own localStorage (§6). **Single-band rooms only** — a mixed room is casual and unrated.
@@ -232,6 +232,8 @@ Some errors are contextual — "you used the QI cosine, but θ is in QII" can't 
 ---
 
 ## 7. UI Styles & UX Guidelines
+
+> **Visual authority lives in `DESIGN.md`** (UI/UX Design System **v2 “Pencil & Graphite”**, which supersedes v1 entirely). This section only states the invariants the engine depends on: the three-channel rule, the maths typography floor, and the colour-doesn't-imply-correctness rule. Where the two documents disagree, §20 records which won.
 
 - **Aesthetic:** dark-first, crisp 1px borders, generous spacing, high-contrast math. One accent (teal/cyan or emerald). Semantic: emerald = correct/positive, crimson = wrong/negative, amber = streak/clutch/high rank.
 - **Math rendering:** KaTeX, **vendored** in `vendor/katex/` (MIT, so shipping it is fine) — works offline, no CDN uptime dependency. Prompts use `$...$`; options render as KaTeX (`-\dfrac{17}{25}` beats `-17/25`).
@@ -605,3 +607,39 @@ Settled. These are the numbers to build against; they live in `shared/balance.js
 | 4 | Level band | **Single by default, Mixed optional and unrated** | Single band keeps both players on matched depth and time budget, which is what makes the Elo mean anything. Mixed is a casual toggle for friends who want breadth. |
 
 **Build rule that follows from #1 and #3:** the penalty is applied to the raw score *before* any clamp, and the winner is decided on raw. If `Math.max(0, …)` ever appears in a scoring function rather than in a render function, that's a bug.
+
+---
+
+## 21. Design System — Conflicts and Resolutions
+
+`DESIGN.md` is the visual authority. Merging it with this spec surfaced eight conflicts; each is resolved here so no later pass re-litigates it.
+
+| # | Conflict | Resolution |
+|---|---|---|
+| 1 | `DESIGN.md` §7.6/§8.7 show *"locked at 0:38"* on your own presence strip, but §8.8 of the same document says solve times appear **only** on the match report — and §3.1 here forbids solve times mid-match. The design contradicts itself. | **Hide the timestamp.** Midi-round copy is `locked · opponent still working`. The report keeps solve times. Integrity rule wins over a nice detail. |
+| 2 | Room code: this spec and `seed.js` used **5 characters** from a 32-symbol alphabet that includes `L`; `DESIGN.md` §7.10 requires **6 characters** from a 31-symbol alphabet excluding `I`, `L`, `O`. | **6 characters, 31 symbols.** `seed.js` now encodes base-31 (`codeFromSeed` no longer bit-slices), and the contract documents it. |
+| 3 | §7 keyboard says `1–4` select, `Enter` commit — but the built v1 committed on click, making every option a one-tap decision. | **Two-step commit.** Selection is reversible until `Enter`/`Lock in` (§7.2 of the design). `duel.select()` is the highlight, `duel.commit()` is the lock. |
+| 4 | Tug-of-war scale: this spec sizes the marker by share of total score; `DESIGN.md` §7.5 wants `½ + Δ/(2·cap)` clamped to 4–96 %, with `cap = 3 × basePoints`. | **Design formula adopted.** While implementing it a real bug surfaced: the delta was computed from **raw** scores while the chips showed **display** (floored) scores, so a chip pair of `0 — 174` read "324 behind". Delta and marker now derive from display scores; the true raw value appears as a `raw −150` micro-label. |
+| 5 | §7 allows one accent plus emerald/crimson/amber; the design adds `--bone` (warm chalk) for the opponent — five semantic colours. | **Accepted as-is.** Red/green for the two sides would imply right/wrong, which §3.1 forbids; chalk vs cyan is colour-blind safe and neutral. The "one accent" rule is amended to "one accent plus three verdicts and one neutral opponent". |
+| 6 | The theme chosen last round (**Ink**) was true black `#000`; `DESIGN.md` §3.1 says "never pure black, never grey-neutral" → `#0A0E14`. | **Design wins.** Ink is retired; Night is blue-black. A **Paper** light theme ships alongside it (design §3.3), switchable in Settings and defaulting to `prefers-color-scheme`. |
+| 7 | Momentum callout priority: §15 fixes `COMEBACK > CLEAN SWEEP > CLUTCH > LEAD TAKEN > STREAK`, but never orders `PHOTO FINISH` or `BROKEN`; the design's table implies a different order. | **Implemented order:** comeback → clean sweep → clutch → photo finish → lead taken → lead lost → streak → broken. `PHOTO FINISH` ranks above a mere lead change because it can only fire on the final round. |
+| 8 | `DESIGN.md` §8.2 asks for a *Timed* toggle in drill setup; §2 of this spec says drills are untimed by default. | **Untimed only for now.** The toggle is not built; drills score at `1.0×` with `speedBonus = 0`. Recorded here so the gap is deliberate, not forgotten. |
+
+### Gaps this merge did not close
+
+- **Gauntlet and Ghost race** (§18) are specified and designed (§8.10) but not built — their tiles are present and disabled.
+- **Match-report sparkline** (§8.8) and the **connection-ladder rungs** beyond direct/replay are unchanged from the simpler implementation.
+- **Per-level rating** remains a single Elo; the design's rank badges render the tier, not a per-level ladder.
+
+### Design system v2 — what changed on top of §21
+
+| v1 decision | v2 | Note |
+|---|---|---|
+| Navy + cyan, chamfered cards | **Warm charcoal + paper cream + pencil yellow**, plain rounded rectangles | "No weird shapes, no blue." Chamfer, mask-path borders and the cyan accent are gone; `--pencil #FFC83D` is the only brand colour. |
+| Opponent in `--bone` chalk | Opponent in **graphite grey** | Same reasoning (never implies right/wrong), warmer palette. |
+| Home is a menu | Home is **your standing**: rank crest + XP bar, daily set with countdown, five-level staircase | Progression is visible before you play anything. |
+| Ruled paper was a v1 note | **Built**: 32 px rules that the prompt's line-height lands on, plus a 1 px red margin rule | The rules now sit on the prompt element, not the card, or they drift out of alignment with the maths. |
+| Verdict as colour blocks | Verdict as **pen marks**: a green circle around the right option drawn in 280 ms, a red strike through yours | `stroke-dashoffset` on a hand-drawn path; static under reduced motion. |
+| Timer as a bar | Timer as a **pencil** that shortens, with a graphite tip riding the leading edge | Same colour thresholds for both players, so nothing leaks. |
+
+Still not built from v2: mastery stamps (§8.3), first-run guide (§9.1), mastery map (§9.2), rivalry records (§8.4), gauntlet and ghost race (§7.8), match-report sparkline.

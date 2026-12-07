@@ -1,135 +1,258 @@
-/* Ink — true black, hairlines, oversized numerals. Every colour here, nowhere else. */
-:root {
-  --bg: #000000;
-  --panel: #050505;
-  --panel-2: #0b0b0b;
-  --panel-3: #101010;
-  --line: #191919;
-  --line-2: #2b2b2b;
+/* ============================================================================
+   ApexMath — "Pencil & Graphite"
+   Tokens from UI/UX Design System v2 §14. No blue. Ever.
+   ========================================================================== */
 
-  --text: #f2f2f2;
-  --dim: #8f8f8f;
-  --faint: #5a5a5a;
-  --ghost: #3a3a3a;
-
-  --accent: #ffffff;
-  --accent-ink: #000000;
-
-  --good: #3ecf8e;
-  --bad: #ff5f5f;
-  --warn: #f0b429;
-  --good-bg: rgba(62, 207, 142, 0.07);
-  --bad-bg: rgba(255, 95, 95, 0.07);
-  --warn-bg: rgba(240, 180, 41, 0.08);
-  --good-line: rgba(62, 207, 142, 0.38);
-  --bad-line: rgba(255, 95, 95, 0.38);
-  --warn-line: rgba(240, 180, 41, 0.38);
-
-  --radius: 8px;
-  --radius-lg: 10px;
-
-  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-
-  --maxw: 880px;
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800; font-display: swap; font-style: normal;
 }
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700; font-display: swap; font-style: normal;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800; font-display: swap; font-style: normal;
+}
+
+:root {
+  color-scheme: dark;
+
+  --bg: #171512;
+  --surface: #1f1c17;
+  --surface-2: #28241e;
+  --line: #38332a;
+  --line-2: #5a5346;
+
+  --text: #f3ede0;
+  --text-2: #b9b1a1;
+  --text-3: #9a9282;
+
+  --pencil: #ffc83d;
+  --ink-on-pencil: #171512;
+  --pencil-text: #ffc83d;
+
+  --green: #2e9e6b;
+  --red: #e2452f;
+  --red-text: #ff6b55;
+  --graphite: #8c8579;
+
+  --pencil-wash: rgba(255, 200, 61, .10);
+  --green-wash: rgba(46, 158, 107, .12);
+  --red-wash: rgba(226, 69, 47, .10);
+
+  --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-num: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --m-prompt: 1.14em; --m-option: 1.45em; --m-working: 1.1em; --m-lh: 2.2; --m-scale: 1;
+
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-full: 999px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --d-fast: 150ms; --d-base: 240ms; --d-roll: 400ms; --d-callout: 600ms; --d-flash: 2500ms;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, .45);
+
+  --rank-initiate: #9a9282;
+  --rank-apprentice: #d9c9a3;
+  --rank-solver: #ffc83d;
+  --rank-tactician: #f29e4c;
+  --rank-master: #f3ede0;
+  --rank-apex: #ffe9a8;
+}
+
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f3ede0;
+  --surface: #fbf8f0;
+  --surface-2: #ffffff;
+  --line: #ddd5c4;
+  --line-2: #b9af9a;
+
+  --text: #171512;
+  --text-2: #4a443a;
+  --text-3: #6b6355;
+
+  --pencil: #ffc83d;
+  --ink-on-pencil: #171512;
+  --pencil-text: #8a5a00;
+
+  --green: #1f7a50;
+  --red: #b8321f;
+  --red-text: #b8321f;
+  --graphite: #6e675b;
+
+  --pencil-wash: rgba(255, 200, 61, .22);
+  --green-wash: rgba(31, 122, 80, .10);
+  --red-wash: rgba(184, 50, 31, .08);
+
+  --shadow-float: 0 12px 32px rgba(23, 21, 18, .14);
+
+  --rank-initiate: #6e675b;
+  --rank-apprentice: #8a7a52;
+  --rank-solver: #8a5a00;
+  --rank-tactician: #a2611f;
+  --rank-master: #171512;
+  --rank-apex: #8a5a00;
+}
+
+/* ---------- base ---------- */
 
 * { box-sizing: border-box; }
 
-html, body { margin: 0; padding: 0; min-height: 100%; }
-
-body {
+html {
+  font-family: var(--font-ui);
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font);
-  font-size: 15.5px;
-  line-height: 1.55;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--bg);
+  font-size: 1rem; line-height: 1.5;
+  display: flex; flex-direction: column;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-a { color: var(--text); text-decoration: none; }
-a:hover { color: #fff; }
+a { color: var(--pencil-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
-h1, h2, h3 { margin: 0 0 .35em; line-height: 1.15; letter-spacing: -0.025em; font-weight: 600; }
-h1 { font-size: clamp(1.7rem, 4.4vw, 2.5rem); letter-spacing: -0.035em; }
-h2 { font-size: 1.06rem; letter-spacing: -0.015em; }
-p { margin: 0 0 .85em; color: var(--dim); }
+h1, h2, h3 {
+  margin: 0 0 .35em; line-height: 1.12;
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -.025em;
+}
+p { margin: 0 0 .8em; color: var(--text-2); }
 
-.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 
-/* ---------- buttons ---------- */
+.i { width: 24px; height: 24px; display: inline-block; vertical-align: middle; flex: none; }
+.i-sm { width: 18px; height: 18px; }
+.i-xs { width: 14px; height: 14px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* the two textures (§4) — never behind maths except the ruled card */
+.paper-grid {
+  background-image:
+    linear-gradient(rgba(243, 237, 224, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 237, 224, .07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+:root[data-theme="paper"] .paper-grid {
+  background-image:
+    linear-gradient(rgba(23, 21, 18, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 21, 18, .07) 1px, transparent 1px);
+}
+
+.ruled {
+  background-image: repeating-linear-gradient(
+    transparent 0, transparent 31px,
+    rgba(243, 237, 224, .09) 31px, rgba(243, 237, 224, .09) 32px
+  );
+}
+:root[data-theme="paper"] .ruled {
+  background-image: repeating-linear-gradient(
+    transparent 0, transparent 31px,
+    rgba(23, 21, 18, .10) 31px, rgba(23, 21, 18, .10) 32px
+  );
+}
+
+/* ---------- buttons (§6.1) ---------- */
 
 button, .btn {
   font: inherit;
-  font-size: .9rem;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  color: var(--text);
-  background: var(--panel-2);
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--font-ui);
+  font-size: .9375rem; font-weight: 600; letter-spacing: -.005em;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 52px; padding: 0 var(--s-5);
+  border-radius: var(--r-md);
   border: 1px solid var(--line-2);
-  border-radius: var(--radius);
-  padding: .58em 1em;
+  background: transparent;
+  color: var(--text);
   cursor: pointer;
-  transition: background .12s ease, border-color .12s ease, color .12s ease;
+  transition: background var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out), color var(--d-fast);
   -webkit-tap-highlight-color: transparent;
 }
-button:hover:not(:disabled), .btn:hover { background: #151515; border-color: #3a3a3a; }
+button:hover:not(:disabled), .btn:hover { background: var(--surface); border-color: var(--text-3); }
+button:active:not(:disabled) { transform: translateY(1px); }
 button:disabled { opacity: .38; cursor: not-allowed; }
-button:focus-visible, a:focus-visible, .option:focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: 2px;
-}
+/* compact controls opt out of the 52px button floor */
+.chip-btn, .rating-chip, .streak-chip, .seg button { min-height: 0; }
+.btn-primary:disabled { background: var(--surface-2); border-color: var(--line); color: var(--text-3); opacity: 1; }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
+  background: var(--pencil);
+  color: var(--ink-on-pencil);
+  border-color: var(--pencil);
+  font-weight: 700;
 }
-.btn-primary:hover:not(:disabled) { background: #e4e4e4; border-color: #e4e4e4; }
+.btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--pencil) 90%, white); border-color: transparent; }
 
-.btn-ghost { background: transparent; border-color: var(--line); color: var(--dim); }
-.btn-ghost:hover:not(:disabled) { color: var(--text); background: var(--panel); border-color: var(--line-2); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--text-2); min-height: 44px; padding: 0 var(--s-3); }
+.btn-ghost:hover:not(:disabled) { color: var(--text); background: var(--surface); border-color: transparent; }
 
-.icon-btn {
-  padding: .35em .5em;
-  background: transparent;
-  border-color: var(--line);
-  color: var(--faint);
-  line-height: 1;
+.btn-danger { background: var(--red-wash); border-color: var(--red); color: var(--red-text); }
+.btn-sm { min-height: 44px; font-size: .875rem; }
+
+.i-btn {
+  min-height: 44px; min-width: 44px; padding: 0 var(--s-2);
+  background: transparent; border-color: transparent; color: var(--text-2);
 }
-.icon-btn:hover { color: var(--text); border-color: var(--line-2); }
+.i-btn:hover:not(:disabled) { background: var(--surface); border-color: var(--line); color: var(--text); }
 
-/* ---------- chips ---------- */
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--pencil); outline-offset: 2px;
+}
+.btn-primary:focus-visible { outline-color: var(--text); }
+
+/* ---------- chips (§6.12) ---------- */
 
 .chip {
-  display: inline-flex;
-  align-items: center;
-  gap: .3em;
-  padding: .2em .55em;
-  border-radius: 5px;
-  border: 1px solid var(--line-2);
-  background: var(--panel-2);
-  font-size: .74rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .01em;
-  color: var(--dim);
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 10px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-num);
+  font-size: .6875rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  white-space: nowrap;
 }
-.chip-quiet { color: var(--faint); border-color: var(--line); background: transparent; }
-.chip-good { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
-.chip-bad { color: var(--bad); border-color: var(--bad-line); background: var(--bad-bg); }
-.chip-warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
+.chip-quiet { color: var(--text-3); }
+.chip-pencil { border-color: var(--pencil); color: var(--pencil-text); }
+.chip-good { border-color: var(--green); color: var(--green); background: var(--green-wash); }
+.chip-bad { border-color: var(--red); color: var(--red-text); background: var(--red-wash); }
+.chip-warn { border-color: var(--pencil); color: var(--pencil-text); background: var(--pencil-wash); }
 
-/* ---------- katex ---------- */
+.kbd {
+  font-family: var(--font-num); font-size: 11px; line-height: 1;
+  padding: 3px 5px; border-radius: 4px;
+  background: transparent; color: var(--text-3);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
 
-.katex { font-size: 1.02em; color: var(--text); }
-.katex-display { margin: .4em 0; }
+/* ---------- maths ---------- */
+
+.katex { font-size: calc(1em * var(--m-scale)); color: var(--text); }
+.katex-display { margin: .3em 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+:root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before, :root[data-motion="reduced"] *::after {
+  animation-duration: .01ms !important; transition-duration: .01ms !important;
 }

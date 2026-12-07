@@ -1,33 +1,140 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ApexMath — competitive trigonometry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ApexMath — Think on paper. Win on the clock.</title>
 <meta name="description" content="Serious multi-line trigonometry, solved on paper, committed under a clock.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232dd4bf'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%2304211e'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#171512">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23171512'/%3E%3Cg stroke='%23FFC83D' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath d='M6 19V8'/%3E%3Cpath d='M6 19h13'/%3E%3Cpath d='M6 8a13 13 0 0113 11'/%3E%3C/g%3E%3Ccircle cx='6' cy='19' r='2' fill='%23FFC83D'/%3E%3C/svg%3E">
+
+<link rel="preload" href="./assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./vendor/katex/katex.min.css">
 <link rel="stylesheet" href="./css/theme.css">
 <link rel="stylesheet" href="./css/layout.css">
+
+<script>
+  /* paint the right theme before first frame — no flash (§3.3) */
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem('apexmath.settings.v1') || '{}');
+      var t = s.theme || 'system';
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = (t === 'system' ? (dark ? 'graphite' : 'paper') : t);
+      var scale = { s: .9, m: 1, l: 1.15, xl: 1.3 }[s.textSize || 'm'];
+      if (scale) document.documentElement.style.setProperty('--m-scale', scale);
+      if (s.reducedMotion === 'on') document.documentElement.dataset.motion = 'reduced';
+    } catch (e) { /* first visit */ }
+  })();
+</script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" data-nav="home">
-      <span class="brand-mark">∑</span>
-      <span class="brand-text">Apex<span class="brand-accent">Math</span></span>
+    <a class="brand" href="#" data-nav="home" aria-label="ApexMath home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V7.5"/><path d="M5 7.5a13 13 0 0113 12.5"/><circle cx="5" cy="20" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+      <span class="brand-text">ApexMath</span>
     </a>
     <div class="topbar-right">
-      <span class="chip num" id="rating-chip" title="Your rating">1000</span>
-      <span class="chip chip-quiet" id="tier-chip">Initiate</span>
-      <button class="icon-btn" id="mute-btn" aria-label="Toggle sound" title="Toggle sound (M)">♪</button>
+      <span class="streak-chip" id="streak-chip"></span>
+      <button class="rating-chip" id="rating-chip" aria-label="Rating and milestones">
+        <span class="num">1,000</span>
+        <span class="tier">Initiate</span>
+      </button>
+      <button class="i-btn" id="settings-btn" aria-label="Settings">
+        <svg class="i i-sm" aria-hidden="true"><use href="#settings"/></svg>
+      </button>
     </div>
   </header>
 
   <main id="app" class="app" aria-live="polite"></main>
 
   <footer class="footer">
-    <span>Solve on paper. Commit once. A miss costs a hit.</span>
+    <span>Think on paper. Win on the clock.</span>
   </footer>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="drill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 19h16"/><path d="M7 19V9l5-5 5 5v10"/><path d="M10 19v-4h4v4"/>
+  </symbol>
+  <symbol id="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/>
+  </symbol>
+  <symbol id="duel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l6 6"/><path d="M4 9V4h5"/><path d="M19 19l-6-6"/><path d="M20 15v5h-5"/>
+  </symbol>
+  <symbol id="bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M12 4v4"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M9.5 16.5h5"/>
+  </symbol>
+  <symbol id="daily" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9h16"/><path d="M8 3v4M16 3v4"/><path d="M9 13h2M13 13h2M9 16.5h2"/>
+  </symbol>
+  <symbol id="gauntlet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 18l4-6 3 3 4-8 5 11"/>
+  </symbol>
+  <symbol id="ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 19V10a6 6 0 1112 0v9l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 19z"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="10" r="1"/>
+  </symbol>
+  <symbol id="rematch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 11a8 8 0 10-2.3 6.3"/><path d="M20 5v6h-6"/>
+  </symbol>
+  <symbol id="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0012.5 3H6a2 2 0 00-2 2v6.5A2.5 2.5 0 006.5 14"/>
+  </symbol>
+  <symbol id="link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 13a4 4 0 005.7 0l2.3-2.3a4 4 0 00-5.7-5.7L11 6.3"/><path d="M14 11a4 4 0 00-5.7 0L6 13.3a4 4 0 005.7 5.7l1.3-1.3"/>
+  </symbol>
+  <symbol id="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M16 9a4 4 0 010 6"/><path d="M18.5 6.5a7.5 7.5 0 010 11"/>
+  </symbol>
+  <symbol id="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M16 10l4 4M20 10l-4 4"/>
+  </symbol>
+  <symbol id="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="9.5" cy="17" r="2.4"/>
+  </symbol>
+  <symbol id="flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 21V4"/><path d="M6 5h11l-2 3.5L17 12H6"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12.5l4.5 4.5L19 7"/>
+  </symbol>
+  <symbol id="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+  <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>
+  </symbol>
+  <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
+  </symbol>
+  <symbol id="trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 4h8v5a4 4 0 01-8 0V4z"/><path d="M8 5H5.5v1.5A3.5 3.5 0 009 10"/><path d="M16 5h2.5v1.5A3.5 3.5 0 0115 10"/><path d="M12 13v4M8.5 20h7"/>
+  </symbol>
+  <symbol id="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 6l6 6-6 6"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 7l10 10M17 7L7 17"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 5.5l10 6.5-10 6.5v-13z"/>
+  </symbol>
+  <symbol id="back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 6l-6 6 6 6"/>
+  </symbol>
+  <symbol id="apex" viewBox="0 0 24 24">
+    <!-- the Apex Angle: right triangle, hypotenuse swept as an arc, filled vertex -->
+    <path d="M3 21V6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+    <path d="M3 21h15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+    <path d="M3 6a15 15 0 0115 15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+    <circle cx="3" cy="21" r="2.4" fill="currentColor"/>
+  </symbol>
+</svg>
+
+  <div class="callout-layer" id="callout-layer" aria-live="polite"></div>
+  <div id="overlay-root"></div>
 
   <script src="./vendor/katex/katex.min.js"></script>
   <script type="module" src="./js/app.js"></script>

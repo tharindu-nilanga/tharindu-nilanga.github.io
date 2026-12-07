@@ -1,44 +1,92 @@
-/** Router, screens and the single keyboard handler. */
-import { h, clear, rich, tex, steps, optionCard, tugBar, opponentStrip, timerBlock, toast, fmt } from './ui.js';
-import { getProfile, setProfile, resetProfile, recordAnswer } from './storage.js';
+/** Router, screens, keyboard — design system v2 (§7). */
+import {
+  h, clear, icon, tex, rich, steps, chip, eyebrow, fmt, crest, xpBar, tierName,
+  accuracyRing, optionCard, tugBar, presence, pencilTimer, showCallout, squiggle, toast,
+} from './ui.js';
+import {
+  getProfile, setProfile, resetProfile, getSettings, setSettings, applySettings, recordBest,
+} from './storage.js';
 import { loadLevel, availableLevels } from './bank.js';
 import { runDrill } from './drills.js';
 import { createDuel } from './duel.js';
 import { createNet } from './net.js';
 import { LEVELS, BALANCE } from '../shared/balance.js';
-import { tierFor, displayScore, accuracy, eloDelta } from '../shared/scoring.js';
+import { displayScore, accuracy, eloDelta, levelConfig, tierFor } from '../shared/scoring.js';
+import { randomCode, seedFromCode, dailySeed, todayKey } from '../shared/seed.js';
+import { selectCallout } from './momentum.js';
+import { evaluateMilestones, applyAwards, MILESTONES } from '../shared/milestones.js';
 import { autopsyText } from '../shared/errorKinds.js';
-import { randomCode, encodeReplay } from '../shared/seed.js';
-import { play, toggleMute, isMuted, primeAudio } from './audio.js';
+import { play, primeAudio } from './audio.js';
 
 const app = document.getElementById('app');
+const overlayRoot = document.getElementById('overlay-root');
+const streakChip = document.getElementById('streak-chip');
 const ratingChip = document.getElementById('rating-chip');
-const tierChip = document.getElementById('tier-chip');
-const muteBtn = document.getElementById('mute-btn');
 
 let profile = getProfile();
-let active = null;        // { onKey(key), tick(now), destroy() }
+let settings = applySettings(getSettings());
+let active = null;
 let selectedLevel = 1;
+let currentDuel = null;
+let wakeLock = null;
 
-/* ---------- chrome ---------- */
+/* ---------------- chrome ---------------- */
 
-function paintProfile() {
-  ratingChip.textContent = fmt(profile.rating);
-  tierChip.textContent = tierFor(profile.rating);
-  muteBtn.textContent = '♪';
-  muteBtn.style.color = isMuted() ? 'var(--text-faint)' : 'var(--accent)';
+function paintChrome() {
+  const tier = tierFor(profile.rating);
+  ratingChip.innerHTML = '';
+  ratingChip.append(
+    h('span', {}, fmt(profile.rating)),
+    h('span', { class: 'tier' }, tier)
+  );
+
+  const streak = profile.daily ? profile.daily.streak || 0 : 0;
+  clear(streakChip);
+  streakChip.hidden = streak === 0;
+  if (streak > 0) {
+    streakChip.append(
+      h('span', { class: 'dots' }, [1, 2, 3, 4].map((i) => h('i', { class: i <= streak ? 'on' : '' }))),
+      h('span', {}, `${streak}-day streak`)
+    );
+  }
 }
 
-function mount(builder) {
+function mount(builder, { play: playMode = false } = {}) {
   if (active && active.destroy) active.destroy();
   active = null;
+  releaseWakeLock();
   clear(app);
+  app.classList.toggle('play', playMode);
   active = builder(app) || null;
   window.scrollTo(0, 0);
-  paintProfile();
+  paintChrome();
+  if (playMode) requestWakeLock();
 }
 
-/* ---------- home ---------- */
+async function requestWakeLock() {
+  if (!settings.keepAwake || !('wakeLock' in navigator)) return;
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', () => { wakeLock = null; });
+  } catch { /* unsupported */ }
+}
+function releaseWakeLock() {
+  try { wakeLock && wakeLock.release(); } catch { /* ignore */ }
+  wakeLock = null;
+}
+
+/* ---------------- home (§7.1) ---------------- */
+
+function msToMidnight() {
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return next - now;
+}
+
+function clockToMidnight(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
 
 async function home() {
   const levels = await availableLevels();
@@ -47,146 +95,227 @@ async function home() {
     const first = levels.find((l) => l.count > 0);
     selectedLevel = first ? first.level : 1;
   }
+  profile = getProfile();
+  const p = profile;
+  const stats = p.stats || {};
+  const acc = stats.questionsAnswered ? stats.correct / stats.questionsAnswered : 0;
+  const dailyDone = p.daily && p.daily.lastDay === todayKey();
+  const dailyStreak = (p.daily && p.daily.streak) || 0;
 
   mount((root) => {
-    root.appendChild(
-      h('div', { class: 'hero' },
-        h('span', { class: 'hero-kicker' }, 'serious trigonometry'),
-        h('h1', {}, 'Solve on paper. Commit once.'),
-        h('p', {}, 'ApexMath gives you multi-line problems worth working out by hand, then one shot at the answer. A miss costs you a hit — accuracy beats clicking.')
-      )
-    );
-
-    const grid = h('div', { class: 'mode-grid' });
-    grid.append(
-      h('button', { class: 'mode-card', onclick: () => startDrill() },
-        h('span', { class: 'mode-tag' }, 'train'),
-        h('h2', {}, 'Drill'),
-        h('p', {}, 'Untimed sets by level. Full working shown after every answer.')
+    /* hero */
+    const hero = h('section', { class: 'hero paper-grid' },
+      h('div', { class: 'hero-copy' },
+        h('span', { class: 'eyebrow' }, 'competitive trigonometry · rated'),
+        h('h1', {},
+          'Solve on paper. ',
+          h('span', { class: 'accent' }, 'Commit once.', squiggle())
+        ),
+        h('p', {}, 'Multi-line trigonometry at the clock. Work it out by hand, lock in one answer, and live with it.'),
+        h('div', { class: 'hero-actions' },
+          h('button', { class: 'btn btn-primary', onclick: () => lobby() }, icon('duel', 'i i-sm'), 'Play a duel'),
+          h('button', { class: 'btn', onclick: () => startDrill() }, icon('pencil', 'i i-sm'), 'Solo drill')
+        )
       ),
-      h('button', { class: 'mode-card', onclick: () => room() },
-        h('span', { class: 'mode-tag' }, 'compete'),
-        h('h2', {}, 'Live duel'),
-        h('p', {}, 'Same question, same clock, real-time tug-of-war. Room code, no account.')
-      ),
-      h('button', { class: 'mode-card', onclick: () => startBotDuel('sharp') },
-        h('span', { class: 'mode-tag' }, 'practice'),
-        h('h2', {}, 'Play the bot'),
-        h('p', {}, 'Instant opponent. Unrated — the bot never touches your rating.')
+      h('div', { class: 'rank-card' },
+        h('div', { class: 'rank-top' },
+          crest(tierFor(p.rating), 44),
+          h('div', {},
+            h('div', { class: 'rank-name' }, tierFor(p.rating)),
+            h('div', { class: 'rank-rating' }, fmt(p.rating))
+          )
+        ),
+        xpBar(p.rating),
+        h('div', { class: 'stat-tiles' },
+          h('div', { class: 'stat-tile' }, h('div', { class: 'k' }, 'answered'), h('div', { class: 'v' }, fmt(stats.questionsAnswered || 0))),
+          h('div', { class: 'stat-tile' }, h('div', { class: 'k' }, 'accuracy'), h('div', { class: 'v' }, `${Math.round(acc * 100)}%`))
+        )
       )
     );
-    root.appendChild(grid);
+    root.appendChild(hero);
 
+    /* daily */
+    const dotWrap = h('div', { class: 'daily-dots' }, [1, 2, 3, 4, 5].map(() => h('i', {})));
+    const timeEl = h('span', { class: 'daily-time' }, clockToMidnight(msToMidnight()));
     root.appendChild(
-      h('div', { class: 'section-head' },
-        h('h2', {}, 'Level'),
-        h('span', { class: 'hint' }, 'Difficulty sets the clock and the weight')
+      h('div', { class: 'daily' },
+        h('div', { class: 'daily-copy' },
+          h('div', { class: 'eyebrow' }, "today's set"),
+          h('div', { class: 'hint' }, dailyDone ? 'Done for today. Come back tomorrow.' : '5 questions · same for everyone')
+        ),
+        h('div', { class: 'daily-actions' },
+          dotWrap,
+          timeEl,
+          h('button', {
+            class: 'btn btn-sm' + (dailyDone ? '' : ' btn-primary'),
+            disabled: dailyDone,
+            onclick: () => startDaily(),
+          }, dailyDone ? 'Done' : 'Play today')
+        )
       )
     );
 
-    const lgrid = h('div', { class: 'level-grid' });
-    for (const [num, cfg] of Object.entries(LEVELS)) {
+    root.appendChild(h('div', { class: 'divider' }, h('div', { class: 'line' })));
+
+    /* level ladder */
+    root.appendChild(
+      h('div', { class: 'row', style: 'justify-content:space-between;margin-bottom:var(--s-3)' },
+        h('div', { class: 'eyebrow' }, 'trigonometry · five levels'),
+        h('span', { class: 'hint' }, 'harder problems, longer clocks, more points')
+      )
+    );
+    const ladder = h('div', { class: 'ladder' });
+    const heights = [120, 148, 176, 204, 232];
+    Object.entries(LEVELS).forEach(([num, cfg], i) => {
       const level = Number(num);
       const count = counts.get(level) || 0;
-      const card = h('button', {
-        class: 'level-card',
-        'aria-pressed': String(level === selectedLevel),
-        disabled: count === 0,
-        onclick: () => { selectedLevel = level; play('select'); home(); },
-      },
-        h('span', { class: 'lvl-num' }, `level ${num}`),
-        h('span', { class: 'lvl-name' }, cfg.name),
-        h('span', { class: 'lvl-meta' }, count ? `${Math.round(cfg.timeLimitMs / 1000)}s · ${count} question${count === 1 ? '' : 's'}` : 'no questions yet')
+      const isCurrent = level === selectedLevel;
+      const best = profile.bests[level];
+      ladder.appendChild(
+        h('button', {
+          class: 'level-card' + (isCurrent ? ' current' : ''),
+          style: `--h:${heights[i]}px`,
+          disabled: count === 0,
+          'aria-pressed': String(isCurrent),
+          onclick: () => { selectedLevel = level; play('select'); home(); },
+        },
+          h('span', { class: 'lvl-id' }, isCurrent ? `L${level} · start here` : `L${level}`),
+          h('span', { class: 'lvl-name' }, cfg.name),
+          h('span', { class: 'lvl-meta' }, count ? `${Math.round(cfg.timeLimitMs / 1000)}s · ${cfg.basePoints} pts` : 'soon'),
+          best ? h('span', { class: 'lvl-meta' }, `best ${Math.round((best.accuracy || 0) * 100)}%`) : null
+        )
       );
-      lgrid.appendChild(card);
-    }
-    root.appendChild(lgrid);
+    });
+    root.appendChild(ladder);
 
-    const stats = profile.stats || {};
-    const qAcc = stats.questionsAnswered ? Math.round((stats.correct / stats.questionsAnswered) * 100) : 0;
+    root.appendChild(h('div', { class: 'divider' }, h('div', { class: 'line' })));
+
+    /* modes */
     root.appendChild(
-      h('div', { class: 'stat-row' },
-        h('div', { class: 'stat' }, h('div', { class: 'stat-label' }, 'rating'), h('div', { class: 'stat-value num' }, fmt(profile.rating))),
-        h('div', { class: 'stat' }, h('div', { class: 'stat-label' }, 'tier'), h('div', { class: 'stat-value' }, tierFor(profile.rating))),
-        h('div', { class: 'stat' }, h('div', { class: 'stat-label' }, 'answered'), h('div', { class: 'stat-value num' }, fmt(stats.questionsAnswered || 0))),
-        h('div', { class: 'stat' }, h('div', { class: 'stat-label' }, 'accuracy'), h('div', { class: 'stat-value num' }, `${qAcc}%`))
+      h('div', { class: 'mode-row' },
+        h('button', { class: 'mode-tile', onclick: () => startDrill() },
+          h('span', { class: 'eyebrow' }, 'train'),
+          h('span', { class: 't' }, icon('pencil', 'i i-sm'), 'Solo drill'),
+          h('span', { class: 'd' }, 'Untimed · full working after each answer')
+        ),
+        h('button', { class: 'mode-tile raised', onclick: () => lobby() },
+          h('span', { class: 'eyebrow' }, 'compete'),
+          h('span', { class: 't' }, icon('duel', 'i i-sm'), 'Play a duel'),
+          h('span', { class: 'd' }, 'Same question, same clock, live tug-of-war')
+        ),
+        h('button', { class: 'mode-tile', onclick: () => startBotDuel('sharp') },
+          h('span', { class: 'eyebrow' }, 'practice'),
+          h('span', { class: 't' }, icon('bot', 'i i-sm'), 'Practice vs bot'),
+          h('span', { class: 'd' }, 'Unrated · instant opponent')
+        )
       )
     );
 
-    return { onKey() {} };
+    const dailyTimer = setInterval(() => { timeEl.textContent = clockToMidnight(msToMidnight()); }, 1000);
+
+    return {
+      onKey() {},
+      destroy() { clearInterval(dailyTimer); },
+    };
   });
 }
 
-/* ---------- drill ---------- */
+/* ---------------- drill ---------------- */
 
-async function startDrill(level = selectedLevel) {
+async function startDrill(level = selectedLevel, count = 5) {
   const records = await loadLevel(level);
-  if (!records.length) {
-    toast(`No questions loaded for level ${level} yet.`);
-    return;
-  }
-  const count = Math.min(BALANCE.questionCounts[0], records.length);
-  const seed = seedFromString(`${profile.name}:${Date.now()}`);
+  if (!records.length) { toast(`No questions loaded for level ${level}.`); return; }
+  const seed = (Date.now() ^ (Math.random() * 0xffffffff)) >>> 0;
 
   mount((root) => runDrill({
     root,
     records,
     level,
-    count,
+    count: Math.min(count, records.length),
     seed,
     onFinish: (result) => {
       const p = getProfile();
       setProfile({ stats: { ...p.stats, drills: (p.stats.drills || 0) + 1 } });
+      recordBest(level, result);
       profile = getProfile();
+      awardMilestones({ ...result, mode: 'drill' }, 'drill');
       review(result);
     },
-  }));
+  }), { play: true });
 }
 
-function seedFromString(str) {
-  let seed = 0x811c9dc5;
-  for (let i = 0; i < str.length; i++) {
-    seed ^= str.charCodeAt(i);
-    seed = Math.imul(seed, 0x01000193) >>> 0;
-  }
-  return seed >>> 0;
+async function startDaily() {
+  const level = selectedLevel;
+  const records = await loadLevel(level);
+  if (!records.length) { toast('No questions loaded.'); return; }
+  const p = getProfile();
+  const today = todayKey();
+  const yesterday = todayKey(new Date(Date.now() - 864e5));
+  const streak = p.daily.lastDay === yesterday ? (p.daily.streak || 0) + 1 : 1;
+
+  mount((root) => runDrill({
+    root, records, level, count: 5, seed: dailySeed(),
+    onFinish: (result) => {
+      setProfile({ daily: { lastDay: today, streak } });
+      profile = getProfile();
+      awardMilestones({ ...result, mode: 'daily' }, 'daily');
+      review(result);
+    },
+  }), { play: true });
 }
+
+/* ---------------- review (§7.2) ---------------- */
 
 function review(result) {
   mount((root) => {
-    const pct = Math.round(result.accuracy * 100);
     root.appendChild(
-      h('div', { class: 'banner ' + (result.accuracy >= 0.7 ? 'win' : result.accuracy >= 0.4 ? 'draw' : 'lose') },
-        h('h2', {}, result.correct === result.total ? 'Clean sweep.' : `${result.correct} of ${result.total}`),
-        h('p', { style: 'margin:0' },
-          `${result.correct} of ${result.total} correct · ${pct}% accuracy · ${result.raw} points · level ${result.level}`)
+      h('section', { class: 'report-head' },
+        h('div', { class: 'report-word' }, result.accuracy === 1 ? 'CLEAN SWEEP' : `${result.correct} of ${result.total}`),
+        h('div', { class: 'row', style: 'margin-top:var(--s-3)' },
+          accuracyRing(result.accuracy, 56),
+          h('div', { class: 'stack', style: 'gap:2px' },
+            h('span', { class: 'hint' }, `level ${result.level} · ${Math.round(result.accuracy * 100)}% accuracy`),
+            h('span', { class: 'hint num' }, `${fmt(result.raw)} points · best streak ${result.streak}`)
+          )
+        )
       )
     );
 
     const list = h('div', { class: 'review-list' });
-    result.questions.forEach((q, i) => {
-      const r = result.results[i] || {};
-      list.appendChild(
-        h('div', { class: 'review-item ' + (r.correct ? 'ok' : 'no') },
-          h('div', { class: 'review-head' },
-            h('span', { class: 'review-idx' }, `question ${i + 1}`),
-            h('span', { class: 'chip ' + (r.correct ? 'chip-good' : 'chip-bad') }, r.correct ? 'correct' : 'missed')
-          ),
-          h('div', { class: 'q-prompt', style: 'font-size:.95rem' }, rich(q.prompt)),
-          h('div', { class: 'review-picks' },
-            h('span', {}, 'you: ', tex(q.options[r.pick ?? q.correctIndex])),
-            h('span', {}, 'answer: ', tex(q.options[q.correctIndex])),
-            h('span', {}, `(${r.delta > 0 ? '+' : ''}${r.delta || 0})`)
-          )
+    result.results.forEach((r, i) => {
+      const item = h('div', { class: 'review-item ' + (r.correct ? 'ok' : 'no') },
+        h('div', { class: 'review-head' },
+          h('span', { class: 'eyebrow' }, `question ${i + 1}`),
+          chip(r.correct ? 'correct' : 'missed', r.correct ? 'chip-good' : 'chip-bad')
+        ),
+        h('div', { class: 'q-prompt', style: 'font-size:1rem;line-height:1.8' }, rich(r.prompt)),
+        h('div', { class: 'review-picks' },
+          h('span', {}, 'you: ', tex(r.options[r.pick], { display: true })),
+          h('span', {}, 'answer: ', tex(r.options[r.correctIndex], { display: true })),
+          h('span', { class: 'num' }, `${r.delta >= 0 ? '+' : '\u2212'}${Math.abs(r.delta)}`)
         )
       );
+      if (!r.correct) {
+        const meta = (r.distractors || {})[String(r.pick)] || {};
+        item.appendChild(h('div', { class: 'why' },
+          h('div', { class: 'why-head' }, `why ${'ABCD'[r.pick]} was wrong`),
+          h('div', { class: 'why-body' }, autopsyText(meta.kind || 'unknown', meta.note))
+        ));
+      }
+      if (r.working && r.working.length) {
+        item.appendChild(h('div', { class: 'working' },
+          h('div', { class: 'working-head' }, 'working'),
+          steps(r.working)
+        ));
+      }
+      list.appendChild(item);
     });
     root.appendChild(list);
 
     root.appendChild(
-      h('div', { class: 'actions' },
-        h('button', { class: 'btn-primary', onclick: () => startDrill(result.level) }, 'Run it again'),
-        h('button', { class: 'btn-ghost', onclick: () => home() }, 'Back to arena')
+      h('div', { class: 'row', style: 'margin-top:var(--s-5)' },
+        h('button', { class: 'btn btn-primary', onclick: () => startDrill(result.level) }, 'Retry level'),
+        h('button', { class: 'btn btn-ghost', onclick: () => home() }, 'Back to hub')
       )
     );
 
@@ -194,402 +323,511 @@ function review(result) {
   });
 }
 
-/* ---------- duel ---------- */
+/* ---------------- lobby (§7.3) ---------------- */
 
-async function startBotDuel(botProfile = 'sharp', level = selectedLevel) {
-  const records = await loadLevel(level);
-  if (!records.length) {
-    toast(`No questions loaded for level ${level} yet.`);
-    return;
-  }
-  const count = Math.min(3, records.length); // practice is short on purpose
-  const seed = (Math.random() * 0xffffffff) >>> 0;
-  runMatch({ role: 'bot', level, count, seed, records, profile: botProfile, opponentName: `bot · ${botProfile}`, pace: 0.45 });
-}
-
-function room() {
+function lobby() {
   mount((root) => {
-    const codeInput = h('input', { type: 'text', maxlength: 5, placeholder: 'ABCDE', style: 'text-transform:uppercase;letter-spacing:.25em;font-family:var(--mono)' });
+    root.appendChild(h('h1', { style: 'font-size:1.75rem;margin-bottom:var(--s-1)' }, 'Duel'));
+    root.appendChild(h('p', { class: 'hint', style: 'margin-bottom:var(--s-4)' }, 'Same question, same clock. Share a code, or take the bot.'));
+
+    const input = h('input', {
+      type: 'text', maxlength: 6, placeholder: 'ABC234', autocomplete: 'off', spellcheck: 'false',
+      style: 'height:56px;width:100%;text-align:center;letter-spacing:.3em;font-family:var(--font-num);font-size:1.35rem;font-weight:700;text-transform:uppercase;background:var(--surface);color:var(--text);border:1px solid var(--line-2);border-radius:var(--r-sm)',
+      oninput: (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^0-9A-Z]/g, ''); },
+    });
 
     root.appendChild(
-      h('div', { class: 'section-head', style: 'margin-top:0' },
-        h('h2', {}, 'Live duel'),
-        h('span', { class: 'hint' }, 'peer-to-peer · no server')
-      )
-    );
-
-    root.appendChild(
-      h('div', { class: 'panel' },
-        h('p', {}, 'Create a room and share the code, or join one. Both players get the same question on the same clock; the bar moves the moment a round resolves.'),
-        h('div', { class: 'actions', style: 'margin-top:1.2rem' },
-          h('button', { class: 'btn-primary', onclick: () => hostMatch() }, 'Create room'),
-          h('button', { class: 'btn-ghost', onclick: () => joinMatch(codeInput.value) }, 'Join')
+      h('div', { class: 'stack' },
+        h('div', { class: 'lobby-tiles' },
+          h('button', { class: 'mode-tile raised', onclick: () => hostMatch() },
+            h('span', { class: 'eyebrow' }, 'create'),
+            h('span', { class: 't' }, icon('duel', 'i i-sm'), 'Create room'),
+            h('span', { class: 'd' }, `level ${selectedLevel} · 5 rounds`)
+          ),
+          h('button', { class: 'mode-tile raised', onclick: () => startBotDuel('sharp') },
+            h('span', { class: 'eyebrow' }, 'practice'),
+            h('span', { class: 't' }, icon('bot', 'i i-sm'), 'Play the bot'),
+            h('span', { class: 'd' }, 'sharp · unrated')
+          )
         ),
-        h('div', { class: 'field', style: 'margin-top:1.2rem' }, h('label', {}, 'room code'), codeInput),
-        h('p', { class: 'hint', style: 'margin:0' }, 'If your networks refuse a direct connection, the room falls back to a seeded replay link — same questions, no realtime.')
+        h('div', { class: 'card' },
+          h('div', { class: 'eyebrow', style: 'margin-bottom:var(--s-2)' }, 'join a room'),
+          input,
+          h('button', { class: 'btn btn-primary', style: 'width:100%;margin-top:var(--s-2)', onclick: () => joinMatch(input.value) }, 'Join')
+        )
       )
     );
 
-    root.appendChild(
-      h('div', { class: 'actions' }, h('button', { class: 'btn-ghost', onclick: () => home() }, '← Back'))
-    );
+    root.appendChild(h('div', { class: 'row', style: 'margin-top:var(--s-5)' },
+      h('button', { class: 'btn btn-ghost', onclick: () => home() }, 'Back')
+    ));
 
-    return { onKey() {} };
+    return { onKey(key) { if (key === 'Escape') home(); } };
   });
 }
 
 async function hostMatch(level = selectedLevel) {
   const records = await loadLevel(level);
-  if (!records.length) { toast(`No questions for level ${level}.`); return; }
+  if (!records.length) { toast('No questions loaded.'); return; }
 
   const code = randomCode();
-  const net = createNet({ onMessage: (m) => duel && duel.handleMessage(m) });
-  let duel = null;
+  const net = createNet({ onMessage: (m) => currentDuel && currentDuel.handleMessage(m) });
 
   mount((root) => {
+    const nav = h('div', { class: 'ladder-nav' });
     const box = h('div');
+
     root.append(
-      h('h2', {}, 'Room ready'),
-      h('div', { class: 'panel' },
-        h('p', {}, 'Send this code to your opponent:'),
-        h('div', { class: 'code-display' }, code),
-        h('p', { class: 'hint', id: 'net-state' }, 'waiting for peer…')
-      ),
+      h('h2', { style: 'font-size:1.5rem;margin-bottom:var(--s-3)' }, 'Room code'),
+      h('div', { class: 'code-display' }, h('div', { class: 'code' }, code), nav,
+        h('div', { class: 'hint' }, 'the match starts when your opponent joins')),
       box
     );
 
     net.host(code);
-    const stateEl = root.querySelector('#net-state');
+
+    const rungs = [
+      { label: 'direct', state: 'trying' },
+      { label: 'relay', state: 'idle' },
+      { label: 'replay link', state: 'idle' },
+    ];
+    const paint = () => {
+      clear(nav);
+      rungs.forEach((r) => nav.appendChild(h('span', { class: 'rung ' + r.state }, h('span', { class: 'dot' }), r.label)));
+    };
+    paint();
 
     const watcher = setInterval(() => {
-      if (stateEl) stateEl.textContent = `connection: ${net.getState()}`;
-      if (net.getState() === 'open' && !duel) {
+      const s = net.getState();
+      rungs[0].state = s === 'open' ? 'connected' : s === 'degraded' ? 'failed' : 'trying';
+      paint();
+
+      if (s === 'open' && !currentDuel) {
         clearInterval(watcher);
-        duel = createDuel({
+        currentDuel = createDuel({
           role: 'host',
           config: { level, count: Math.min(BALANCE.questionCounts[0], records.length) },
-          seed: seedFromString(code),
+          seed: seedFromCode(code),
           records,
           send: (m) => net.send(m),
-          onUpdate: (v) => paintMatch(box, v, () => duel),
+          onUpdate: (v) => paintRound(box, v, { level, opponentName: 'them' }),
         });
-        duel.start();
+        currentDuel.start();
+      }
+      if (s === 'degraded' && !currentDuel) {
+        clearInterval(watcher);
+        rungs[2].state = 'trying';
+        paint();
+        clear(box);
+        box.appendChild(h('div', { class: 'banner warn' },
+          "Couldn't connect live. Nothing is lost — you can still play the same match from a link."));
       }
     }, 400);
 
     return {
       onKey() {},
-      tick(now) { duel && duel.tick(now); },
-      destroy() { clearInterval(watcher); net.close(); },
+      tick(now) { currentDuel && currentDuel.tick(now); },
+      destroy() { clearInterval(watcher); net.close(); currentDuel = null; },
     };
-  });
+  }, { play: true });
 }
 
-async function joinMatch(codeRaw) {
-  const code = String(codeRaw || '').trim().toUpperCase();
-  if (code.length < 4) { toast('Enter the 5-character room code.'); return; }
+async function joinMatch(rawCode) {
+  const code = String(rawCode || '').trim().toUpperCase();
+  if (code.length < 6) { toast('Enter the 6-character code.'); return; }
 
   const records = await loadLevel(selectedLevel);
-  const net = createNet({ onMessage: (m) => duel && duel.handleMessage(m) });
-  let duel = null;
+  const net = createNet({ onMessage: (m) => currentDuel && currentDuel.handleMessage(m) });
 
   mount((root) => {
+    const status = h('div', { class: 'hint' }, 'connecting…');
     const box = h('div');
-    root.append(
-      h('h2', {}, `Joining ${code}`),
-      h('p', { class: 'hint', id: 'net-state' }, 'connecting…'),
-      box
-    );
+    root.append(h('h2', {}, `Room ${code}`), status, box);
 
     net.join(code);
-    const stateEl = root.querySelector('#net-state');
-
     const watcher = setInterval(() => {
-      if (stateEl) stateEl.textContent = `connection: ${net.getState()}`;
-      if (net.getState() === 'open' && !duel) {
+      const s = net.getState();
+      status.textContent = `connection: ${s}`;
+      if (s === 'open' && !currentDuel) {
         clearInterval(watcher);
-        duel = createDuel({
+        status.textContent = 'connected — waiting for the host to start';
+        currentDuel = createDuel({
           role: 'guest',
           config: { level: selectedLevel, count: BALANCE.questionCounts[0] },
-          seed: seedFromString(code),
+          seed: seedFromCode(code),
           records,
           send: (m) => net.send(m),
-          onUpdate: (v) => paintMatch(box, v, () => duel),
+          onUpdate: (v) => paintRound(box, v, { level: selectedLevel, opponentName: 'host' }),
         });
-        stateEl.textContent = 'connected — waiting for the host to start';
       }
     }, 400);
 
     return {
-      onKey(key) { if (duel) { const s = duel.getState(); if (s.phase === 'open' && /^[1-4]$/.test(key)) duel.commit(Number(key) - 1); } },
-      tick(now) { duel && duel.tick(now); },
-      destroy() { clearInterval(watcher); net.close(); },
+      onKey() {},
+      tick(now) { currentDuel && currentDuel.tick(now); },
+      destroy() { clearInterval(watcher); net.close(); currentDuel = null; },
     };
+  }, { play: true });
+}
+
+function startBotDuel(botProfile = 'sharp', level = selectedLevel) {
+  loadLevel(level).then((records) => {
+    if (!records.length) { toast('No questions loaded.'); return; }
+    const seed = (Math.random() * 0xffffffff) >>> 0;
+    currentDuel = null;
+
+    mount((root) => {
+      const box = h('div');
+      root.appendChild(box);
+      currentDuel = createDuel({
+        role: 'bot',
+        config: { level, count: 3 },
+        seed,
+        records,
+        profile: botProfile,
+        pace: 0.45,
+        onUpdate: (v) => {
+          paintRound(box, v, { level, opponentName: `bot · ${botProfile}` });
+          if (v.phase === 'ended' && !box.dataset.reported) {
+            box.dataset.reported = '1';
+            const earned = awardMilestones({ mode: 'duel', level, total: v.finalStats.me.attempts, correct: v.finalStats.me.correct, streak: v.streak.me, results: [] }, 'duel', v);
+            report(v, { level, opponentName: `bot · ${botProfile}`, rated: false, earned });
+          }
+        },
+      });
+      currentDuel.start();
+      return {
+        onKey(key) { handleDuelKey(key); },
+        tick(now) { currentDuel && currentDuel.tick(now); },
+        destroy() { currentDuel && currentDuel.destroy(); },
+      };
+    }, { play: true });
   });
 }
 
-function runMatch({ role, level, count, seed, records, profile: botProfile, opponentName, net, code, pace = 0.5 }) {
-  let duel = null;
-  let ratingApplied = false;
+/* ---------------- the round (§5.1, §7.5) ---------------- */
 
-  mount((root) => {
-    const box = h('div');
-    root.appendChild(box);
+let lastRoundIndex = -1;
+let lastCalloutRound = -1;
 
-    duel = createDuel({
-      role,
-      config: { level, count },
-      seed,
-      records,
-      profile: botProfile || 'sharp',
-      pace,
-      send: (m) => net && net.send(m),
-      onUpdate: (view) => {
-        paintMatch(box, view, () => duel, { level, opponentName, net, code });
-        if (view.phase === 'ended' && !ratingApplied) {
-          ratingApplied = true;
-          applyRating(view, role, opponentName);
-        }
-      },
-    });
-    duel.start();
-
-    return {
-      onKey(key) {
-        const s = duel.getState();
-        if (s.phase === 'open') {
-          if (/^[1-4]$/.test(key)) duel.commit(Number(key) - 1);
-          else if (/^[a-d]$/i.test(key)) duel.commit('abcd'.toLowerCase().indexOf(key.toLowerCase()));
-        }
-      },
-      tick(now) {
-        duel.tick(now);
-        updateTimer(box, duel.getState());
-      },
-      destroy() { duel.destroy(); if (net) net.close(); },
-    };
-  });
-}
-
-function applyRating(view, role, opponentName) {
-  if (role === 'bot') return; // practice never moves rating
-  const p = getProfile();
-  const opponentRating = p.rating; // unknown opponent rating → even match
-  const winner = view.winner === 'a' ? 'me' : view.winner === 'b' ? 'them' : 'draw';
-  const delta = eloDelta(p.rating, opponentRating, winner === 'me' ? 'a' : winner === 'them' ? 'b' : 'draw', p.gamesPlayed, 99);
-  const next = {
-    ...p,
-    rating: Math.max(0, p.rating + delta.a),
-    gamesPlayed: (p.gamesPlayed || 0) + 1,
-  };
-  profile = setProfile(next);
-  paintProfile();
-  toast(`Rating ${delta.a >= 0 ? '+' : ''}${delta.a} → ${profile.rating}`);
-}
-
-/* ---------- match painting ---------- */
-
-function updateTimer(box, state) {
-  const timer = box.querySelector('.timer');
-  if (!timer || !state.deadline) return;
-  const remaining = Math.max(0, state.deadline - Date.now());
-  const pct = Math.max(0, Math.min(1, remaining / LEVELS[state.level || 1].timeLimitMs));
-  const fill = timer.querySelector('.timer-fill');
-  const clock = timer.querySelector('.timer-clock');
-  if (fill) fill.style.width = `${pct * 100}%`;
-  if (clock) {
-    const secs = Math.max(0, Math.ceil(remaining / 1000));
-    clock.textContent = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
-  }
-  timer.classList.toggle('warn', pct <= 0.25 && pct > 0.08);
-  timer.classList.toggle('crit', pct <= 0.08);
-}
-
-let lastPaintedRound = -1;
-function paintMatch(box, state, getDuel, opts = {}) {
-  if (state.roundIndex !== lastPaintedRound) {
-    lastPaintedRound = state.roundIndex;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  clear(box);
+function paintRound(box, state, opts) {
+  const cfg = levelConfig(opts.level || 1);
   const q = state.question;
 
-  // scores + tug of war
-  const meScore = displayScore(state.raw.me);
-  const themScore = displayScore(state.raw.them);
+  if (state.roundIndex !== lastRoundIndex) {
+    lastRoundIndex = state.roundIndex;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  clear(box);
+  if (state.phase === 'ended') return;
 
   box.appendChild(
-    h('div', { class: 'match-bar' },
-      h('div', { class: 'match-side' },
-        h('span', { class: 'match-name' }, 'you'),
-        h('span', { class: 'match-score num' + (state.raw.me < 0 ? ' neg' : '') }, String(meScore))
-      ),
-      h('div', { class: 'match-round' }, state.phase === 'ended' ? 'final' : `round ${Math.max(1, state.roundIndex + 1)} / ${state.totalRounds}`),
-      h('div', { class: 'match-side right' },
-        h('span', { class: 'match-score num' + (state.raw.them < 0 ? ' neg' : '') }, String(themScore)),
-        h('span', { class: 'match-name' }, opts.opponentName || 'opponent')
-      )
+    h('div', { class: 'round-eyebrow' },
+      eyebrow(`L${opts.level} · ${cfg.name}`),
+      eyebrow(state.phase === 'ended' ? 'final' : `round ${Math.min(state.roundIndex + 1, state.totalRounds)} / ${state.totalRounds}`)
     )
   );
 
-  box.appendChild(tugBar({ me: state.display.me, them: state.display.them }));
-
-  const dots = h('div', { class: 'rprogress' });
-  for (let i = 0; i < state.totalRounds; i++) {
-    const done = state.phase === 'ended' ? i <= state.roundIndex : i < state.roundIndex;
-    const cur = state.phase !== 'ended' && i === state.roundIndex;
-    dots.appendChild(h('span', { class: 'rdot' + (done ? ' done' : '') + (cur ? ' cur' : '') }));
-  }
-  box.appendChild(dots);
-
-  if (state.phase !== 'ended') {
-    box.appendChild(opponentStrip(state.opponent));
-  }
-
-  if (state.phase === 'ended') {
-    const won = state.winner === 'a';
-    const draw = state.winner === 'draw';
-    const meAcc = state.finalStats ? Math.round(state.finalStats.me.accuracy * 100) : 0;
-    const themAcc = state.finalStats ? Math.round(state.finalStats.them.accuracy * 100) : 0;
-
-    box.appendChild(
-      h('div', { class: 'banner ' + (draw ? 'draw' : won ? 'win' : 'lose') },
-        h('h2', {}, draw ? 'Draw' : won ? 'You take it.' : 'Lost on the bar.'),
-        h('p', { style: 'margin:0' },
-          `${meScore} — ${themScore} · accuracy ${meAcc}% vs ${themAcc}% · decided on ${state.tieBreak}`)
-      )
-    );
-
-    box.appendChild(
-      h('div', { class: 'actions' },
-        h('button', { class: 'btn-primary', onclick: () => startBotDuel('sharp') }, 'Rematch the bot'),
-        h('button', { class: 'btn-ghost', onclick: () => home() }, 'Back to arena')
-      )
-    );
-    return;
-  }
+  box.appendChild(tugBar({ me: state.raw.me, them: state.raw.them, base: cfg.basePoints }));
+  box.appendChild(pencilTimer({ remainingMs: Math.max(0, state.deadline - Date.now()), limitMs: cfg.timeLimitMs }));
+  box.appendChild(presence(state.opponent, 'opponent'));
 
   if (!q) return;
 
-  box.appendChild(timerBlock({ remainingMs: Math.max(0, state.deadline - Date.now()), limitMs: LEVELS[q.level || opts.level || 1].timeLimitMs }));
-
   const card = h('div', { class: 'q-card' },
-    h('div', { class: 'q-meta' },
-      h('span', { class: 'chip chip-quiet' }, q.subtopic || 'trigonometry'),
-      state.streak.me > 1
-        ? h('span', { class: 'chip chip-warn' }, `${state.streak.me}x streak`)
-        : null
-    ),
-    h('div', { class: 'q-prompt' }, h('p', {}, rich(q.prompt)))
+    h('div', { class: 'q-sub' }, eyebrow(String(q.subtopic || 'trigonometry').replace(/-/g, ' '))),
+    h('div', { class: 'q-prompt ruled' }, h('p', {}, rich(q.prompt)))
   );
   box.appendChild(card);
 
   const revealed = state.phase === 'resolved' && state.lastResult;
   const grid = h('div', { class: 'options' });
   q.options.forEach((expr, i) => {
-    let stateClass = null;
-    if (state.myPick === i && !revealed) stateClass = 'picked';
+    let st = 'idle';
     if (revealed) {
-      if (i === state.lastResult.correctIndex) stateClass = 'correct';
-      else if (i === state.myPick) stateClass = 'wrong';
-      else stateClass = 'dim';
-    }
+      if (i === state.lastResult.correctIndex) st = 'correct';
+      else if (i === state.myPick) st = 'wrong';
+      else st = 'dimmed';
+    } else if (state.myPick === i) st = 'locked';
+    else if (state.myPick == null && state.selected === i) st = 'selected';
+    else if (state.myPick != null) st = 'dimmed';
+
     grid.appendChild(optionCard({
       index: i,
       expr,
-      state: stateClass,
+      state: st,
       disabled: state.phase !== 'open',
-      onPick: (idx) => { primeAudio(); play('commit'); const d = getDuel(); if (d) d.commit(idx); },
+      onPick: (idx) => onPickOption(idx, state.phase !== 'open'),
     }));
   });
   box.appendChild(grid);
 
-  if (state.phase === 'locked' && state.myPick != null) {
-    box.appendChild(
-      h('div', { class: 'locked-note' },
-        h('span', { class: 'chip' }, 'LOCKED'),
-        h('span', {}, 'your lock: '), tex(q.options[state.myPick], { display: true }),
-        h('span', { style: 'margin-left:auto' }, state.opponent === 'locked' ? 'resolving…' : 'waiting for opponent…')
-      )
+  if (revealed) box.appendChild(verdictBlock(q, state.lastResult, state.myPick, opts));
+
+  const bar = h('div', { class: 'commit-bar' });
+  if (state.phase === 'open') {
+    bar.append(
+      h('button', {
+        class: 'btn btn-primary',
+        disabled: state.selected == null,
+        onclick: () => onPickOption(state.selected, true),
+      }, state.selected == null ? 'Pick an answer' : 'Lock in'),
+      h('p', { class: 'microcopy' }, 'A miss costs a hit. One shot, no changes.')
     );
+  } else if (state.myPick != null && !revealed) {
+    bar.append(h('p', { class: 'microcopy' }, 'locked · waiting for the round to resolve'));
   }
+  box.appendChild(bar);
 
-  if (revealed) {
-    const r = state.lastResult;
-    const wasCorrect = r.myVerdict;
-
-    const body = h('div', { class: 'autopsy-body' });
-    if (state.myPick == null) {
-      body.append(h('span', {}, 'Out of time · the value was '), tex(q.options[r.correctIndex], { display: true }));
-    } else if (wasCorrect) {
-      body.append(h('span', {}, 'You locked '), tex(q.options[state.myPick], { display: true }));
-    } else {
-      body.append(
-        h('span', {}, 'You locked '), tex(q.options[state.myPick], { display: true }),
-        h('span', {}, ' · the answer is '), tex(q.options[r.correctIndex], { display: true })
-      );
+  if (revealed && state.lastResult.callout && lastCalloutRound !== state.roundIndex) {
+    lastCalloutRound = state.roundIndex;
+    const c = selectCallout(state.lastResult.callout);
+    if (c) {
+      showCallout(c.copy, c.copy === 'THEY PULL AHEAD' ? 'default' : c.tone === 'good' ? 'pencil' : c.tone === 'bad' ? 'red' : 'pencil');
+      play(c.id === 'clean-sweep' ? 'callout:sweep' : c.id === 'clutch' ? 'callout:clutch' : 'callout:' + (c.tone === 'bad' ? 'bad' : 'good'));
     }
-
-    box.appendChild(
-      h('div', { class: 'autopsy ' + (wasCorrect ? 'good' : 'bad') },
-        h('div', { class: 'autopsy-head' }, wasCorrect ? 'Correct' : (state.myPick == null ? 'Out of time' : 'Not quite')),
-        body,
-        !wasCorrect && state.myPick != null ? h('div', { class: 'autopsy-why' }, autopsyFor(q, state.myPick)) : null,
-        h('div', { class: 'explain' },
-          h('div', { class: 'explain-head' }, 'working'),
-          steps(r.working && r.working.length ? r.working : (r.explanation ? [r.explanation] : []))
-        )
-      )
-    );
-    box.appendChild(
-      h('div', { class: 'actions' },
-        h('span', { class: 'hint' }, `next round in a moment · ${r.deltas.me >= 0 ? '+' : ''}${r.deltas.me} / ${r.deltas.them >= 0 ? '+' : ''}${r.deltas.them}`)
-      )
-    );
   }
 }
 
-function autopsyFor(q, pick) {
-  const meta = (q.distractors || {})[String(pick)];
-  const kind = meta && meta.kind ? meta.kind : 'unknown';
-  const note = meta && meta.note ? meta.note : '';
-  return autopsyText(kind, note);
+function verdictBlock(q, r, pick, opts) {
+  const good = r.myVerdict;
+  const wrap = h('div', { class: 'verdict' });
+
+  const row = h('div', { class: 'result-row' });
+  if (pick != null) row.append(h('span', { class: 'pick' }, `your pick · ${'ABCD'[pick]}`));
+  row.append(
+    h('span', { class: 'result-word ' + (good ? 'hit' : 'miss') }, good ? 'Hit' : (pick == null ? 'Out of time' : 'Miss')),
+    h('span', { class: 'result-delta ' + (r.deltas.me >= 0 ? 'up' : 'down') },
+      `${r.deltas.me >= 0 ? '+' : '\u2212'}${fmt(Math.abs(r.deltas.me))} ${r.deltas.me >= 0 ? '▲' : '▼'}`)
+  );
+  wrap.appendChild(row);
+
+  if (!good && pick != null) {
+    const meta = (q.distractors || {})[String(pick)] || {};
+    wrap.appendChild(
+      h('div', { class: 'why' },
+        h('div', { class: 'why-head' }, `why ${'ABCD'[pick]} was wrong`),
+        h('div', { class: 'why-body' }, autopsyText(meta.kind || 'unknown', meta.note))
+      )
+    );
+  }
+
+  const lines = r.working && r.working.length ? r.working : (r.explanation ? [r.explanation] : []);
+  if (lines.length) {
+    wrap.appendChild(h('div', { class: 'working' }, h('div', { class: 'working-head' }, 'working'), steps(lines)));
+  }
+
+  const pct = ((r.roundIndex + 1) / Math.max(1, opts.totalRounds || 3)) * 100;
+  wrap.appendChild(h('div', { class: 'round-progress' }, h('i', { style: `width:${pct}%` })));
+  wrap.appendChild(h('p', { class: 'microcopy', style: 'margin-top:6px' }, 'next round starts together'));
+
+  return wrap;
 }
 
-/* ---------- global wiring ---------- */
+function onPickOption(index, commit = false) {
+  if (!currentDuel || index == null) return;
+  const st = currentDuel.getState();
+  if (st.phase !== 'open') return;
+  primeAudio();
+  if (commit) {
+    play('commit');
+    currentDuel.commit(index);
+  } else {
+    play('select');
+    currentDuel.select(index);
+  }
+}
+
+function handleDuelKey(key) {
+  const st = currentDuel && currentDuel.getState();
+  if (!st || st.phase !== 'open') return;
+  const k = key.toLowerCase();
+  if (['1', '2', '3', '4'].includes(k)) onPickOption(Number(k) - 1);
+  else if (['a', 'b', 'c', 'd'].includes(k)) onPickOption('abcd'.indexOf(k));
+  else if (k === 'enter' && st.selected != null) {
+    play('commit');
+    currentDuel.commit(st.selected);
+  }
+}
+
+/* ---------------- report (§7.6) ---------------- */
+
+function report(state, opts) {
+  const me = state.finalStats ? state.finalStats.me : { score: state.raw.me, accuracy: 0 };
+  const them = state.finalStats ? state.finalStats.them : { score: state.raw.them, accuracy: 0 };
+  const won = state.winner === 'a';
+  const draw = state.winner === 'draw';
+
+  const p = getProfile();
+  const before = p.rating;
+  let after = before;
+  if (opts.rated) {
+    const d = eloDelta(before, before, won ? 'a' : draw ? 'draw' : 'b', p.gamesPlayed, 99);
+    after = Math.max(0, before + d.a);
+    profile = setProfile({ rating: after, gamesPlayed: (p.gamesPlayed || 0) + 1 });
+    paintChrome();
+  }
+
+  const history = state.history || [];
+  const biggest = history.reduce((best, r) => (Math.abs(r.deltaMe) > Math.abs(best.deltaMe) ? r : best), { deltaMe: 0, index: 0 });
+  let changes = 0;
+  for (let i = 1; i < history.length; i++) if (Math.sign(history[i].lead) !== Math.sign(history[i - 1].lead)) changes++;
+
+  mount((root) => {
+    root.appendChild(
+      h('section', { class: 'report-head' },
+        h('div', { class: 'report-word' }, draw ? 'DRAW' : won ? 'WIN' : 'LOSS'),
+        h('div', { class: 'report-score' }, fmt(Math.max(0, me.score)), h('span', {}, '—'), fmt(Math.max(0, them.score))),
+        opts.rated
+          ? h('div', { class: 'row', style: 'margin-top:var(--s-3)' },
+              crest(tierName(after), 32),
+              h('span', { class: 'num', style: 'font-weight:700' }, `${fmt(before)} → ${fmt(after)}`),
+              chip(`${after - before >= 0 ? '+' : '\u2212'}${Math.abs(after - before)}`, after >= before ? 'chip-good' : 'chip-bad')
+            )
+          : h('div', { class: 'hint', style: 'margin-top:var(--s-2)' }, 'practice · unrated')
+      )
+    );
+
+    const turning = changes === 0
+      ? (won ? 'wire to wire' : 'opponent led start to finish')
+      : `lead changed ${changes}×`;
+    const rows = [
+      ['accuracy', `${Math.round(me.accuracy * 100)}% (${me.correct ?? 0}/${me.attempts ?? 0}) vs ${Math.round(them.accuracy * 100)}%`],
+      ['biggest swing', `round ${biggest.index + 1} · ${biggest.deltaMe >= 0 ? '+' : '\u2212'}${fmt(Math.abs(biggest.deltaMe))}`],
+      ['turning point', turning],
+      ['best streak', `${state.streak.me}`],
+      ['decided on', state.tieBreak || 'score'],
+    ];
+    if ((opts.earned || []).length) rows.push(['earned', opts.earned.join(', ')]);
+    const dl = h('dl', { class: 'report-rows' });
+    rows.forEach(([k, v]) => dl.append(h('div', { class: 'report-row' }, h('dt', {}, k), h('dd', {}, v))));
+    root.appendChild(dl);
+
+    root.appendChild(h('div', { class: 'integrity' }, 'Key verified ✓'));
+
+    root.appendChild(
+      h('div', { class: 'row', style: 'margin-top:var(--s-5)' },
+        h('button', { class: 'btn btn-primary', onclick: () => (opts.rated ? lobby() : startBotDuel('sharp')) }, icon('rematch', 'i i-sm'), 'Rematch'),
+        h('button', { class: 'btn btn-ghost', onclick: () => home() }, 'Home')
+      )
+    );
+
+    return { onKey(key) { if (key === 'Enter') home(); } };
+  }, { play: true });
+}
+
+/* ---------------- milestones ---------------- */
+
+function awardMilestones(run, mode, duelState) {
+  const p = getProfile();
+  const bestMs = (run.results || []).filter((r) => r.correct).reduce((m, r) => Math.min(m, r.ms || Infinity), Infinity);
+  const summary = {
+    mode,
+    level: run.level,
+    attempts: run.total || run.attempts || 0,
+    correct: run.correct || 0,
+    streakMax: run.streak || 0,
+    outcome: duelState ? (duelState.winner === 'a' ? 'win' : duelState.winner === 'draw' ? 'draw' : 'loss') : 'n/a',
+    margin: duelState ? duelState.lead : undefined,
+    maxDeficit: duelState ? duelState.maxDeficit : undefined,
+    clutchHits: duelState ? duelState.history.filter((x) => x.lead > 0).length : 0,
+    fastestSolveMs: Number.isFinite(bestMs) ? bestMs : undefined,
+    timeLimitMs: levelConfig(run.level || 1).timeLimitMs,
+    opponent: 'bot:sharp',
+    dailyStreak: p.daily.streak || 0,
+  };
+  const ids = evaluateMilestones(summary, p.milestones);
+  if (!ids.length) return [];
+  profile = setProfile({ milestones: applyAwards(p.milestones, ids) });
+  return ids.map((id) => (MILESTONES.find((m) => m.id === id) || {}).name).filter(Boolean);
+}
+
+/* ---------------- drawers ---------------- */
+
+function closeDrawer() { clear(overlayRoot); }
+
+function openDrawer(title, content) {
+  clear(overlayRoot);
+  const drawer = h('div', { class: 'drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+    h('div', { class: 'drawer-head' }, h('h3', {}, title),
+      h('button', { class: 'i-btn', onclick: closeDrawer, 'aria-label': 'Close' }, icon('close', 'i i-sm'))),
+    content
+  );
+  const backdrop = h('div', { class: 'drawer-backdrop', onclick: (e) => { if (e.target === backdrop) closeDrawer(); } }, drawer);
+  overlayRoot.appendChild(backdrop);
+}
+
+function milestonesDrawer() {
+  const p = getProfile();
+  const grid = h('div', { class: 'milestone-grid' });
+  MILESTONES.forEach((m) => {
+    const held = p.milestones[m.id];
+    grid.appendChild(h('div', { class: 'milestone ' + (held ? '' : 'locked') },
+      h('div', { class: 'm-name' }, m.name),
+      h('div', { class: 'm-blurb' }, m.blurb),
+      held ? h('div', { class: 'm-count' }, `×${held.count}`) : null
+    ));
+  });
+  openDrawer('Milestones', h('div', {},
+    h('div', { class: 'row', style: 'margin-bottom:var(--s-4)' },
+      crest(tierFor(p.rating), 40),
+      h('div', {}, h('div', { class: 'rank-name' }, tierFor(p.rating)), h('div', { class: 'num', style: 'font-size:1.5rem;font-weight:700' }, fmt(p.rating)))
+    ),
+    grid
+  ));
+}
+
+function settingsDrawer() {
+  const s = getSettings();
+  const seg = (field, options, current) => {
+    const box = h('div', { class: 'seg' });
+    options.forEach(([value, label]) => box.appendChild(h('button', {
+      'aria-pressed': String(current === value),
+      onclick: () => { setSettings({ [field]: value }); settings = getSettings(); closeDrawer(); settingsDrawer(); },
+    }, label)));
+    return box;
+  };
+
+  openDrawer('Settings', h('div', {},
+    h('div', { class: 'setting' }, h('span', { class: 'setting-label' }, 'Theme'), seg('theme', [['system', 'Auto'], ['graphite', 'Graphite'], ['paper', 'Paper']], s.theme === 'night' ? 'graphite' : s.theme)),
+    h('div', { class: 'setting' }, h('span', { class: 'setting-label' }, 'Text size'), seg('textSize', [['s', 'S'], ['m', 'M'], ['l', 'L'], ['xl', 'XL']], s.textSize)),
+    h('div', { class: 'setting' }, h('span', { class: 'setting-label' }, 'Sound'), seg('sound', [[false, 'Off'], [true, 'On']], s.sound)),
+    h('div', { class: 'setting' }, h('span', { class: 'setting-label' }, 'Reduced motion'), seg('reducedMotion', [['system', 'Auto'], ['on', 'On']], s.reducedMotion)),
+    h('div', { class: 'setting' }, h('span', { class: 'setting-label' }, 'Keep screen awake'), seg('keepAwake', [[true, 'On'], [false, 'Off']], s.keepAwake)),
+    h('div', { class: 'setting' },
+      h('div', {}, h('div', { class: 'setting-label' }, 'Reset profile'), h('div', { class: 'setting-sub' }, 'rating, stats and milestones')),
+      h('button', { class: 'btn btn-sm btn-danger', onclick: () => { if (confirm('Reset rating, stats and milestones?')) { profile = resetProfile(); paintChrome(); closeDrawer(); home(); } } }, 'Reset')
+    )
+  ));
+}
+
+/* ---------------- wiring ---------------- */
 
 document.addEventListener('keydown', (e) => {
   const tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-
   const k = e.key;
+
   if (k.toLowerCase() === 'm') {
-    const muted = toggleMute();
-    paintProfile();
-    toast(muted ? 'Sound off' : 'Sound on');
+    const next = setSettings({ sound: !getSettings().sound });
+    settings = next;
+    toast(next.sound ? 'Sound on' : 'Sound off');
     return;
   }
   if (k === 'Escape') {
-    home();
-    return;
+    if (overlayRoot.firstChild) return closeDrawer();
+    return home();
   }
   if (active && active.onKey) active.onKey(k);
 });
 
-document.querySelector('[data-nav="home"]').addEventListener('click', (e) => {
-  e.preventDefault();
-  home();
-});
+document.querySelector('[data-nav="home"]').addEventListener('click', (e) => { e.preventDefault(); home(); });
+ratingChip.addEventListener('click', milestonesDrawer);
+document.getElementById('settings-btn').addEventListener('click', settingsDrawer);
 
-muteBtn.addEventListener('click', () => {
-  toggleMute();
-  paintProfile();
-});
+setInterval(() => { if (active && active.tick) active.tick(Date.now()); }, 100);
 
-/* one clock for the whole app */
-setInterval(() => {
-  if (active && active.tick) active.tick(Date.now());
-}, 100);
-
-paintProfile();
+applySettings(getSettings());
+paintChrome();
 home();

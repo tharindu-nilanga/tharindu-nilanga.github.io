@@ -3,6 +3,8 @@
 A fast, minimalist competitive math platform. Solve multi-line problems on paper,
 then commit to one answer under a clock. Trigonometry comes first.
 
+**Design:** “Pencil & Graphite” — see `DESIGN.md` (v2).
+
 **Status:** playable. Drills and head-to-head lockstep duels work, with 200 verified
 questions across all five trigonometry levels (40 each).
 

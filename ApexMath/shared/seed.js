@@ -1,11 +1,13 @@
 /**
  * Deterministic PRNG + shareable codes.
- * Same seed must always produce the same question order and the same option order,
- * on both clients, in any browser.
+ * Same seed always produces the same question order and option order on both peers.
+ *
+ * Room codes are 6 characters from a 31-symbol ambiguity-free alphabet:
+ * no I, L, O (design §7.10) and no 0/1 lookalikes.
  */
 
-const ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // 32 chars, no 0/O/1/I
-const CODE_LEN = 5;
+const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const CODE_LEN = 6;
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -29,17 +31,23 @@ export function seedFromCode(code) {
 }
 
 export function codeFromSeed(seed) {
-  const n = seed >>> 0;
+  let n = seed >>> 0;
   let out = '';
-  for (let i = 0; i < CODE_LEN; i++) out += ALPHABET[(n >>> (i * 5)) & 31];
+  for (let i = 0; i < CODE_LEN; i++) {
+    out += ALPHABET[n % ALPHABET.length];
+    n = Math.floor(n / ALPHABET.length);
+    if (n === 0) n = (seed ^ (i + 1)) >>> 0; // keep the tail from flattening to 2s
+  }
   return out;
 }
 
 export function randomCode() {
-  return codeFromSeed((Math.random() * 0xffffffff) >>> 0);
+  const bytes = new Uint32Array(1);
+  if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+  else bytes[0] = (Math.random() * 0xffffffff) >>> 0;
+  return codeFromSeed(bytes[0]);
 }
 
-/** Fisher–Yates driven by the supplied PRNG. Returns a new array. */
 export function shuffleSeeded(arr, rng) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -49,13 +57,26 @@ export function shuffleSeeded(arr, rng) {
   return a;
 }
 
-/** Deterministic permutation of 0..3 for option shuffling — identical for both players. */
+/** Deterministic permutation of 0..3 — identical for both players. */
 export function optionOrder(seed, questionIndex) {
   const rng = mulberry32((seed ^ Math.imul(questionIndex + 1, 0x9e3779b9)) >>> 0);
   return shuffleSeeded([0, 1, 2, 3], rng);
 }
 
-/* ---------- replay links (the no-network fallback) ---------- */
+/* ---------- daily set seed (§18) ---------- */
+
+export function dailySeed(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return seedFromCode(`${y}${m}${d}`);
+}
+
+export function todayKey(date = new Date()) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+/* ---------- replay links ---------- */
 
 function b64encode(str) {
   const bytes = new TextEncoder().encode(str);

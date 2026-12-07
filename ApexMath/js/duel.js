@@ -5,7 +5,7 @@
  * tick(nowMs). Everything about §3.1 of the spec — coarse opponent state, frozen
  * score, delayed reveal — lives in this file and must not be re-implemented in the UI.
  */
-import { questionScore, nextStreak, resolveWinner, accuracy, levelConfig } from '../shared/scoring.js';
+import { questionScore, nextStreak, resolveWinner, accuracy, levelConfig, streakMultiplier } from '../shared/scoring.js';
 import { presentQuestion } from './bank.js';
 import { createBot } from './ghostBot.js';
 
@@ -38,13 +38,18 @@ export function createDuel({
     roundIndex: -1,
     totalRounds: rounds.length,
     question: null,           // { prompt, options } — never carries correctIndex to the UI early
-    myPick: null,
+    myPick: null,             // committed answer (null until commit)
+    selected: null,           // highlighted option before commit — reversible
     opponent: 'working',      // 'working' | 'locked' | 'out_of_time'
     raw: { me: 0, them: 0 },
     display: { me: 0, them: 0 },
     streak: { me: 0, them: 0 },
     stats: { me: { attempts: 0, correct: 0, timeMs: 0 }, them: { attempts: 0, correct: 0, timeMs: 0 } },
     lastResult: null,
+    history: [],              // one entry per resolved round: { index, lead, deltaMe, deltaThem }
+    lead: 0,                  // raw me − them, current
+    maxDeficit: 0,            // deepest the player ever fell behind, for Comeback King
+    streakMult: 1,
     pending: null,            // buffered round_result waiting for its resolveAt
     winner: null,
     tieBreak: null,
@@ -171,6 +176,21 @@ export function createDuel({
     const mine = scoreFor('me', state.myPick, myCommitAt);
     const theirs = scoreFor('them', theirPick, theirCommitAt);
 
+    const prevLead = state.lead;
+    const lead = state.raw.me - state.raw.them;
+    state.lead = lead;
+    state.maxDeficit = Math.max(state.maxDeficit, Math.max(0, -lead));
+    state.streakMult = streakMultiplier(state.streak.me);
+    const isFinalRound = state.roundIndex >= rounds.length - 1;
+    const cleanSoFar = state.stats.me.correct === state.stats.me.attempts;
+
+    state.history.push({
+      index: state.roundIndex,
+      lead,
+      deltaMe: mine.delta,
+      deltaThem: theirs.delta,
+    });
+
     const result = {
       type: 'round_result',
       roundIndex: state.roundIndex,
@@ -185,6 +205,20 @@ export function createDuel({
       deltas: { me: mine.delta, them: theirs.delta },
       scores: { me: state.raw.me, them: state.raw.them },
       display: { me: state.display.me, them: state.display.them },
+      // Everything the callout picker needs. Computed here so the UI renders no state of its own.
+      callout: {
+        prevLead,
+        lead,
+        prevMult: streakMultiplier(state.streak.me === 0 ? 0 : state.streak.me - 1) || 1,
+        mult: state.streakMult,
+        correct: mine.correct,
+        timeLeftMs: mine.timeLeftMs,
+        timeLimitMs: limit,
+        isFinalRound,
+        margin: lead,
+        maxDeficit: state.maxDeficit,
+        cleanSweep: isFinalRound && cleanSoFar,
+      },
     };
 
     state.reason = reason;
@@ -211,8 +245,15 @@ export function createDuel({
   }
 
   function endMatch() {
-    const me = { score: state.raw.me, accuracy: accuracy(state.stats.me.correct, state.stats.me.attempts), time: state.stats.me.timeMs };
-    const them = { score: state.raw.them, accuracy: accuracy(state.stats.them.correct, state.stats.them.attempts), time: state.stats.them.timeMs };
+    const pack = (side, raw) => ({
+      score: raw,
+      accuracy: accuracy(state.stats[side].correct, state.stats[side].attempts),
+      time: state.stats[side].timeMs,
+      correct: state.stats[side].correct,
+      attempts: state.stats[side].attempts,
+    });
+    const me = pack('me', state.raw.me);
+    const them = pack('them', state.raw.them);
     const outcome = resolveWinner(me, them);
 
     state.phase = 'ended';
@@ -234,6 +275,14 @@ export function createDuel({
 
   /* ---------- public API ---------- */
 
+  function select(optionIndex) {
+    if (state.phase !== 'open' || state.myPick != null) return false;
+    if (!(optionIndex >= 0 && optionIndex < (state.question?.options.length || 4))) return false;
+    state.selected = optionIndex;
+    emit();
+    return true;
+  }
+
   function start() {
     if (state.phase !== 'idle') return;
     if (!rounds.length) {
@@ -252,6 +301,7 @@ export function createDuel({
     if (clock - state.startedAt < 300) return false; // sub-300ms commits are input noise
     if (!(optionIndex >= 0 && optionIndex < (state.question?.options.length || 4))) return false;
 
+    state.selected = optionIndex;
     state.myPick = optionIndex;
     myCommitAt = clock;
     state.phase = 'locked';
@@ -338,5 +388,5 @@ export function createDuel({
     unsubscribed = true;
   }
 
-  return { start, commit, handleMessage, tick, destroy, getState: () => state };
+  return { start, select, commit, handleMessage, tick, destroy, getState: () => state };
 }

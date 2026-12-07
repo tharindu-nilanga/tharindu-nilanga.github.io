@@ -1,4 +1,4 @@
-/** Pure rendering helpers. No business logic, no state. */
+/** Rendering helpers — design system v2. No business logic, no state. */
 
 export function h(tag, props = {}, ...children) {
   const el = document.createElement(tag);
@@ -7,8 +7,8 @@ export function h(tag, props = {}, ...children) {
     if (k === 'class') el.className = v;
     else if (k === 'dataset') Object.assign(el.dataset, v);
     else if (k === 'html') el.innerHTML = v;
+    else if (k === 'text') el.textContent = v;
     else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
-    else if (k in el && k !== 'list') el[k] = v;
     else el.setAttribute(k, v);
   }
   for (const child of children.flat(Infinity)) {
@@ -23,138 +23,315 @@ export function clear(node) {
   return node;
 }
 
-function katexLib() {
-  return typeof globalThis !== 'undefined' ? globalThis.katex : null;
+const NS = 'http://www.w3.org/2000/svg';
+
+export function icon(name, cls = 'i') {
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', cls);
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(NS, 'use');
+  use.setAttribute('href', `#${name}`);
+  svg.appendChild(use);
+  return svg;
 }
 
-/**
- * Render one TeX expression.
- * `display: true` forces \displaystyle so fractions are full-size instead of
- * shrinking into the baseline — the difference between "readable maths" and
- * "a caption pretending to be an equation".
- */
+/* ---------------- maths ---------------- */
+
 export function tex(expr, opts = {}) {
   const span = document.createElement('span');
-  if (opts.display) span.className = 'tex-display';
-  const lib = katexLib();
+  const lib = typeof globalThis !== 'undefined' ? globalThis.katex : null;
   const source = String(expr ?? '');
-  if (!lib) {
-    span.textContent = source;
-    return span;
-  }
-  const rendered = opts.display ? `\\displaystyle ${source}` : source;
+  if (!lib) { span.textContent = source; return span; }
   try {
-    lib.render(rendered, span, { throwOnError: false, output: 'html', strict: 'ignore' });
-  } catch {
-    span.textContent = source;
-  }
+    lib.render(opts.display ? `\\displaystyle ${source}` : source, span,
+      { throwOnError: false, output: 'htmlAndMathml', strict: 'ignore' });
+  } catch { span.textContent = source; }
   return span;
 }
 
-/** Render a string containing $...$ math segments. */
 export function rich(text, opts = {}) {
   const frag = document.createDocumentFragment();
-  const parts = String(text ?? '').split('$');
-  parts.forEach((part, i) => {
+  String(text ?? '').split('$').forEach((part, i) => {
     if (!part) return;
     frag.appendChild(i % 2 === 1 ? tex(part, opts) : document.createTextNode(part));
   });
   return frag;
 }
 
-/** One working step per line. Never let two derivations share a line. */
 export function steps(lines) {
-  const wrap = document.createElement('div');
-  wrap.className = 'steps';
-  for (const line of lines) {
+  const wrap = h('div', { class: 'steps' });
+  for (const line of lines || []) {
     if (!line || !String(line).trim()) continue;
-    const row = document.createElement('div');
-    row.className = 'step';
-    row.appendChild(rich(line, { display: true }));
-    wrap.appendChild(row);
+    wrap.appendChild(h('div', { class: 'step' }, rich(line, { display: true })));
   }
   return wrap;
 }
 
-export const KEYS = ['1', '2', '3', '4'];
-export const LETTERS = ['A', 'B', 'C', 'D'];
+/* ---------------- numbers & chrome ---------------- */
 
-export function optionCard({ index, expr, state = null, disabled = false, onPick }) {
-  const label = h('span', { class: 'option-key' }, LETTERS[index]);
-  const body = h('span', { class: 'option-body' }, tex(expr, { display: true }));
-  const btn = h(
-    'button',
-    {
-      class: 'option' + (state ? ' ' + state : ''),
-      type: 'button',
-      disabled,
-      'data-index': index,
-      onclick: () => onPick && onPick(index),
-    },
-    label,
+export function fmt(n) {
+  const v = Math.round(Number(n) || 0);
+  return new Intl.NumberFormat('en-US').format(v).replace('-', '\u2212');
+}
+
+export function chip(label, variant = '') {
+  return h('span', { class: 'chip' + (variant ? ' ' + variant : '') }, label);
+}
+
+export function eyebrow(text) {
+  return h('span', { class: 'eyebrow' }, text);
+}
+
+const TIER_ORDER = ['Initiate', 'Apprentice', 'Solver', 'Tactician', 'Master', 'Apex Grandmaster'];
+const TIER_COLOR = {
+  Initiate: 'var(--rank-initiate)', Apprentice: 'var(--rank-apprentice)', Solver: 'var(--rank-solver)',
+  Tactician: 'var(--rank-tactician)', Master: 'var(--rank-master)', 'Apex Grandmaster': 'var(--rank-apex)',
+};
+
+export function tierName(rating) {
+  if (rating >= 1800) return 'Apex Grandmaster';
+  if (rating >= 1600) return 'Master';
+  if (rating >= 1400) return 'Tactician';
+  if (rating >= 1250) return 'Solver';
+  if (rating >= 1100) return 'Apprentice';
+  return 'Initiate';
+}
+
+/** Rank crest: chevrons in a rounded square — shape + colour, never colour alone (§2.3). */
+export function crest(tier, size = 44) {
+  const count = Math.max(1, TIER_ORDER.indexOf(tier) + 1);
+  const color = TIER_COLOR[tier] || TIER_COLOR.Initiate;
+
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', Math.round(size * 0.55));
+  svg.setAttribute('height', Math.round(size * 0.55));
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('fill', color);
+  const chevrons = Math.min(count, 4);
+  for (let i = 0; i < chevrons; i++) {
+    const y = 20 - i * 3.4;
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M5 ${y} L12 ${y - 5.4} L19 ${y} L12 ${y - 1.4} Z`);
+    p.setAttribute('opacity', i === 0 ? 1 : 0.5);
+    g.appendChild(p);
+  }
+  if (count >= 5) {
+    const star = document.createElementNS(NS, 'path');
+    star.setAttribute('d', 'M12 2.4l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z');
+    g.appendChild(star);
+  }
+  svg.appendChild(g);
+
+  const box = h('div', { class: 'crest', style: `width:${size}px;height:${size}px`, 'aria-hidden': 'true' });
+  box.appendChild(svg);
+  return box;
+}
+
+/** XP bar inside the current tier band (§6.9). */
+export function xpBar(rating) {
+  const bands = [0, 1100, 1250, 1400, 1600, 1800, 2400];
+  const i = Math.max(0, TIER_ORDER.indexOf(tierName(rating)));
+  const from = bands[i];
+  const to = bands[i + 1];
+  const pct = Math.max(0, Math.min(1, (rating - from) / Math.max(1, to - from)));
+  return h('div', { class: 'xp' },
+    h('div', { class: 'xp-track' }, h('div', { class: 'xp-fill', style: `width:${pct * 100}%` })),
+    h('div', { class: 'xp-label' },
+      h('span', {}, `${fmt(rating)} pts`),
+      h('span', {}, i >= TIER_ORDER.length - 1 ? 'top tier' : `${fmt(to - rating)} to ${TIER_ORDER[i + 1]}`)
+    )
+  );
+}
+
+/* ---------------- hand-drawn marks (§4.4) ---------------- */
+
+function strokeSvg(className, d) {
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'mark ' + className);
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(NS, 'path');
+  path.setAttribute('d', d);
+  path.setAttribute('pathLength', '1');
+  path.setAttribute('vector-effect', 'non-scaling-stroke');
+  svg.appendChild(path);
+  return svg;
+}
+
+/** A pen circle that overshoots a little, the way a hand does. */
+export function penCircle() {
+  return strokeSvg('circle',
+    'M 7 49 C 8 25, 29 7, 51 7 C 74 7, 94 25, 94 50 C 94 75, 73 93, 50 93 ' +
+    'C 28 93, 8 76, 7 51 C 7 47, 8 43, 10 40');
+}
+
+/** A pencil strike across the answer. */
+export function penStrike() {
+  return strokeSvg('strike', 'M 2 52 C 22 42, 44 60, 66 47 C 82 38, 91 56, 98 45');
+}
+
+/** The underline under the headline word. */
+export function squiggle() {
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 200 12');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+  // two passes, the way a marker goes over a line twice
+  const passes = [
+    ['M2 8.5 C 34 3, 70 12.5, 108 6.5 C 142 1.5, 172 9, 198 5', '1'],
+    ['M5 10 C 40 5, 74 13, 112 8.5 C 148 4, 176 10.5, 196 7.5', '.55'],
+  ];
+  passes.forEach(([d, opacity]) => {
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('pathLength', '1');
+    path.setAttribute('vector-effect', 'non-scaling-stroke');
+    if (opacity !== '1') path.setAttribute('opacity', opacity);
+    svg.appendChild(path);
+  });
+  return svg;
+}
+
+/* ---------------- round components ---------------- */
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+export function optionCard({ index, expr, state = 'idle', disabled = false, onPick }) {
+  const classes = ['option', state === 'idle' ? '' : state].filter(Boolean);
+
+  const texEl = h('span', { class: 'option-tex' }, tex(expr, { display: true }));
+  const body = h('span', { class: 'option-body' }, texEl);
+  if (state === 'wrong') texEl.appendChild(penStrike());
+
+  const card = h('button', {
+    class: classes.join(' '),
+    type: 'button',
+    disabled,
+    'data-index': index,
+    'aria-pressed': state === 'selected' ? 'true' : 'false',
+    onclick: () => onPick && onPick(index),
+  },
+    h('span', { class: 'option-key' }, LETTERS[index]),
     body
   );
-  return btn;
+
+  if (state === 'correct') texEl.appendChild(penCircle());
+  return card;
 }
 
-export function setOptionState(btn, state) {
-  btn.classList.remove('picked', 'correct', 'wrong', 'dim');
-  if (state) btn.classList.add(state);
-}
+/**
+ * Tug of war (§6.5). Notch = clamp(½ + Δ/(2·3·base), .04, .96); readout and notch both
+ * follow the DISPLAYED scores, with the raw truth as a micro-label.
+ */
+export function tugBar({ me = 0, them = 0, base = 210 }) {
+  const shownMe = Math.max(0, me);
+  const shownThem = Math.max(0, them);
+  const delta = shownMe - shownThem;
+  const pos = Math.max(0.04, Math.min(0.96, 0.5 + delta / (2 * 3 * base)));
 
-export function tugBar({ me = 0, them = 0 }) {
-  const a = Math.max(0, me);
-  const b = Math.max(0, them);
-  const spread = a + b;
-  const pct = spread === 0 ? 50 : (a / spread) * 100;
-  const left = Math.max(3, Math.min(97, pct));
-  const delta = Math.round(me - them);
+  const rawNote = (raw) => (raw < 0
+    ? h('div', { class: 'hint', style: 'font-family:var(--font-num);font-size:11px' }, `raw ${fmt(raw)}`)
+    : null);
 
-  const fill = h('div', { class: 'tug-fill', style: `width:${left}%` });
-  const marker = h('div', { class: 'tug-marker', style: `left:${left}%` });
-  const label = h(
-    'div',
-    { class: 'tug-delta ' + (delta > 0 ? 'ahead' : delta < 0 ? 'behind' : '') },
-    delta === 0 ? 'tied — no lead' : `${delta > 0 ? '+' : ''}${delta} ${delta > 0 ? 'ahead' : 'behind'}`
+  return h('div', { class: 'hud' },
+    h('div', { class: 'score-row' },
+      h('div', { class: 'score-side' },
+        h('span', { class: 'score-who' }, 'you'),
+        h('span', { class: 'score-mine' + (me < 0 ? ' neg' : '') }, fmt(shownMe)),
+        rawNote(me)),
+      h('div', { class: 'score-side right' },
+        h('span', { class: 'score-who' }, 'opponent'),
+        h('span', { class: 'score-theirs' + (them < 0 ? ' neg' : '') }, fmt(shownThem)),
+        rawNote(them))
+    ),
+    h('div', { class: 'tug' },
+      h('div', { class: 'tug-mine', style: `width:${pos * 100}%` }),
+      h('div', { class: 'tug-notch', style: `left:${pos * 100}%` })
+    ),
+    h('div', { class: 'tug-delta' + (delta > 0 ? ' ahead' : delta < 0 ? ' behind' : '') },
+      delta === 0 ? 'TIED' : `${delta > 0 ? '+' : '\u2212'}${fmt(Math.abs(delta))} ${delta > 0 ? 'ahead' : 'behind'}`
+    )
   );
-
-  return h('div', { class: 'tug-wrap' }, h('div', { class: 'tug' }, fill, marker), label);
 }
 
-export function opponentStrip(state) {
-  const text =
-    state === 'locked' ? 'opponent locked in'
-    : state === 'out_of_time' ? 'opponent out of time'
-    : 'opponent working';
-  return h('div', { class: 'opp-strip' }, h('span', { class: 'opp-dot ' + state }), text);
-}
-
-export function timerBlock({ remainingMs, limitMs }) {
+/** The pencil timer (§6.4) — the body shortens, the tip rides its right edge. */
+export function pencilTimer({ remainingMs, limitMs }) {
   const pct = Math.max(0, Math.min(1, limitMs ? remainingMs / limitMs : 0));
-  const cls = pct <= 0.08 ? 'timer crit' : pct <= 0.25 ? 'timer warn' : 'timer';
   const secs = Math.max(0, Math.ceil(remainingMs / 1000));
-  const clock = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
-  return h(
-    'div',
-    { class: cls },
-    h('div', { class: 'timer-row' }, h('span', {}, 'time left'), h('span', { class: 'timer-clock num' }, clock)),
-    h('div', { class: 'timer-track' }, h('div', { class: 'timer-fill', style: `width:${pct * 100}%` }))
+  const clock = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+  const cls = ['timer'];
+  if (pct <= 0.1) cls.push('crit', 'pulse');
+  else if (pct <= 0.25) cls.push('warn');
+
+  return h('div', { class: cls.join(' ') },
+    h('div', { class: 'timer-track' },
+      h('div', { class: 'timer-body', style: `width:calc(${pct * 100}% - 2px)` })
+    ),
+    h('span', { class: 'timer-clock' }, clock)
   );
 }
 
-let toastTimer = null;
+export function presence(state, who = 'opponent') {
+  const copy = state === 'locked' ? `${who} locked in`
+    : state === 'out_of_time' ? `${who} out of time`
+    : `${who} working`;
+  return h('div', { class: 'presence ' + state, role: 'status' },
+    h('span', { class: 'dot' }), h('span', {}, copy));
+}
+
+let calloutTimer = null;
+export function showCallout(text, tone = 'pencil') {
+  const layer = document.getElementById('callout-layer');
+  if (!layer) return;
+  clear(layer);
+  layer.appendChild(h('div', { class: 'callout ' + tone }, text));
+  clearTimeout(calloutTimer);
+  calloutTimer = setTimeout(() => clear(layer), 700);
+}
+
+export function accuracyRing(pct, size = 64) {
+  const r = (size - 12) / 2;
+  const c = 2 * Math.PI * r;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'accuracy-ring');
+  svg.setAttribute('width', size);
+  svg.setAttribute('height', size);
+  svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+  svg.setAttribute('aria-label', `${Math.round(pct * 100)}% accuracy`);
+
+  const track = document.createElementNS(NS, 'circle');
+  track.setAttribute('class', 'track');
+  track.setAttribute('cx', size / 2); track.setAttribute('cy', size / 2); track.setAttribute('r', r);
+
+  const value = document.createElementNS(NS, 'circle');
+  value.setAttribute('class', 'value');
+  value.setAttribute('cx', size / 2); value.setAttribute('cy', size / 2); value.setAttribute('r', r);
+  value.setAttribute('stroke-dasharray', `${Math.max(0, Math.min(1, pct)) * c} ${c}`);
+
+  const label = document.createElementNS(NS, 'text');
+  label.setAttribute('x', size / 2); label.setAttribute('y', size / 2 + 5);
+  label.setAttribute('text-anchor', 'middle');
+  label.setAttribute('fill', 'currentColor');
+  label.setAttribute('font-size', '15');
+  label.setAttribute('font-family', 'JetBrains Mono, monospace');
+  label.textContent = `${Math.round(pct * 100)}%`;
+
+  svg.append(track, value, label);
+  return svg;
+}
+
 export function toast(message) {
   let node = document.querySelector('.toast');
   if (!node) {
-    node = h('div', { class: 'toast' });
+    node = h('div', { class: 'toast', role: 'status' });
     document.body.appendChild(node);
   }
   node.textContent = message;
   node.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => node.classList.remove('show'), 2600);
-}
-
-export function fmt(n) {
-  return new Intl.NumberFormat().format(n);
+  clearTimeout(node._t);
+  node._t = setTimeout(() => node.classList.remove('show'), 2600);
 }

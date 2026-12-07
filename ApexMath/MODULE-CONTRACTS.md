@@ -71,7 +71,7 @@ resolveWinner({scoreA, accA, timeA}, {scoreB, accB, timeB}) -> {winner:'a'|'b'|'
 
 ```js
 mulberry32(seed:int) -> () => float in [0,1)
-seedFromCode(code:string) -> int          // case-insensitive base32, 5 chars
+seedFromCode(code:string) -> int          // 6 chars, ambiguity-free alphabet (no I/L/O)
 codeFromSeed(seed:int) -> string
 shuffleSeeded(arr:any[], rng) -> any[]    // new array, Fisher–Yates
 encodeReplay({seed, picks, scores}) -> string    // URL-fragment safe
@@ -105,7 +105,10 @@ renderAutopsy(question, pickedIndex) -> HTMLElement
 
 ```js
 createDuel({ role:'host'|'guest'|'bot', config:{level, count}, seed, send(msg), onUpdate(state) })
-  -> { handleMessage(msg), commit(optionIndex), start(), destroy() }
+  -> { handleMessage(msg), select(optionIndex), commit(optionIndex), start(), tick(now), destroy(), getState() }
+
+// select() highlights an option and is fully reversible; commit() locks it.
+// state.selected is the highlight, state.myPick is the lock (§7.2 of DESIGN.md).
 ```
 
 `state` shape (the only thing `ui.js` may read):
@@ -115,7 +118,8 @@ createDuel({ role:'host'|'guest'|'bot', config:{level, count}, seed, send(msg), 
   phase: 'idle'|'countdown'|'open'|'locked'|'resolved'|'ended',
   roundIndex, totalRounds,
   question,                       // {prompt, options[]} — never correctIndex before resolve
-  myPick: int|null,
+  myPick: int|null,             // committed
+  selected: int|null,           // highlighted, reversible until commit
   opponent: 'working'|'locked'|'out_of_time',   // coarse. no timestamp, no correctness
   raw: {me, them}, display: {me, them},
   lastResult: null | {correctIndex, myVerdict, theirVerdict, explanation, autopsies, deltas, resolveAt, reason},
@@ -188,6 +192,7 @@ toggleMute() -> boolean
 | type | dir | payload |
 |---|---|---|
 | `hello` | both | `{name, rating, version}` |
+| `round_locked` note | — | the referee also receives `optionIndex`; the public state never does before resolution |
 | `ready` | both→host | `{ready}` |
 | `round_start` | host→guest | `{roundIndex, prompt, options[], timeLimitMs, startsAt}` |
 | `round_locked` | both→host, host→both | `{roundIndex, playerId, optionIndex}` — the referee needs the option to score it; it never reaches the public state or the other player's UI before resolution |
