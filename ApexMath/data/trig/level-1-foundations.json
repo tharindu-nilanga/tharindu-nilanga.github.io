@@ -4,162 +4,162 @@
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = \\frac{5}{13}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\sin\\theta = \\frac{20}{29}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{34}{13}",
-      "\\frac{13}{17}",
-      "\\frac{17}{13}",
-      "-\\frac{17}{13}"
+      "- \\frac{841}{799}",
+      "\\frac{799}{841}",
+      "- \\frac{1598}{841}",
+      "- \\frac{799}{841}"
     ],
-    "correctIndex": 2,
-    "answerExpr": "17/13",
+    "correctIndex": 3,
+    "answerExpr": "-799/841",
     "distractors": {
-      "3": {
-        "kind": "sign-flip"
-      },
       "0": {
-        "kind": "factor-two"
+        "kind": "reciprocal"
       },
       "1": {
-        "kind": "reciprocal"
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant I, so $\\cos\\theta = \\frac{12}{13}$",
-      "$\\sin\\theta + \\cos\\theta = \\frac{5}{13} + \\left(\\frac{12}{13}\\right) = \\frac{17}{13}$"
+      "$\\theta$ is in Quadrant II, so $\\cos\\theta = - \\frac{21}{29}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{20}{29}\\right)\\left(- \\frac{21}{29}\\right) = - \\frac{840}{841}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{41}{841}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = - \\frac{840}{841} + \\frac{41}{841} = - \\frac{799}{841}$"
     ],
-    "explanation": "\\theta lies in Quadrant I, so \\cos\\theta = \\frac{12}{13} \\sin\\theta + \\cos\\theta = \\frac{5}{13} + \\left(\\frac{12}{13}\\right) = \\frac{17}{13}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant II, so \\cos\\theta = - \\frac{21}{29} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(\\frac{20}{29})(- \\frac{21}{29}) = - \\frac{840}{841} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{41}{841} \\sin 2\\theta + \\cos 2\\theta = - \\frac{840}{841} + \\frac{41}{841} = - \\frac{799}{841}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0002",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = -\\frac{8}{17}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "subtopic": "exact-values",
+    "prompt": "Given $\\sin\\theta = \\frac{8}{17}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "\\frac{802}{289}",
-      "-\\frac{401}{289}",
-      "\\frac{289}{401}",
-      "\\frac{401}{289}"
+      "\\frac{46}{17}",
+      "\\frac{7}{17}",
+      "\\frac{23}{17}",
+      "- \\frac{23}{17}"
     ],
-    "correctIndex": 3,
-    "answerExpr": "401/289",
+    "correctIndex": 2,
+    "answerExpr": "23/17",
     "distractors": {
-      "1": {
-        "kind": "sign-flip"
-      },
       "0": {
         "kind": "factor-two"
       },
-      "2": {
-        "kind": "reciprocal"
+      "1": {
+        "kind": "quadrant-miss"
+      },
+      "3": {
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant III, so take the signs: $\\cos\\theta = -\\frac{15}{17}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{8}{17}\\right)\\left(-\\frac{15}{17}\\right) = \\frac{240}{289}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{240}{289} + \\frac{161}{289} = \\frac{401}{289}$"
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{15}{17}$",
+      "$\\sin\\theta + \\cos\\theta = \\frac{8}{17} + \\left(\\frac{15}{17}\\right) = \\frac{23}{17}$"
     ],
-    "explanation": "\\theta lies in Quadrant III, so take the signs: \\cos\\theta = -\\frac{15}{17} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{8}{17}\\right)\\left(-\\frac{15}{17}\\right) = \\frac{240}{289} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289} \\sin 2\\theta + \\cos 2\\theta = \\frac{240}{289} + \\frac{161}{289} = \\frac{401}{289}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant I, so \\cos\\theta = \\frac{15}{17} \\sin\\theta + \\cos\\theta = \\frac{8}{17} + (\\frac{15}{17}) = \\frac{23}{17}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0003",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = \\frac{9}{41}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\sin\\theta = - \\frac{20}{29}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "-\\frac{41}{31}",
-      "-\\frac{62}{41}",
-      "-\\frac{31}{41}",
-      "\\frac{31}{41}"
+      "- \\frac{1598}{841}",
+      "- \\frac{799}{841}",
+      "\\frac{799}{841}",
+      "- \\frac{841}{799}"
     ],
-    "correctIndex": 2,
-    "answerExpr": "-31/41",
+    "correctIndex": 1,
+    "answerExpr": "-799/841",
     "distractors": {
-      "3": {
-        "kind": "sign-flip"
-      },
-      "1": {
+      "0": {
         "kind": "factor-two"
       },
-      "0": {
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
         "kind": "reciprocal"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant II, so $\\cos\\theta = -\\frac{40}{41}$",
-      "$\\sin\\theta + \\cos\\theta = \\frac{9}{41} + \\left(-\\frac{40}{41}\\right) = -\\frac{31}{41}$"
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{21}{29}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(- \\frac{20}{29}\\right)\\left(\\frac{21}{29}\\right) = - \\frac{840}{841}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{41}{841}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = - \\frac{840}{841} + \\frac{41}{841} = - \\frac{799}{841}$"
     ],
-    "explanation": "\\theta lies in Quadrant II, so \\cos\\theta = -\\frac{40}{41} \\sin\\theta + \\cos\\theta = \\frac{9}{41} + \\left(-\\frac{40}{41}\\right) = -\\frac{31}{41}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{21}{29} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(- \\frac{20}{29})(\\frac{21}{29}) = - \\frac{840}{841} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{41}{841} \\sin 2\\theta + \\cos 2\\theta = - \\frac{840}{841} + \\frac{41}{841} = - \\frac{799}{841}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0004",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = -\\frac{7}{25}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "subtopic": "exact-values",
+    "prompt": "Given $\\sin\\theta = \\frac{3}{5}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "\\frac{625}{191}",
-      "\\frac{382}{625}",
-      "\\frac{191}{625}",
-      "-\\frac{191}{625}"
+      "- \\frac{2}{5}",
+      "- \\frac{7}{5}",
+      "- \\frac{1}{5}",
+      "\\frac{1}{5}"
     ],
     "correctIndex": 2,
-    "answerExpr": "191/625",
+    "answerExpr": "-1/5",
     "distractors": {
-      "3": {
-        "kind": "sign-flip"
-      },
-      "1": {
+      "0": {
         "kind": "factor-two"
       },
-      "0": {
-        "kind": "reciprocal"
+      "1": {
+        "kind": "quadrant-miss"
+      },
+      "3": {
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant IV, so take the signs: $\\cos\\theta = \\frac{24}{25}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{7}{25}\\right)\\left(\\frac{24}{25}\\right) = -\\frac{336}{625}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = -\\frac{336}{625} + \\frac{527}{625} = \\frac{191}{625}$"
+      "$\\theta$ is in Quadrant II, so $\\cos\\theta = - \\frac{4}{5}$",
+      "$\\sin\\theta + \\cos\\theta = \\frac{3}{5} + \\left(- \\frac{4}{5}\\right) = - \\frac{1}{5}$"
     ],
-    "explanation": "\\theta lies in Quadrant IV, so take the signs: \\cos\\theta = \\frac{24}{25} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{7}{25}\\right)\\left(\\frac{24}{25}\\right) = -\\frac{336}{625} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625} \\sin 2\\theta + \\cos 2\\theta = -\\frac{336}{625} + \\frac{527}{625} = \\frac{191}{625}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant II, so \\cos\\theta = - \\frac{4}{5} \\sin\\theta + \\cos\\theta = \\frac{3}{5} + (- \\frac{4}{5}) = - \\frac{1}{5}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0005",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = -\\frac{7}{25}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\sin\\theta = \\frac{3}{5}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{17}{25}",
-      "\\frac{34}{25}",
-      "-\\frac{17}{25}",
-      "\\frac{25}{17}"
+      "\\frac{62}{25}",
+      "\\frac{31}{25}",
+      "- \\frac{31}{25}",
+      "\\frac{25}{31}"
     ],
-    "correctIndex": 0,
-    "answerExpr": "17/25",
+    "correctIndex": 1,
+    "answerExpr": "31/25",
     "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
       "2": {
         "kind": "sign-flip"
-      },
-      "1": {
-        "kind": "factor-two"
       },
       "3": {
         "kind": "reciprocal"
@@ -167,45 +167,49 @@
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant IV, so $\\cos\\theta = \\frac{24}{25}$",
-      "$\\sin\\theta + \\cos\\theta = -\\frac{7}{25} + \\left(\\frac{24}{25}\\right) = \\frac{17}{25}$"
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{4}{5}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{3}{5}\\right)\\left(\\frac{4}{5}\\right) = \\frac{24}{25}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{24}{25} + \\frac{7}{25} = \\frac{31}{25}$"
     ],
-    "explanation": "\\theta lies in Quadrant IV, so \\cos\\theta = \\frac{24}{25} \\sin\\theta + \\cos\\theta = -\\frac{7}{25} + \\left(\\frac{24}{25}\\right) = \\frac{17}{25}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant I, so \\cos\\theta = \\frac{4}{5} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(\\frac{3}{5})(\\frac{4}{5}) = \\frac{24}{25} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25} \\sin 2\\theta + \\cos 2\\theta = \\frac{24}{25} + \\frac{7}{25} = \\frac{31}{25}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0006",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = -\\frac{5}{13}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\sin\\theta = \\frac{3}{5}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "-\\frac{17}{13}",
-      "\\frac{17}{13}",
-      "-\\frac{13}{17}",
-      "-\\frac{34}{13}"
+      "\\frac{17}{25}",
+      "- \\frac{25}{17}",
+      "- \\frac{17}{25}",
+      "- \\frac{34}{25}"
     ],
-    "correctIndex": 0,
-    "answerExpr": "-17/13",
+    "correctIndex": 2,
+    "answerExpr": "-17/25",
     "distractors": {
-      "1": {
+      "0": {
         "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "reciprocal"
       },
       "3": {
         "kind": "factor-two"
-      },
-      "2": {
-        "kind": "reciprocal"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant III, so $\\cos\\theta = -\\frac{12}{13}$",
-      "$\\sin\\theta + \\cos\\theta = -\\frac{5}{13} + \\left(-\\frac{12}{13}\\right) = -\\frac{17}{13}$"
+      "$\\theta$ is in Quadrant II, so $\\cos\\theta = - \\frac{4}{5}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{3}{5}\\right)\\left(- \\frac{4}{5}\\right) = - \\frac{24}{25}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = - \\frac{24}{25} + \\frac{7}{25} = - \\frac{17}{25}$"
     ],
-    "explanation": "\\theta lies in Quadrant III, so \\cos\\theta = -\\frac{12}{13} \\sin\\theta + \\cos\\theta = -\\frac{5}{13} + \\left(-\\frac{12}{13}\\right) = -\\frac{17}{13}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant II, so \\cos\\theta = - \\frac{4}{5} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(\\frac{3}{5})(- \\frac{4}{5}) = - \\frac{24}{25} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25} \\sin 2\\theta + \\cos 2\\theta = - \\frac{24}{25} + \\frac{7}{25} = - \\frac{17}{25}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0007",
@@ -213,33 +217,33 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = \\frac{9}{41}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "prompt": "Given $\\sin\\theta = \\frac{5}{13}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "-\\frac{49}{41}",
-      "\\frac{41}{49}",
-      "\\frac{98}{41}",
-      "\\frac{49}{41}"
+      "\\frac{34}{13}",
+      "- \\frac{17}{13}",
+      "\\frac{17}{13}",
+      "\\frac{7}{13}"
     ],
-    "correctIndex": 3,
-    "answerExpr": "49/41",
+    "correctIndex": 2,
+    "answerExpr": "17/13",
     "distractors": {
       "0": {
-        "kind": "sign-flip"
-      },
-      "2": {
         "kind": "factor-two"
       },
       "1": {
-        "kind": "reciprocal"
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "quadrant-miss"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant I, so $\\cos\\theta = \\frac{40}{41}$",
-      "$\\sin\\theta + \\cos\\theta = \\frac{9}{41} + \\left(\\frac{40}{41}\\right) = \\frac{49}{41}$"
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{12}{13}$",
+      "$\\sin\\theta + \\cos\\theta = \\frac{5}{13} + \\left(\\frac{12}{13}\\right) = \\frac{17}{13}$"
     ],
-    "explanation": "\\theta lies in Quadrant I, so \\cos\\theta = \\frac{40}{41} \\sin\\theta + \\cos\\theta = \\frac{9}{41} + \\left(\\frac{40}{41}\\right) = \\frac{49}{41}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant I, so \\cos\\theta = \\frac{12}{13} \\sin\\theta + \\cos\\theta = \\frac{5}{13} + (\\frac{12}{13}) = \\frac{17}{13}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0008",
@@ -247,35 +251,35 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = \\frac{20}{29}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = \\frac{8}{17}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "-\\frac{1598}{841}",
-      "\\frac{799}{841}",
-      "-\\frac{841}{799}",
-      "-\\frac{799}{841}"
+      "- \\frac{289}{79}",
+      "- \\frac{158}{289}",
+      "\\frac{79}{289}",
+      "- \\frac{79}{289}"
     ],
     "correctIndex": 3,
-    "answerExpr": "-799/841",
+    "answerExpr": "-79/289",
     "distractors": {
-      "1": {
-        "kind": "sign-flip"
-      },
       "0": {
+        "kind": "reciprocal"
+      },
+      "1": {
         "kind": "factor-two"
       },
       "2": {
-        "kind": "reciprocal"
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant II, so take the signs: $\\cos\\theta = -\\frac{21}{29}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{20}{29}\\right)\\left(-\\frac{21}{29}\\right) = -\\frac{840}{841}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{41}{841}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = -\\frac{840}{841} + \\frac{41}{841} = -\\frac{799}{841}$"
+      "$\\theta$ is in Quadrant II, so $\\cos\\theta = - \\frac{15}{17}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{8}{17}\\right)\\left(- \\frac{15}{17}\\right) = - \\frac{240}{289}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = - \\frac{240}{289} + \\frac{161}{289} = - \\frac{79}{289}$"
     ],
-    "explanation": "\\theta lies in Quadrant II, so take the signs: \\cos\\theta = -\\frac{21}{29} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{20}{29}\\right)\\left(-\\frac{21}{29}\\right) = -\\frac{840}{841} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{41}{841} \\sin 2\\theta + \\cos 2\\theta = -\\frac{840}{841} + \\frac{41}{841} = -\\frac{799}{841}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant II, so \\cos\\theta = - \\frac{15}{17} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(\\frac{8}{17})(- \\frac{15}{17}) = - \\frac{240}{289} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289} \\sin 2\\theta + \\cos 2\\theta = - \\frac{240}{289} + \\frac{161}{289} = - \\frac{79}{289}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0009",
@@ -283,33 +287,33 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = \\frac{3}{5}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{7}{25}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "\\frac{7}{5}",
-      "-\\frac{7}{5}",
-      "\\frac{14}{5}",
-      "\\frac{5}{7}"
+      "\\frac{31}{25}",
+      "- \\frac{31}{25}",
+      "- \\frac{17}{25}",
+      "- \\frac{62}{25}"
     ],
-    "correctIndex": 0,
-    "answerExpr": "7/5",
+    "correctIndex": 1,
+    "answerExpr": "-31/25",
     "distractors": {
-      "1": {
+      "0": {
         "kind": "sign-flip"
       },
       "2": {
-        "kind": "factor-two"
+        "kind": "quadrant-miss"
       },
       "3": {
-        "kind": "reciprocal"
+        "kind": "factor-two"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant I, so $\\cos\\theta = \\frac{4}{5}$",
-      "$\\sin\\theta + \\cos\\theta = \\frac{3}{5} + \\left(\\frac{4}{5}\\right) = \\frac{7}{5}$"
+      "$\\theta$ is in Quadrant III, so $\\cos\\theta = - \\frac{24}{25}$",
+      "$\\sin\\theta + \\cos\\theta = - \\frac{7}{25} + \\left(- \\frac{24}{25}\\right) = - \\frac{31}{25}$"
     ],
-    "explanation": "\\theta lies in Quadrant I, so \\cos\\theta = \\frac{4}{5} \\sin\\theta + \\cos\\theta = \\frac{3}{5} + \\left(\\frac{4}{5}\\right) = \\frac{7}{5}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant III, so \\cos\\theta = - \\frac{24}{25} \\sin\\theta + \\cos\\theta = - \\frac{7}{25} + (- \\frac{24}{25}) = - \\frac{31}{25}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0010",
@@ -317,71 +321,69 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = \\frac{9}{41}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{7}{25}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{1681}{2239}",
-      "-\\frac{2239}{1681}",
-      "\\frac{4478}{1681}",
-      "\\frac{2239}{1681}"
+      "- \\frac{863}{625}",
+      "\\frac{625}{863}",
+      "\\frac{1726}{625}",
+      "\\frac{863}{625}"
     ],
     "correctIndex": 3,
-    "answerExpr": "2239/1681",
+    "answerExpr": "863/625",
     "distractors": {
-      "1": {
+      "0": {
         "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "reciprocal"
       },
       "2": {
         "kind": "factor-two"
-      },
-      "0": {
-        "kind": "reciprocal"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant I, so take the signs: $\\cos\\theta = \\frac{40}{41}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{9}{41}\\right)\\left(\\frac{40}{41}\\right) = \\frac{720}{1681}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{720}{1681} + \\frac{1519}{1681} = \\frac{2239}{1681}$"
+      "$\\theta$ is in Quadrant III, so $\\cos\\theta = - \\frac{24}{25}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(- \\frac{7}{25}\\right)\\left(- \\frac{24}{25}\\right) = \\frac{336}{625}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{336}{625} + \\frac{527}{625} = \\frac{863}{625}$"
     ],
-    "explanation": "\\theta lies in Quadrant I, so take the signs: \\cos\\theta = \\frac{40}{41} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{9}{41}\\right)\\left(\\frac{40}{41}\\right) = \\frac{720}{1681} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681} \\sin 2\\theta + \\cos 2\\theta = \\frac{720}{1681} + \\frac{1519}{1681} = \\frac{2239}{1681}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant III, so \\cos\\theta = - \\frac{24}{25} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(- \\frac{7}{25})(- \\frac{24}{25}) = \\frac{336}{625} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625} \\sin 2\\theta + \\cos 2\\theta = \\frac{336}{625} + \\frac{527}{625} = \\frac{863}{625}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0011",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = \\frac{9}{41}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "subtopic": "exact-values",
+    "prompt": "Given $\\sin\\theta = - \\frac{9}{41}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "\\frac{799}{1681}",
-      "\\frac{1681}{799}",
-      "-\\frac{799}{1681}",
-      "\\frac{1598}{1681}"
+      "- \\frac{31}{41}",
+      "\\frac{49}{41}",
+      "- \\frac{49}{41}",
+      "- \\frac{98}{41}"
     ],
-    "correctIndex": 0,
-    "answerExpr": "799/1681",
+    "correctIndex": 2,
+    "answerExpr": "-49/41",
     "distractors": {
-      "2": {
+      "0": {
+        "kind": "quadrant-miss"
+      },
+      "1": {
         "kind": "sign-flip"
       },
       "3": {
         "kind": "factor-two"
-      },
-      "1": {
-        "kind": "reciprocal"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant II, so take the signs: $\\cos\\theta = -\\frac{40}{41}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{9}{41}\\right)\\left(-\\frac{40}{41}\\right) = -\\frac{720}{1681}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = -\\frac{720}{1681} + \\frac{1519}{1681} = \\frac{799}{1681}$"
+      "$\\theta$ is in Quadrant III, so $\\cos\\theta = - \\frac{40}{41}$",
+      "$\\sin\\theta + \\cos\\theta = - \\frac{9}{41} + \\left(- \\frac{40}{41}\\right) = - \\frac{49}{41}$"
     ],
-    "explanation": "\\theta lies in Quadrant II, so take the signs: \\cos\\theta = -\\frac{40}{41} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{9}{41}\\right)\\left(-\\frac{40}{41}\\right) = -\\frac{720}{1681} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681} \\sin 2\\theta + \\cos 2\\theta = -\\frac{720}{1681} + \\frac{1519}{1681} = \\frac{799}{1681}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant III, so \\cos\\theta = - \\frac{40}{41} \\sin\\theta + \\cos\\theta = - \\frac{9}{41} + (- \\frac{40}{41}) = - \\frac{49}{41}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0012",
@@ -389,35 +391,35 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = \\frac{7}{25}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = \\frac{9}{41}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{625}{191}",
-      "-\\frac{191}{625}",
-      "\\frac{382}{625}",
-      "\\frac{191}{625}"
+      "\\frac{1598}{1681}",
+      "\\frac{799}{1681}",
+      "- \\frac{799}{1681}",
+      "\\frac{1681}{799}"
     ],
-    "correctIndex": 3,
-    "answerExpr": "191/625",
+    "correctIndex": 1,
+    "answerExpr": "799/1681",
     "distractors": {
-      "1": {
-        "kind": "sign-flip"
-      },
-      "2": {
+      "0": {
         "kind": "factor-two"
       },
-      "0": {
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
         "kind": "reciprocal"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant II, so take the signs: $\\cos\\theta = -\\frac{24}{25}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{7}{25}\\right)\\left(-\\frac{24}{25}\\right) = -\\frac{336}{625}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = -\\frac{336}{625} + \\frac{527}{625} = \\frac{191}{625}$"
+      "$\\theta$ is in Quadrant II, so $\\cos\\theta = - \\frac{40}{41}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{9}{41}\\right)\\left(- \\frac{40}{41}\\right) = - \\frac{720}{1681}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = - \\frac{720}{1681} + \\frac{1519}{1681} = \\frac{799}{1681}$"
     ],
-    "explanation": "\\theta lies in Quadrant II, so take the signs: \\cos\\theta = -\\frac{24}{25} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{7}{25}\\right)\\left(-\\frac{24}{25}\\right) = -\\frac{336}{625} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625} \\sin 2\\theta + \\cos 2\\theta = -\\frac{336}{625} + \\frac{527}{625} = \\frac{191}{625}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant II, so \\cos\\theta = - \\frac{40}{41} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(\\frac{9}{41})(- \\frac{40}{41}) = - \\frac{720}{1681} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681} \\sin 2\\theta + \\cos 2\\theta = - \\frac{720}{1681} + \\frac{1519}{1681} = \\frac{799}{1681}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0013",
@@ -425,49 +427,15 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = \\frac{20}{29}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "prompt": "Given $\\sin\\theta = \\frac{7}{25}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "\\frac{1}{29}",
-      "-29",
-      "-\\frac{1}{29}",
-      "-\\frac{2}{29}"
+      "- \\frac{17}{25}",
+      "\\frac{17}{25}",
+      "- \\frac{34}{25}",
+      "- \\frac{31}{25}"
     ],
-    "correctIndex": 2,
-    "answerExpr": "-1/29",
-    "distractors": {
-      "0": {
-        "kind": "sign-flip"
-      },
-      "3": {
-        "kind": "factor-two"
-      },
-      "1": {
-        "kind": "reciprocal"
-      }
-    },
-    "timeTargetSec": 90,
-    "working": [
-      "$\\theta$ lies in Quadrant II, so $\\cos\\theta = -\\frac{21}{29}$",
-      "$\\sin\\theta + \\cos\\theta = \\frac{20}{29} + \\left(-\\frac{21}{29}\\right) = -\\frac{1}{29}$"
-    ],
-    "explanation": "\\theta lies in Quadrant II, so \\cos\\theta = -\\frac{21}{29} \\sin\\theta + \\cos\\theta = \\frac{20}{29} + \\left(-\\frac{21}{29}\\right) = -\\frac{1}{29}",
-    "sourceRef": "generated:procedural-v1"
-  },
-  {
-    "id": "trig-l1-0014",
-    "schemaVersion": 2,
-    "topic": "trigonometry",
-    "level": 1,
-    "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = -\\frac{12}{37}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\theta + \\cos\\theta$.",
-    "options": [
-      "-\\frac{37}{47}",
-      "\\frac{47}{37}",
-      "-\\frac{94}{37}",
-      "-\\frac{47}{37}"
-    ],
-    "correctIndex": 3,
-    "answerExpr": "-47/37",
+    "correctIndex": 0,
+    "answerExpr": "-17/25",
     "distractors": {
       "1": {
         "kind": "sign-flip"
@@ -475,53 +443,87 @@
       "2": {
         "kind": "factor-two"
       },
-      "0": {
-        "kind": "reciprocal"
+      "3": {
+        "kind": "quadrant-miss"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant III, so $\\cos\\theta = -\\frac{35}{37}$",
-      "$\\sin\\theta + \\cos\\theta = -\\frac{12}{37} + \\left(-\\frac{35}{37}\\right) = -\\frac{47}{37}$"
+      "$\\theta$ is in Quadrant II, so $\\cos\\theta = - \\frac{24}{25}$",
+      "$\\sin\\theta + \\cos\\theta = \\frac{7}{25} + \\left(- \\frac{24}{25}\\right) = - \\frac{17}{25}$"
     ],
-    "explanation": "\\theta lies in Quadrant III, so \\cos\\theta = -\\frac{35}{37} \\sin\\theta + \\cos\\theta = -\\frac{12}{37} + \\left(-\\frac{35}{37}\\right) = -\\frac{47}{37}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant II, so \\cos\\theta = - \\frac{24}{25} \\sin\\theta + \\cos\\theta = \\frac{7}{25} + (- \\frac{24}{25}) = - \\frac{17}{25}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l1-0014",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 1,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\sin\\theta = - \\frac{8}{17}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "options": [
+      "\\frac{401}{289}",
+      "\\frac{802}{289}",
+      "\\frac{289}{401}",
+      "- \\frac{401}{289}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "401/289",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 90,
+    "working": [
+      "$\\theta$ is in Quadrant III, so $\\cos\\theta = - \\frac{15}{17}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(- \\frac{8}{17}\\right)\\left(- \\frac{15}{17}\\right) = \\frac{240}{289}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{240}{289} + \\frac{161}{289} = \\frac{401}{289}$"
+    ],
+    "explanation": "\\theta is in Quadrant III, so \\cos\\theta = - \\frac{15}{17} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(- \\frac{8}{17})(- \\frac{15}{17}) = \\frac{240}{289} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289} \\sin 2\\theta + \\cos 2\\theta = \\frac{240}{289} + \\frac{161}{289} = \\frac{401}{289}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0015",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = \\frac{8}{17}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "subtopic": "exact-values",
+    "prompt": "Given $\\sin\\theta = - \\frac{9}{41}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "-\\frac{158}{289}",
-      "\\frac{79}{289}",
-      "-\\frac{79}{289}",
-      "-\\frac{289}{79}"
+      "\\frac{31}{41}",
+      "\\frac{49}{41}",
+      "\\frac{62}{41}",
+      "- \\frac{31}{41}"
     ],
-    "correctIndex": 2,
-    "answerExpr": "-79/289",
+    "correctIndex": 0,
+    "answerExpr": "31/41",
     "distractors": {
       "1": {
-        "kind": "sign-flip"
+        "kind": "quadrant-miss"
       },
-      "0": {
+      "2": {
         "kind": "factor-two"
       },
       "3": {
-        "kind": "reciprocal"
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant II, so take the signs: $\\cos\\theta = -\\frac{15}{17}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{8}{17}\\right)\\left(-\\frac{15}{17}\\right) = -\\frac{240}{289}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = -\\frac{240}{289} + \\frac{161}{289} = -\\frac{79}{289}$"
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{40}{41}$",
+      "$\\sin\\theta + \\cos\\theta = - \\frac{9}{41} + \\left(\\frac{40}{41}\\right) = \\frac{31}{41}$"
     ],
-    "explanation": "\\theta lies in Quadrant II, so take the signs: \\cos\\theta = -\\frac{15}{17} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{8}{17}\\right)\\left(-\\frac{15}{17}\\right) = -\\frac{240}{289} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289} \\sin 2\\theta + \\cos 2\\theta = -\\frac{240}{289} + \\frac{161}{289} = -\\frac{79}{289}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{40}{41} \\sin\\theta + \\cos\\theta = - \\frac{9}{41} + (\\frac{40}{41}) = \\frac{31}{41}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0016",
@@ -529,33 +531,33 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = -\\frac{3}{5}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "prompt": "Given $\\sin\\theta = \\frac{9}{41}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "\\frac{2}{5}",
-      "\\frac{1}{5}",
-      "5",
-      "-\\frac{1}{5}"
+      "\\frac{31}{41}",
+      "- \\frac{62}{41}",
+      "- \\frac{31}{41}",
+      "- \\frac{49}{41}"
     ],
-    "correctIndex": 1,
-    "answerExpr": "1/5",
+    "correctIndex": 2,
+    "answerExpr": "-31/41",
     "distractors": {
-      "3": {
+      "0": {
         "kind": "sign-flip"
       },
-      "0": {
+      "1": {
         "kind": "factor-two"
       },
-      "2": {
-        "kind": "reciprocal"
+      "3": {
+        "kind": "quadrant-miss"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant IV, so $\\cos\\theta = \\frac{4}{5}$",
-      "$\\sin\\theta + \\cos\\theta = -\\frac{3}{5} + \\left(\\frac{4}{5}\\right) = \\frac{1}{5}$"
+      "$\\theta$ is in Quadrant II, so $\\cos\\theta = - \\frac{40}{41}$",
+      "$\\sin\\theta + \\cos\\theta = \\frac{9}{41} + \\left(- \\frac{40}{41}\\right) = - \\frac{31}{41}$"
     ],
-    "explanation": "\\theta lies in Quadrant IV, so \\cos\\theta = \\frac{4}{5} \\sin\\theta + \\cos\\theta = -\\frac{3}{5} + \\left(\\frac{4}{5}\\right) = \\frac{1}{5}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant II, so \\cos\\theta = - \\frac{40}{41} \\sin\\theta + \\cos\\theta = \\frac{9}{41} + (- \\frac{40}{41}) = - \\frac{31}{41}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0017",
@@ -563,35 +565,35 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = -\\frac{9}{41}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{3}{5}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{1598}{1681}",
-      "\\frac{1681}{799}",
-      "\\frac{799}{1681}",
-      "-\\frac{799}{1681}"
+      "\\frac{17}{25}",
+      "- \\frac{25}{17}",
+      "- \\frac{17}{25}",
+      "- \\frac{34}{25}"
     ],
     "correctIndex": 2,
-    "answerExpr": "799/1681",
+    "answerExpr": "-17/25",
     "distractors": {
-      "3": {
-        "kind": "sign-flip"
-      },
       "0": {
-        "kind": "factor-two"
+        "kind": "sign-flip"
       },
       "1": {
         "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "factor-two"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant IV, so take the signs: $\\cos\\theta = \\frac{40}{41}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{9}{41}\\right)\\left(\\frac{40}{41}\\right) = -\\frac{720}{1681}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = -\\frac{720}{1681} + \\frac{1519}{1681} = \\frac{799}{1681}$"
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{4}{5}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(- \\frac{3}{5}\\right)\\left(\\frac{4}{5}\\right) = - \\frac{24}{25}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = - \\frac{24}{25} + \\frac{7}{25} = - \\frac{17}{25}$"
     ],
-    "explanation": "\\theta lies in Quadrant IV, so take the signs: \\cos\\theta = \\frac{40}{41} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{9}{41}\\right)\\left(\\frac{40}{41}\\right) = -\\frac{720}{1681} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681} \\sin 2\\theta + \\cos 2\\theta = -\\frac{720}{1681} + \\frac{1519}{1681} = \\frac{799}{1681}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{4}{5} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(- \\frac{3}{5})(\\frac{4}{5}) = - \\frac{24}{25} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25} \\sin 2\\theta + \\cos 2\\theta = - \\frac{24}{25} + \\frac{7}{25} = - \\frac{17}{25}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0018",
@@ -599,33 +601,33 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = -\\frac{20}{29}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{3}{5}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "-\\frac{29}{41}",
-      "\\frac{41}{29}",
-      "-\\frac{41}{29}",
-      "-\\frac{82}{29}"
+      "\\frac{7}{5}",
+      "- \\frac{1}{5}",
+      "- \\frac{7}{5}",
+      "- \\frac{14}{5}"
     ],
     "correctIndex": 2,
-    "answerExpr": "-41/29",
+    "answerExpr": "-7/5",
     "distractors": {
-      "1": {
+      "0": {
         "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "quadrant-miss"
       },
       "3": {
         "kind": "factor-two"
-      },
-      "0": {
-        "kind": "reciprocal"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant III, so $\\cos\\theta = -\\frac{21}{29}$",
-      "$\\sin\\theta + \\cos\\theta = -\\frac{20}{29} + \\left(-\\frac{21}{29}\\right) = -\\frac{41}{29}$"
+      "$\\theta$ is in Quadrant III, so $\\cos\\theta = - \\frac{4}{5}$",
+      "$\\sin\\theta + \\cos\\theta = - \\frac{3}{5} + \\left(- \\frac{4}{5}\\right) = - \\frac{7}{5}$"
     ],
-    "explanation": "\\theta lies in Quadrant III, so \\cos\\theta = -\\frac{21}{29} \\sin\\theta + \\cos\\theta = -\\frac{20}{29} + \\left(-\\frac{21}{29}\\right) = -\\frac{41}{29}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant III, so \\cos\\theta = - \\frac{4}{5} \\sin\\theta + \\cos\\theta = - \\frac{3}{5} + (- \\frac{4}{5}) = - \\frac{7}{5}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0019",
@@ -633,35 +635,35 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\cos\\theta = -\\frac{40}{41}$ with $\\theta$ in Quadrant III, find the exact value of $\\cos 2\\theta - \\sin 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = \\frac{5}{13}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{799}{1681}",
-      "\\frac{1681}{799}",
-      "\\frac{1598}{1681}",
-      "-\\frac{799}{1681}"
+      "\\frac{478}{169}",
+      "\\frac{169}{239}",
+      "\\frac{239}{169}",
+      "- \\frac{239}{169}"
     ],
-    "correctIndex": 0,
-    "answerExpr": "799/1681",
+    "correctIndex": 2,
+    "answerExpr": "239/169",
     "distractors": {
-      "3": {
-        "kind": "sign-flip"
-      },
-      "2": {
+      "0": {
         "kind": "factor-two"
       },
       "1": {
         "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant III, so $\\sin\\theta = -\\frac{9}{41}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = \\frac{720}{1681}$",
-      "$\\cos 2\\theta - \\sin 2\\theta = \\frac{1519}{1681} - \\left(\\frac{720}{1681}\\right) = \\frac{799}{1681}$"
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{12}{13}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{5}{13}\\right)\\left(\\frac{12}{13}\\right) = \\frac{120}{169}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{119}{169}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{120}{169} + \\frac{119}{169} = \\frac{239}{169}$"
     ],
-    "explanation": "\\theta lies in Quadrant III, so \\sin\\theta = -\\frac{9}{41} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = \\frac{720}{1681} \\cos 2\\theta - \\sin 2\\theta = \\frac{1519}{1681} - \\left(\\frac{720}{1681}\\right) = \\frac{799}{1681}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant I, so \\cos\\theta = \\frac{12}{13} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(\\frac{5}{13})(\\frac{12}{13}) = \\frac{120}{169} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{119}{169} \\sin 2\\theta + \\cos 2\\theta = \\frac{120}{169} + \\frac{119}{169} = \\frac{239}{169}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0020",
@@ -671,31 +673,31 @@
     "subtopic": "exact-values",
     "prompt": "Given $\\sin\\theta = \\frac{7}{25}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
+      "\\frac{17}{25}",
       "\\frac{62}{25}",
-      "\\frac{25}{31}",
-      "-\\frac{31}{25}",
-      "\\frac{31}{25}"
+      "\\frac{31}{25}",
+      "- \\frac{31}{25}"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "answerExpr": "31/25",
     "distractors": {
-      "2": {
-        "kind": "sign-flip"
-      },
       "0": {
-        "kind": "factor-two"
+        "kind": "quadrant-miss"
       },
       "1": {
-        "kind": "reciprocal"
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant I, so $\\cos\\theta = \\frac{24}{25}$",
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{24}{25}$",
       "$\\sin\\theta + \\cos\\theta = \\frac{7}{25} + \\left(\\frac{24}{25}\\right) = \\frac{31}{25}$"
     ],
-    "explanation": "\\theta lies in Quadrant I, so \\cos\\theta = \\frac{24}{25} \\sin\\theta + \\cos\\theta = \\frac{7}{25} + \\left(\\frac{24}{25}\\right) = \\frac{31}{25}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant I, so \\cos\\theta = \\frac{24}{25} \\sin\\theta + \\cos\\theta = \\frac{7}{25} + (\\frac{24}{25}) = \\frac{31}{25}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0021",
@@ -703,71 +705,69 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = \\frac{3}{5}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = \\frac{8}{17}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{31}{25}",
-      "-\\frac{31}{25}",
-      "\\frac{25}{31}",
-      "\\frac{62}{25}"
+      "\\frac{802}{289}",
+      "\\frac{401}{289}",
+      "\\frac{289}{401}",
+      "- \\frac{401}{289}"
     ],
-    "correctIndex": 0,
-    "answerExpr": "31/25",
+    "correctIndex": 1,
+    "answerExpr": "401/289",
     "distractors": {
-      "1": {
-        "kind": "sign-flip"
-      },
-      "3": {
+      "0": {
         "kind": "factor-two"
       },
       "2": {
         "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant I, so take the signs: $\\cos\\theta = \\frac{4}{5}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{3}{5}\\right)\\left(\\frac{4}{5}\\right) = \\frac{24}{25}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{24}{25} + \\frac{7}{25} = \\frac{31}{25}$"
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{15}{17}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{8}{17}\\right)\\left(\\frac{15}{17}\\right) = \\frac{240}{289}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{240}{289} + \\frac{161}{289} = \\frac{401}{289}$"
     ],
-    "explanation": "\\theta lies in Quadrant I, so take the signs: \\cos\\theta = \\frac{4}{5} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{3}{5}\\right)\\left(\\frac{4}{5}\\right) = \\frac{24}{25} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25} \\sin 2\\theta + \\cos 2\\theta = \\frac{24}{25} + \\frac{7}{25} = \\frac{31}{25}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant I, so \\cos\\theta = \\frac{15}{17} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(\\frac{8}{17})(\\frac{15}{17}) = \\frac{240}{289} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289} \\sin 2\\theta + \\cos 2\\theta = \\frac{240}{289} + \\frac{161}{289} = \\frac{401}{289}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0022",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "double-angle-identities",
-    "prompt": "Given $\\cos\\theta = -\\frac{12}{13}$ with $\\theta$ in Quadrant III, find the exact value of $\\cos 2\\theta - \\sin 2\\theta$.",
+    "subtopic": "exact-values",
+    "prompt": "Given $\\sin\\theta = - \\frac{7}{25}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "-\\frac{2}{169}",
-      "-169",
-      "-\\frac{1}{169}",
-      "\\frac{1}{169}"
+      "\\frac{31}{25}",
+      "- \\frac{17}{25}",
+      "\\frac{17}{25}",
+      "\\frac{34}{25}"
     ],
     "correctIndex": 2,
-    "answerExpr": "-1/169",
+    "answerExpr": "17/25",
     "distractors": {
-      "3": {
-        "kind": "sign-flip"
-      },
       "0": {
-        "kind": "factor-two"
+        "kind": "quadrant-miss"
       },
       "1": {
-        "kind": "reciprocal"
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant III, so $\\sin\\theta = -\\frac{5}{13}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{119}{169}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = \\frac{120}{169}$",
-      "$\\cos 2\\theta - \\sin 2\\theta = \\frac{119}{169} - \\left(\\frac{120}{169}\\right) = -\\frac{1}{169}$"
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{24}{25}$",
+      "$\\sin\\theta + \\cos\\theta = - \\frac{7}{25} + \\left(\\frac{24}{25}\\right) = \\frac{17}{25}$"
     ],
-    "explanation": "\\theta lies in Quadrant III, so \\sin\\theta = -\\frac{5}{13} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{119}{169} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = \\frac{120}{169} \\cos 2\\theta - \\sin 2\\theta = \\frac{119}{169} - \\left(\\frac{120}{169}\\right) = -\\frac{1}{169}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{24}{25} \\sin\\theta + \\cos\\theta = - \\frac{7}{25} + (\\frac{24}{25}) = \\frac{17}{25}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0023",
@@ -775,35 +775,35 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\cos\\theta = -\\frac{4}{5}$ with $\\theta$ in Quadrant III, find the exact value of $\\cos 2\\theta - \\sin 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = \\frac{7}{25}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "-\\frac{17}{25}",
-      "-\\frac{25}{17}",
-      "\\frac{17}{25}",
-      "-\\frac{34}{25}"
+      "\\frac{625}{863}",
+      "\\frac{863}{625}",
+      "\\frac{1726}{625}",
+      "- \\frac{863}{625}"
     ],
-    "correctIndex": 0,
-    "answerExpr": "-17/25",
+    "correctIndex": 1,
+    "answerExpr": "863/625",
     "distractors": {
-      "2": {
-        "kind": "sign-flip"
+      "0": {
+        "kind": "reciprocal"
       },
-      "3": {
+      "2": {
         "kind": "factor-two"
       },
-      "1": {
-        "kind": "reciprocal"
+      "3": {
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant III, so $\\sin\\theta = -\\frac{3}{5}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = \\frac{24}{25}$",
-      "$\\cos 2\\theta - \\sin 2\\theta = \\frac{7}{25} - \\left(\\frac{24}{25}\\right) = -\\frac{17}{25}$"
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{24}{25}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{7}{25}\\right)\\left(\\frac{24}{25}\\right) = \\frac{336}{625}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{336}{625} + \\frac{527}{625} = \\frac{863}{625}$"
     ],
-    "explanation": "\\theta lies in Quadrant III, so \\sin\\theta = -\\frac{3}{5} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = \\frac{24}{25} \\cos 2\\theta - \\sin 2\\theta = \\frac{7}{25} - \\left(\\frac{24}{25}\\right) = -\\frac{17}{25}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant I, so \\cos\\theta = \\frac{24}{25} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(\\frac{7}{25})(\\frac{24}{25}) = \\frac{336}{625} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625} \\sin 2\\theta + \\cos 2\\theta = \\frac{336}{625} + \\frac{527}{625} = \\frac{863}{625}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0024",
@@ -811,71 +811,69 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = \\frac{12}{37}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{9}{41}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{3842}{1369}",
-      "-\\frac{1921}{1369}",
-      "\\frac{1369}{1921}",
-      "\\frac{1921}{1369}"
+      "- \\frac{2239}{1681}",
+      "\\frac{1681}{2239}",
+      "\\frac{2239}{1681}",
+      "\\frac{4478}{1681}"
     ],
-    "correctIndex": 3,
-    "answerExpr": "1921/1369",
+    "correctIndex": 2,
+    "answerExpr": "2239/1681",
     "distractors": {
-      "1": {
+      "0": {
         "kind": "sign-flip"
       },
-      "0": {
-        "kind": "factor-two"
-      },
-      "2": {
+      "1": {
         "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "factor-two"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant I, so take the signs: $\\cos\\theta = \\frac{35}{37}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{12}{37}\\right)\\left(\\frac{35}{37}\\right) = \\frac{840}{1369}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1081}{1369}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{840}{1369} + \\frac{1081}{1369} = \\frac{1921}{1369}$"
+      "$\\theta$ is in Quadrant III, so $\\cos\\theta = - \\frac{40}{41}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(- \\frac{9}{41}\\right)\\left(- \\frac{40}{41}\\right) = \\frac{720}{1681}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{720}{1681} + \\frac{1519}{1681} = \\frac{2239}{1681}$"
     ],
-    "explanation": "\\theta lies in Quadrant I, so take the signs: \\cos\\theta = \\frac{35}{37} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{12}{37}\\right)\\left(\\frac{35}{37}\\right) = \\frac{840}{1369} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1081}{1369} \\sin 2\\theta + \\cos 2\\theta = \\frac{840}{1369} + \\frac{1081}{1369} = \\frac{1921}{1369}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant III, so \\cos\\theta = - \\frac{40}{41} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(- \\frac{9}{41})(- \\frac{40}{41}) = \\frac{720}{1681} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681} \\sin 2\\theta + \\cos 2\\theta = \\frac{720}{1681} + \\frac{1519}{1681} = \\frac{2239}{1681}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0025",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = -\\frac{12}{37}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "subtopic": "exact-values",
+    "prompt": "Given $\\sin\\theta = - \\frac{5}{13}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "\\frac{241}{1369}",
-      "-\\frac{241}{1369}",
-      "\\frac{482}{1369}",
-      "\\frac{1369}{241}"
+      "- \\frac{7}{13}",
+      "- \\frac{17}{13}",
+      "- \\frac{34}{13}",
+      "\\frac{17}{13}"
     ],
-    "correctIndex": 0,
-    "answerExpr": "241/1369",
+    "correctIndex": 1,
+    "answerExpr": "-17/13",
     "distractors": {
-      "1": {
-        "kind": "sign-flip"
+      "0": {
+        "kind": "quadrant-miss"
       },
       "2": {
         "kind": "factor-two"
       },
       "3": {
-        "kind": "reciprocal"
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant IV, so take the signs: $\\cos\\theta = \\frac{35}{37}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{12}{37}\\right)\\left(\\frac{35}{37}\\right) = -\\frac{840}{1369}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1081}{1369}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = -\\frac{840}{1369} + \\frac{1081}{1369} = \\frac{241}{1369}$"
+      "$\\theta$ is in Quadrant III, so $\\cos\\theta = - \\frac{12}{13}$",
+      "$\\sin\\theta + \\cos\\theta = - \\frac{5}{13} + \\left(- \\frac{12}{13}\\right) = - \\frac{17}{13}$"
     ],
-    "explanation": "\\theta lies in Quadrant IV, so take the signs: \\cos\\theta = \\frac{35}{37} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{12}{37}\\right)\\left(\\frac{35}{37}\\right) = -\\frac{840}{1369} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1081}{1369} \\sin 2\\theta + \\cos 2\\theta = -\\frac{840}{1369} + \\frac{1081}{1369} = \\frac{241}{1369}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant III, so \\cos\\theta = - \\frac{12}{13} \\sin\\theta + \\cos\\theta = - \\frac{5}{13} + (- \\frac{12}{13}) = - \\frac{17}{13}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0026",
@@ -883,71 +881,69 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\cos\\theta = \\frac{15}{17}$ with $\\theta$ in Quadrant I, find the exact value of $\\cos 2\\theta - \\sin 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{5}{13}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "-\\frac{289}{79}",
-      "-\\frac{79}{289}",
-      "\\frac{79}{289}",
-      "-\\frac{158}{289}"
+      "\\frac{239}{169}",
+      "- \\frac{239}{169}",
+      "\\frac{169}{239}",
+      "\\frac{478}{169}"
     ],
-    "correctIndex": 1,
-    "answerExpr": "-79/289",
+    "correctIndex": 0,
+    "answerExpr": "239/169",
     "distractors": {
-      "2": {
+      "1": {
         "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "reciprocal"
       },
       "3": {
         "kind": "factor-two"
-      },
-      "0": {
-        "kind": "reciprocal"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant I, so $\\sin\\theta = \\frac{8}{17}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = \\frac{240}{289}$",
-      "$\\cos 2\\theta - \\sin 2\\theta = \\frac{161}{289} - \\left(\\frac{240}{289}\\right) = -\\frac{79}{289}$"
+      "$\\theta$ is in Quadrant III, so $\\cos\\theta = - \\frac{12}{13}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(- \\frac{5}{13}\\right)\\left(- \\frac{12}{13}\\right) = \\frac{120}{169}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{119}{169}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{120}{169} + \\frac{119}{169} = \\frac{239}{169}$"
     ],
-    "explanation": "\\theta lies in Quadrant I, so \\sin\\theta = \\frac{8}{17} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = \\frac{240}{289} \\cos 2\\theta - \\sin 2\\theta = \\frac{161}{289} - \\left(\\frac{240}{289}\\right) = -\\frac{79}{289}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant III, so \\cos\\theta = - \\frac{12}{13} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(- \\frac{5}{13})(- \\frac{12}{13}) = \\frac{120}{169} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{119}{169} \\sin 2\\theta + \\cos 2\\theta = \\frac{120}{169} + \\frac{119}{169} = \\frac{239}{169}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0027",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "double-angle-identities",
-    "prompt": "Given $\\cos\\theta = -\\frac{24}{25}$ with $\\theta$ in Quadrant II, find the exact value of $\\cos 2\\theta - \\sin 2\\theta$.",
+    "subtopic": "exact-values",
+    "prompt": "Given $\\sin\\theta = - \\frac{20}{29}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "\\frac{625}{863}",
-      "-\\frac{863}{625}",
-      "\\frac{1726}{625}",
-      "\\frac{863}{625}"
+      "\\frac{2}{29}",
+      "- \\frac{1}{29}",
+      "\\frac{1}{29}",
+      "\\frac{41}{29}"
     ],
-    "correctIndex": 3,
-    "answerExpr": "863/625",
+    "correctIndex": 2,
+    "answerExpr": "1/29",
     "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
       "1": {
         "kind": "sign-flip"
       },
-      "2": {
-        "kind": "factor-two"
-      },
-      "0": {
-        "kind": "reciprocal"
+      "3": {
+        "kind": "quadrant-miss"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant II, so $\\sin\\theta = \\frac{7}{25}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = -\\frac{336}{625}$",
-      "$\\cos 2\\theta - \\sin 2\\theta = \\frac{527}{625} - \\left(-\\frac{336}{625}\\right) = \\frac{863}{625}$"
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{21}{29}$",
+      "$\\sin\\theta + \\cos\\theta = - \\frac{20}{29} + \\left(\\frac{21}{29}\\right) = \\frac{1}{29}$"
     ],
-    "explanation": "\\theta lies in Quadrant II, so \\sin\\theta = \\frac{7}{25} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = -\\frac{336}{625} \\cos 2\\theta - \\sin 2\\theta = \\frac{527}{625} - \\left(-\\frac{336}{625}\\right) = \\frac{863}{625}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{21}{29} \\sin\\theta + \\cos\\theta = - \\frac{20}{29} + (\\frac{21}{29}) = \\frac{1}{29}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0028",
@@ -955,20 +951,20 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\cos\\theta = -\\frac{15}{17}$ with $\\theta$ in Quadrant II, find the exact value of $\\cos 2\\theta - \\sin 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{7}{25}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{802}{289}",
-      "-\\frac{401}{289}",
-      "\\frac{401}{289}",
-      "\\frac{289}{401}"
+      "- \\frac{191}{625}",
+      "\\frac{191}{625}",
+      "\\frac{382}{625}",
+      "\\frac{625}{191}"
     ],
-    "correctIndex": 2,
-    "answerExpr": "401/289",
+    "correctIndex": 1,
+    "answerExpr": "191/625",
     "distractors": {
-      "1": {
+      "0": {
         "kind": "sign-flip"
       },
-      "0": {
+      "2": {
         "kind": "factor-two"
       },
       "3": {
@@ -977,13 +973,13 @@
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant II, so $\\sin\\theta = \\frac{8}{17}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = -\\frac{240}{289}$",
-      "$\\cos 2\\theta - \\sin 2\\theta = \\frac{161}{289} - \\left(-\\frac{240}{289}\\right) = \\frac{401}{289}$"
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{24}{25}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(- \\frac{7}{25}\\right)\\left(\\frac{24}{25}\\right) = - \\frac{336}{625}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = - \\frac{336}{625} + \\frac{527}{625} = \\frac{191}{625}$"
     ],
-    "explanation": "\\theta lies in Quadrant II, so \\sin\\theta = \\frac{8}{17} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = -\\frac{240}{289} \\cos 2\\theta - \\sin 2\\theta = \\frac{161}{289} - \\left(-\\frac{240}{289}\\right) = \\frac{401}{289}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{24}{25} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(- \\frac{7}{25})(\\frac{24}{25}) = - \\frac{336}{625} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625} \\sin 2\\theta + \\cos 2\\theta = - \\frac{336}{625} + \\frac{527}{625} = \\frac{191}{625}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0029",
@@ -991,69 +987,71 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\cos\\theta = \\frac{21}{29}$ with $\\theta$ in Quadrant IV, find the exact value of $\\cos 2\\theta - \\sin 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{5}{13}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{881}{841}",
-      "-\\frac{881}{841}",
-      "\\frac{841}{881}",
-      "\\frac{1762}{841}"
+      "- \\frac{1}{169}",
+      "-169",
+      "- \\frac{2}{169}",
+      "\\frac{1}{169}"
     ],
     "correctIndex": 0,
-    "answerExpr": "881/841",
+    "answerExpr": "-1/169",
     "distractors": {
       "1": {
-        "kind": "sign-flip"
-      },
-      "3": {
-        "kind": "factor-two"
+        "kind": "reciprocal"
       },
       "2": {
-        "kind": "reciprocal"
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant IV, so $\\sin\\theta = -\\frac{20}{29}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{41}{841}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = -\\frac{840}{841}$",
-      "$\\cos 2\\theta - \\sin 2\\theta = \\frac{41}{841} - \\left(-\\frac{840}{841}\\right) = \\frac{881}{841}$"
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{12}{13}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(- \\frac{5}{13}\\right)\\left(\\frac{12}{13}\\right) = - \\frac{120}{169}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{119}{169}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = - \\frac{120}{169} + \\frac{119}{169} = - \\frac{1}{169}$"
     ],
-    "explanation": "\\theta lies in Quadrant IV, so \\sin\\theta = -\\frac{20}{29} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{41}{841} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = -\\frac{840}{841} \\cos 2\\theta - \\sin 2\\theta = \\frac{41}{841} - \\left(-\\frac{840}{841}\\right) = \\frac{881}{841}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{12}{13} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(- \\frac{5}{13})(\\frac{12}{13}) = - \\frac{120}{169} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{119}{169} \\sin 2\\theta + \\cos 2\\theta = - \\frac{120}{169} + \\frac{119}{169} = - \\frac{1}{169}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0030",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = -\\frac{5}{13}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\sin\\theta = - \\frac{8}{17}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{14}{13}",
-      "\\frac{7}{13}",
-      "\\frac{13}{7}",
-      "-\\frac{7}{13}"
+      "- \\frac{158}{289}",
+      "\\frac{79}{289}",
+      "- \\frac{79}{289}",
+      "- \\frac{289}{79}"
     ],
-    "correctIndex": 1,
-    "answerExpr": "7/13",
+    "correctIndex": 2,
+    "answerExpr": "-79/289",
     "distractors": {
-      "3": {
-        "kind": "sign-flip"
-      },
       "0": {
         "kind": "factor-two"
       },
-      "2": {
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
         "kind": "reciprocal"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant IV, so $\\cos\\theta = \\frac{12}{13}$",
-      "$\\sin\\theta + \\cos\\theta = -\\frac{5}{13} + \\left(\\frac{12}{13}\\right) = \\frac{7}{13}$"
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{15}{17}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(- \\frac{8}{17}\\right)\\left(\\frac{15}{17}\\right) = - \\frac{240}{289}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = - \\frac{240}{289} + \\frac{161}{289} = - \\frac{79}{289}$"
     ],
-    "explanation": "\\theta lies in Quadrant IV, so \\cos\\theta = \\frac{12}{13} \\sin\\theta + \\cos\\theta = -\\frac{5}{13} + \\left(\\frac{12}{13}\\right) = \\frac{7}{13}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{15}{17} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(- \\frac{8}{17})(\\frac{15}{17}) = - \\frac{240}{289} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{161}{289} \\sin 2\\theta + \\cos 2\\theta = - \\frac{240}{289} + \\frac{161}{289} = - \\frac{79}{289}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0031",
@@ -1061,35 +1059,35 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\cos\\theta = \\frac{35}{37}$ with $\\theta$ in Quadrant IV, find the exact value of $\\cos 2\\theta - \\sin 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = \\frac{7}{25}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "\\frac{1921}{1369}",
-      "-\\frac{1921}{1369}",
-      "\\frac{1369}{1921}",
-      "\\frac{3842}{1369}"
+      "\\frac{382}{625}",
+      "\\frac{191}{625}",
+      "\\frac{625}{191}",
+      "- \\frac{191}{625}"
     ],
-    "correctIndex": 0,
-    "answerExpr": "1921/1369",
+    "correctIndex": 1,
+    "answerExpr": "191/625",
     "distractors": {
-      "1": {
-        "kind": "sign-flip"
-      },
-      "3": {
+      "0": {
         "kind": "factor-two"
       },
       "2": {
         "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant IV, so $\\sin\\theta = -\\frac{12}{37}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1081}{1369}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = -\\frac{840}{1369}$",
-      "$\\cos 2\\theta - \\sin 2\\theta = \\frac{1081}{1369} - \\left(-\\frac{840}{1369}\\right) = \\frac{1921}{1369}$"
+      "$\\theta$ is in Quadrant II, so $\\cos\\theta = - \\frac{24}{25}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{7}{25}\\right)\\left(- \\frac{24}{25}\\right) = - \\frac{336}{625}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = - \\frac{336}{625} + \\frac{527}{625} = \\frac{191}{625}$"
     ],
-    "explanation": "\\theta lies in Quadrant IV, so \\sin\\theta = -\\frac{12}{37} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1081}{1369} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = -\\frac{840}{1369} \\cos 2\\theta - \\sin 2\\theta = \\frac{1081}{1369} - \\left(-\\frac{840}{1369}\\right) = \\frac{1921}{1369}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant II, so \\cos\\theta = - \\frac{24}{25} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(\\frac{7}{25})(- \\frac{24}{25}) = - \\frac{336}{625} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{527}{625} \\sin 2\\theta + \\cos 2\\theta = - \\frac{336}{625} + \\frac{527}{625} = \\frac{191}{625}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0032",
@@ -1097,35 +1095,35 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = \\frac{3}{5}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{3}{5}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "-\\frac{34}{25}",
-      "\\frac{17}{25}",
-      "-\\frac{25}{17}",
-      "-\\frac{17}{25}"
+      "\\frac{25}{31}",
+      "\\frac{62}{25}",
+      "\\frac{31}{25}",
+      "- \\frac{31}{25}"
     ],
-    "correctIndex": 3,
-    "answerExpr": "-17/25",
+    "correctIndex": 2,
+    "answerExpr": "31/25",
     "distractors": {
-      "1": {
-        "kind": "sign-flip"
-      },
       "0": {
+        "kind": "reciprocal"
+      },
+      "1": {
         "kind": "factor-two"
       },
-      "2": {
-        "kind": "reciprocal"
+      "3": {
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant II, so take the signs: $\\cos\\theta = -\\frac{4}{5}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{3}{5}\\right)\\left(-\\frac{4}{5}\\right) = -\\frac{24}{25}$",
+      "$\\theta$ is in Quadrant III, so $\\cos\\theta = - \\frac{4}{5}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(- \\frac{3}{5}\\right)\\left(- \\frac{4}{5}\\right) = \\frac{24}{25}$",
       "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = -\\frac{24}{25} + \\frac{7}{25} = -\\frac{17}{25}$"
+      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{24}{25} + \\frac{7}{25} = \\frac{31}{25}$"
     ],
-    "explanation": "\\theta lies in Quadrant II, so take the signs: \\cos\\theta = -\\frac{4}{5} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{3}{5}\\right)\\left(-\\frac{4}{5}\\right) = -\\frac{24}{25} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25} \\sin 2\\theta + \\cos 2\\theta = -\\frac{24}{25} + \\frac{7}{25} = -\\frac{17}{25}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant III, so \\cos\\theta = - \\frac{4}{5} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(- \\frac{3}{5})(- \\frac{4}{5}) = \\frac{24}{25} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25} \\sin 2\\theta + \\cos 2\\theta = \\frac{24}{25} + \\frac{7}{25} = \\frac{31}{25}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0033",
@@ -1133,36 +1131,104 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = \\frac{20}{29}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{3}{5}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "\\frac{82}{29}",
-      "\\frac{29}{41}",
-      "\\frac{41}{29}",
-      "-\\frac{41}{29}"
+      "\\frac{2}{5}",
+      "\\frac{1}{5}",
+      "- \\frac{1}{5}",
+      "\\frac{7}{5}"
     ],
-    "correctIndex": 2,
-    "answerExpr": "41/29",
+    "correctIndex": 1,
+    "answerExpr": "1/5",
     "distractors": {
-      "3": {
-        "kind": "sign-flip"
-      },
       "0": {
         "kind": "factor-two"
       },
-      "1": {
-        "kind": "reciprocal"
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "quadrant-miss"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant I, so $\\cos\\theta = \\frac{21}{29}$",
-      "$\\sin\\theta + \\cos\\theta = \\frac{20}{29} + \\left(\\frac{21}{29}\\right) = \\frac{41}{29}$"
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{4}{5}$",
+      "$\\sin\\theta + \\cos\\theta = - \\frac{3}{5} + \\left(\\frac{4}{5}\\right) = \\frac{1}{5}$"
     ],
-    "explanation": "\\theta lies in Quadrant I, so \\cos\\theta = \\frac{21}{29} \\sin\\theta + \\cos\\theta = \\frac{20}{29} + \\left(\\frac{21}{29}\\right) = \\frac{41}{29}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{4}{5} \\sin\\theta + \\cos\\theta = - \\frac{3}{5} + (\\frac{4}{5}) = \\frac{1}{5}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0034",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 1,
+    "subtopic": "exact-values",
+    "prompt": "Given $\\sin\\theta = \\frac{9}{41}$ with $\\theta$ in Quadrant I, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "options": [
+      "\\frac{49}{41}",
+      "- \\frac{49}{41}",
+      "\\frac{98}{41}",
+      "\\frac{31}{41}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "49/41",
+    "distractors": {
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "quadrant-miss"
+      }
+    },
+    "timeTargetSec": 90,
+    "working": [
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{40}{41}$",
+      "$\\sin\\theta + \\cos\\theta = \\frac{9}{41} + \\left(\\frac{40}{41}\\right) = \\frac{49}{41}$"
+    ],
+    "explanation": "\\theta is in Quadrant I, so \\cos\\theta = \\frac{40}{41} \\sin\\theta + \\cos\\theta = \\frac{9}{41} + (\\frac{40}{41}) = \\frac{49}{41}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l1-0035",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 1,
+    "subtopic": "exact-values",
+    "prompt": "Given $\\sin\\theta = - \\frac{8}{17}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "options": [
+      "\\frac{23}{17}",
+      "\\frac{7}{17}",
+      "\\frac{14}{17}",
+      "- \\frac{7}{17}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "7/17",
+    "distractors": {
+      "0": {
+        "kind": "quadrant-miss"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 90,
+    "working": [
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{15}{17}$",
+      "$\\sin\\theta + \\cos\\theta = - \\frac{8}{17} + \\left(\\frac{15}{17}\\right) = \\frac{7}{17}$"
+    ],
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{15}{17} \\sin\\theta + \\cos\\theta = - \\frac{8}{17} + (\\frac{15}{17}) = \\frac{7}{17}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l1-0036",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
@@ -1172,138 +1238,64 @@
       "\\frac{841}{881}",
       "\\frac{1762}{841}",
       "\\frac{881}{841}",
-      "-\\frac{881}{841}"
+      "- \\frac{881}{841}"
     ],
     "correctIndex": 2,
     "answerExpr": "881/841",
     "distractors": {
-      "3": {
-        "kind": "sign-flip"
+      "0": {
+        "kind": "reciprocal"
       },
       "1": {
         "kind": "factor-two"
       },
-      "0": {
-        "kind": "reciprocal"
+      "3": {
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant I, so take the signs: $\\cos\\theta = \\frac{21}{29}$",
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{21}{29}$",
       "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{20}{29}\\right)\\left(\\frac{21}{29}\\right) = \\frac{840}{841}$",
       "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{41}{841}$",
       "$\\sin 2\\theta + \\cos 2\\theta = \\frac{840}{841} + \\frac{41}{841} = \\frac{881}{841}$"
     ],
-    "explanation": "\\theta lies in Quadrant I, so take the signs: \\cos\\theta = \\frac{21}{29} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(\\frac{20}{29}\\right)\\left(\\frac{21}{29}\\right) = \\frac{840}{841} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{41}{841} \\sin 2\\theta + \\cos 2\\theta = \\frac{840}{841} + \\frac{41}{841} = \\frac{881}{841}",
-    "sourceRef": "generated:procedural-v1"
-  },
-  {
-    "id": "trig-l1-0035",
-    "schemaVersion": 2,
-    "topic": "trigonometry",
-    "level": 1,
-    "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = -\\frac{3}{5}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
-    "options": [
-      "-\\frac{25}{17}",
-      "-\\frac{17}{25}",
-      "-\\frac{34}{25}",
-      "\\frac{17}{25}"
-    ],
-    "correctIndex": 1,
-    "answerExpr": "-17/25",
-    "distractors": {
-      "3": {
-        "kind": "sign-flip"
-      },
-      "2": {
-        "kind": "factor-two"
-      },
-      "0": {
-        "kind": "reciprocal"
-      }
-    },
-    "timeTargetSec": 90,
-    "working": [
-      "$\\theta$ lies in Quadrant IV, so take the signs: $\\cos\\theta = \\frac{4}{5}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{3}{5}\\right)\\left(\\frac{4}{5}\\right) = -\\frac{24}{25}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = -\\frac{24}{25} + \\frac{7}{25} = -\\frac{17}{25}$"
-    ],
-    "explanation": "\\theta lies in Quadrant IV, so take the signs: \\cos\\theta = \\frac{4}{5} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{3}{5}\\right)\\left(\\frac{4}{5}\\right) = -\\frac{24}{25} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{7}{25} \\sin 2\\theta + \\cos 2\\theta = -\\frac{24}{25} + \\frac{7}{25} = -\\frac{17}{25}",
-    "sourceRef": "generated:procedural-v1"
-  },
-  {
-    "id": "trig-l1-0036",
-    "schemaVersion": 2,
-    "topic": "trigonometry",
-    "level": 1,
-    "subtopic": "double-angle-identities",
-    "prompt": "Given $\\sin\\theta = -\\frac{12}{37}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
-    "options": [
-      "-\\frac{1921}{1369}",
-      "\\frac{1921}{1369}",
-      "\\frac{1369}{1921}",
-      "\\frac{3842}{1369}"
-    ],
-    "correctIndex": 1,
-    "answerExpr": "1921/1369",
-    "distractors": {
-      "0": {
-        "kind": "sign-flip"
-      },
-      "3": {
-        "kind": "factor-two"
-      },
-      "2": {
-        "kind": "reciprocal"
-      }
-    },
-    "timeTargetSec": 90,
-    "working": [
-      "$\\theta$ lies in Quadrant III, so take the signs: $\\cos\\theta = -\\frac{35}{37}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{12}{37}\\right)\\left(-\\frac{35}{37}\\right) = \\frac{840}{1369}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1081}{1369}$",
-      "$\\sin 2\\theta + \\cos 2\\theta = \\frac{840}{1369} + \\frac{1081}{1369} = \\frac{1921}{1369}$"
-    ],
-    "explanation": "\\theta lies in Quadrant III, so take the signs: \\cos\\theta = -\\frac{35}{37} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(-\\frac{12}{37}\\right)\\left(-\\frac{35}{37}\\right) = \\frac{840}{1369} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1081}{1369} \\sin 2\\theta + \\cos 2\\theta = \\frac{840}{1369} + \\frac{1081}{1369} = \\frac{1921}{1369}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant I, so \\cos\\theta = \\frac{21}{29} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(\\frac{20}{29})(\\frac{21}{29}) = \\frac{840}{841} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{41}{841} \\sin 2\\theta + \\cos 2\\theta = \\frac{840}{841} + \\frac{41}{841} = \\frac{881}{841}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0037",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "double-angle-identities",
-    "prompt": "Given $\\cos\\theta = \\frac{40}{41}$ with $\\theta$ in Quadrant I, find the exact value of $\\cos 2\\theta - \\sin 2\\theta$.",
+    "subtopic": "exact-values",
+    "prompt": "Given $\\sin\\theta = \\frac{5}{13}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "\\frac{1598}{1681}",
-      "\\frac{799}{1681}",
-      "\\frac{1681}{799}",
-      "-\\frac{799}{1681}"
+      "- \\frac{17}{13}",
+      "- \\frac{14}{13}",
+      "\\frac{7}{13}",
+      "- \\frac{7}{13}"
     ],
-    "correctIndex": 1,
-    "answerExpr": "799/1681",
+    "correctIndex": 3,
+    "answerExpr": "-7/13",
     "distractors": {
-      "3": {
-        "kind": "sign-flip"
-      },
       "0": {
+        "kind": "quadrant-miss"
+      },
+      "1": {
         "kind": "factor-two"
       },
       "2": {
-        "kind": "reciprocal"
+        "kind": "sign-flip"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant I, so $\\sin\\theta = \\frac{9}{41}$",
-      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681}$",
-      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = \\frac{720}{1681}$",
-      "$\\cos 2\\theta - \\sin 2\\theta = \\frac{1519}{1681} - \\left(\\frac{720}{1681}\\right) = \\frac{799}{1681}$"
+      "$\\theta$ is in Quadrant II, so $\\cos\\theta = - \\frac{12}{13}$",
+      "$\\sin\\theta + \\cos\\theta = \\frac{5}{13} + \\left(- \\frac{12}{13}\\right) = - \\frac{7}{13}$"
     ],
-    "explanation": "\\theta lies in Quadrant I, so \\sin\\theta = \\frac{9}{41} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = \\frac{720}{1681} \\cos 2\\theta - \\sin 2\\theta = \\frac{1519}{1681} - \\left(\\frac{720}{1681}\\right) = \\frac{799}{1681}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant II, so \\cos\\theta = - \\frac{12}{13} \\sin\\theta + \\cos\\theta = \\frac{5}{13} + (- \\frac{12}{13}) = - \\frac{7}{13}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0038",
@@ -1311,67 +1303,69 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = \\frac{12}{37}$ with $\\theta$ in Quadrant II, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{5}{13}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "-\\frac{23}{37}",
-      "-\\frac{37}{23}",
-      "\\frac{23}{37}",
-      "-\\frac{46}{37}"
+      "\\frac{7}{13}",
+      "\\frac{17}{13}",
+      "- \\frac{7}{13}",
+      "\\frac{14}{13}"
     ],
     "correctIndex": 0,
-    "answerExpr": "-23/37",
+    "answerExpr": "7/13",
     "distractors": {
+      "1": {
+        "kind": "quadrant-miss"
+      },
       "2": {
         "kind": "sign-flip"
       },
       "3": {
         "kind": "factor-two"
-      },
-      "1": {
-        "kind": "reciprocal"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant II, so $\\cos\\theta = -\\frac{35}{37}$",
-      "$\\sin\\theta + \\cos\\theta = \\frac{12}{37} + \\left(-\\frac{35}{37}\\right) = -\\frac{23}{37}$"
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{12}{13}$",
+      "$\\sin\\theta + \\cos\\theta = - \\frac{5}{13} + \\left(\\frac{12}{13}\\right) = \\frac{7}{13}$"
     ],
-    "explanation": "\\theta lies in Quadrant II, so \\cos\\theta = -\\frac{35}{37} \\sin\\theta + \\cos\\theta = \\frac{12}{37} + \\left(-\\frac{35}{37}\\right) = -\\frac{23}{37}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{12}{13} \\sin\\theta + \\cos\\theta = - \\frac{5}{13} + (\\frac{12}{13}) = \\frac{7}{13}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0039",
     "schemaVersion": 2,
     "topic": "trigonometry",
     "level": 1,
-    "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = -\\frac{7}{25}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\sin\\theta = - \\frac{9}{41}$ with $\\theta$ in Quadrant IV, find the exact value of $\\sin 2\\theta + \\cos 2\\theta$.",
     "options": [
-      "-\\frac{31}{25}",
-      "-\\frac{25}{31}",
-      "\\frac{31}{25}",
-      "-\\frac{62}{25}"
+      "\\frac{1681}{799}",
+      "\\frac{799}{1681}",
+      "- \\frac{799}{1681}",
+      "\\frac{1598}{1681}"
     ],
-    "correctIndex": 0,
-    "answerExpr": "-31/25",
+    "correctIndex": 1,
+    "answerExpr": "799/1681",
     "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
       "2": {
         "kind": "sign-flip"
       },
       "3": {
         "kind": "factor-two"
-      },
-      "1": {
-        "kind": "reciprocal"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant III, so $\\cos\\theta = -\\frac{24}{25}$",
-      "$\\sin\\theta + \\cos\\theta = -\\frac{7}{25} + \\left(-\\frac{24}{25}\\right) = -\\frac{31}{25}$"
+      "$\\theta$ is in Quadrant IV, so $\\cos\\theta = \\frac{40}{41}$",
+      "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\left(- \\frac{9}{41}\\right)\\left(\\frac{40}{41}\\right) = - \\frac{720}{1681}$",
+      "$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681}$",
+      "$\\sin 2\\theta + \\cos 2\\theta = - \\frac{720}{1681} + \\frac{1519}{1681} = \\frac{799}{1681}$"
     ],
-    "explanation": "\\theta lies in Quadrant III, so \\cos\\theta = -\\frac{24}{25} \\sin\\theta + \\cos\\theta = -\\frac{7}{25} + \\left(-\\frac{24}{25}\\right) = -\\frac{31}{25}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant IV, so \\cos\\theta = \\frac{40}{41} \\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2(- \\frac{9}{41})(\\frac{40}{41}) = - \\frac{720}{1681} \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{1519}{1681} \\sin 2\\theta + \\cos 2\\theta = - \\frac{720}{1681} + \\frac{1519}{1681} = \\frac{799}{1681}",
+    "sourceRef": "generated:procedural-v2"
   },
   {
     "id": "trig-l1-0040",
@@ -1379,32 +1373,32 @@
     "topic": "trigonometry",
     "level": 1,
     "subtopic": "exact-values",
-    "prompt": "Given $\\sin\\theta = -\\frac{8}{17}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\theta + \\cos\\theta$.",
+    "prompt": "Given $\\sin\\theta = - \\frac{8}{17}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\theta + \\cos\\theta$.",
     "options": [
-      "-\\frac{17}{23}",
-      "-\\frac{46}{17}",
-      "-\\frac{23}{17}",
-      "\\frac{23}{17}"
+      "\\frac{23}{17}",
+      "- \\frac{46}{17}",
+      "- \\frac{23}{17}",
+      "- \\frac{7}{17}"
     ],
     "correctIndex": 2,
     "answerExpr": "-23/17",
     "distractors": {
-      "3": {
+      "0": {
         "kind": "sign-flip"
       },
       "1": {
         "kind": "factor-two"
       },
-      "0": {
-        "kind": "reciprocal"
+      "3": {
+        "kind": "quadrant-miss"
       }
     },
     "timeTargetSec": 90,
     "working": [
-      "$\\theta$ lies in Quadrant III, so $\\cos\\theta = -\\frac{15}{17}$",
-      "$\\sin\\theta + \\cos\\theta = -\\frac{8}{17} + \\left(-\\frac{15}{17}\\right) = -\\frac{23}{17}$"
+      "$\\theta$ is in Quadrant III, so $\\cos\\theta = - \\frac{15}{17}$",
+      "$\\sin\\theta + \\cos\\theta = - \\frac{8}{17} + \\left(- \\frac{15}{17}\\right) = - \\frac{23}{17}$"
     ],
-    "explanation": "\\theta lies in Quadrant III, so \\cos\\theta = -\\frac{15}{17} \\sin\\theta + \\cos\\theta = -\\frac{8}{17} + \\left(-\\frac{15}{17}\\right) = -\\frac{23}{17}",
-    "sourceRef": "generated:procedural-v1"
+    "explanation": "\\theta is in Quadrant III, so \\cos\\theta = - \\frac{15}{17} \\sin\\theta + \\cos\\theta = - \\frac{8}{17} + (- \\frac{15}{17}) = - \\frac{23}{17}",
+    "sourceRef": "generated:procedural-v2"
   }
 ]

@@ -1,0 +1,1412 @@
+[
+  {
+    "id": "trig-l2-0001",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{24}{7}$ with $\\theta$ acute, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "\\frac{625}{336}",
+      "\\frac{336}{625}",
+      "\\frac{672}{625}",
+      "\\frac{527}{625}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "336/625",
+    "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "complement"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "$\\tan^2\\theta = \\frac{576}{49}$, so $1 + \\tan^2\\theta = \\frac{625}{49}$",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{24}{7}}{\\tfrac{625}{49}} = \\frac{336}{625}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} \\tan^2\\theta = \\frac{576}{49}, so 1 + \\tan^2\\theta = \\frac{625}{49} \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{24}{7}}{\\tfrac{625}{49}} = \\frac{336}{625}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0002",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\cos\\theta = \\frac{5}{13}$, find the exact value of $\\cos 2\\theta$.",
+    "options": [
+      "- \\frac{144}{169}",
+      "\\frac{119}{169}",
+      "- \\frac{3}{13}",
+      "- \\frac{119}{169}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "-119/169",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "half-angle"
+      },
+      "2": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$\\cos^2\\theta = \\frac{25}{169}$",
+      "$\\cos 2\\theta = 2\\left(\\frac{25}{169}\\right) - 1 = - \\frac{119}{169}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 \\cos^2\\theta = \\frac{25}{169} \\cos 2\\theta = 2(\\frac{25}{169}) - 1 = - \\frac{119}{169}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0003",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "multiple-angle-identities",
+    "prompt": "Given $\\sin\\theta = \\frac{4}{5}$, find the exact value of $\\sin 3\\theta$.",
+    "options": [
+      "- \\frac{44}{125}",
+      "\\frac{44}{125}",
+      "\\frac{88}{125}",
+      "\\frac{556}{125}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "44/125",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta$",
+      "$\\sin^3\\theta = \\frac{64}{125}$, so $4\\sin^3\\theta = \\frac{256}{125}$",
+      "$\\sin 3\\theta = \\frac{12}{5} - \\frac{256}{125} = \\frac{44}{125}$"
+    ],
+    "explanation": "\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta \\sin^3\\theta = \\frac{64}{125}, so 4\\sin^3\\theta = \\frac{256}{125} \\sin 3\\theta = \\frac{12}{5} - \\frac{256}{125} = \\frac{44}{125}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0004",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta - \\cos\\theta = \\frac{7}{5}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "- \\frac{12}{25}",
+      "\\frac{24}{25}",
+      "\\frac{12}{25}",
+      "- \\frac{24}{25}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "-12/25",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{49}{25}$",
+      "$1 - 2\\sin\\theta\\cos\\theta = \\frac{49}{25}$",
+      "$\\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{49}{25}}{2} = - \\frac{12}{25}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{49}{25} 1 - 2\\sin\\theta\\cos\\theta = \\frac{49}{25} \\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{49}{25}}{2} = - \\frac{12}{25}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0005",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{5}{4}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "\\frac{9}{16}",
+      "\\frac{41}{32}",
+      "- \\frac{9}{32}",
+      "\\frac{9}{32}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "9/32",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{25}{16}$",
+      "Use $\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "$2\\sin\\theta\\cos\\theta = \\frac{25}{16} - 1$",
+      "$\\sin\\theta\\cos\\theta = \\frac{9}{32}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{25}{16} Use \\sin^2\\theta + \\cos^2\\theta = 1 2\\sin\\theta\\cos\\theta = \\frac{25}{16} - 1 \\sin\\theta\\cos\\theta = \\frac{9}{32}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0006",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{12}{5}$ with $\\theta$ acute, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "\\frac{240}{169}",
+      "\\frac{119}{169}",
+      "\\frac{120}{169}",
+      "\\frac{169}{120}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "120/169",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "complement"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "$\\tan^2\\theta = \\frac{144}{25}$, so $1 + \\tan^2\\theta = \\frac{169}{25}$",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{12}{5}}{\\tfrac{169}{25}} = \\frac{120}{169}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} \\tan^2\\theta = \\frac{144}{25}, so 1 + \\tan^2\\theta = \\frac{169}{25} \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{12}{5}}{\\tfrac{169}{25}} = \\frac{120}{169}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0007",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\cos\\theta = \\frac{8}{17}$, find the exact value of $\\cos 2\\theta$.",
+    "options": [
+      "- \\frac{225}{289}",
+      "- \\frac{161}{289}",
+      "- \\frac{1}{17}",
+      "\\frac{161}{289}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "-161/289",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "half-angle"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$\\cos^2\\theta = \\frac{64}{289}$",
+      "$\\cos 2\\theta = 2\\left(\\frac{64}{289}\\right) - 1 = - \\frac{161}{289}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 \\cos^2\\theta = \\frac{64}{289} \\cos 2\\theta = 2(\\frac{64}{289}) - 1 = - \\frac{161}{289}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0008",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "multiple-angle-identities",
+    "prompt": "Given $\\sin\\theta = \\frac{3}{5}$, find the exact value of $\\sin 3\\theta$.",
+    "options": [
+      "\\frac{234}{125}",
+      "\\frac{333}{125}",
+      "- \\frac{117}{125}",
+      "\\frac{117}{125}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "117/125",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta$",
+      "$\\sin^3\\theta = \\frac{27}{125}$, so $4\\sin^3\\theta = \\frac{108}{125}$",
+      "$\\sin 3\\theta = \\frac{9}{5} - \\frac{108}{125} = \\frac{117}{125}$"
+    ],
+    "explanation": "\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta \\sin^3\\theta = \\frac{27}{125}, so 4\\sin^3\\theta = \\frac{108}{125} \\sin 3\\theta = \\frac{9}{5} - \\frac{108}{125} = \\frac{117}{125}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0009",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta - \\cos\\theta = \\frac{17}{13}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "\\frac{120}{169}",
+      "- \\frac{60}{169}",
+      "\\frac{60}{169}",
+      "- \\frac{120}{169}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "-60/169",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{289}{169}$",
+      "$1 - 2\\sin\\theta\\cos\\theta = \\frac{289}{169}$",
+      "$\\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{289}{169}}{2} = - \\frac{60}{169}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{289}{169} 1 - 2\\sin\\theta\\cos\\theta = \\frac{289}{169} \\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{289}{169}}{2} = - \\frac{60}{169}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0010",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{20}{21}$ with $\\theta$ acute, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "- \\frac{41}{841}",
+      "\\frac{841}{840}",
+      "\\frac{840}{841}",
+      "\\frac{1680}{841}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "840/841",
+    "distractors": {
+      "0": {
+        "kind": "complement"
+      },
+      "1": {
+        "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "$\\tan^2\\theta = \\frac{400}{441}$, so $1 + \\tan^2\\theta = \\frac{841}{441}$",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{20}{21}}{\\tfrac{841}{441}} = \\frac{840}{841}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} \\tan^2\\theta = \\frac{400}{441}, so 1 + \\tan^2\\theta = \\frac{841}{441} \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{20}{21}}{\\tfrac{841}{441}} = \\frac{840}{841}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0011",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\cos\\theta = \\frac{15}{17}$, find the exact value of $\\cos 2\\theta$.",
+    "options": [
+      "- \\frac{64}{289}",
+      "- \\frac{161}{289}",
+      "\\frac{13}{17}",
+      "\\frac{161}{289}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "161/289",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "half-angle"
+      },
+      "2": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$\\cos^2\\theta = \\frac{225}{289}$",
+      "$\\cos 2\\theta = 2\\left(\\frac{225}{289}\\right) - 1 = \\frac{161}{289}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 \\cos^2\\theta = \\frac{225}{289} \\cos 2\\theta = 2(\\frac{225}{289}) - 1 = \\frac{161}{289}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0012",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "multiple-angle-identities",
+    "prompt": "Given $\\sin\\theta = \\frac{7}{25}$, find the exact value of $\\sin 3\\theta$.",
+    "options": [
+      "- \\frac{11753}{15625}",
+      "\\frac{11753}{15625}",
+      "\\frac{23506}{15625}",
+      "\\frac{14497}{15625}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "11753/15625",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta$",
+      "$\\sin^3\\theta = \\frac{343}{15625}$, so $4\\sin^3\\theta = \\frac{1372}{15625}$",
+      "$\\sin 3\\theta = \\frac{21}{25} - \\frac{1372}{15625} = \\frac{11753}{15625}$"
+    ],
+    "explanation": "\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta \\sin^3\\theta = \\frac{343}{15625}, so 4\\sin^3\\theta = \\frac{1372}{15625} \\sin 3\\theta = \\frac{21}{25} - \\frac{1372}{15625} = \\frac{11753}{15625}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0013",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{7}{5}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "\\frac{24}{25}",
+      "- \\frac{12}{25}",
+      "\\frac{37}{25}",
+      "\\frac{12}{25}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "12/25",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{49}{25}$",
+      "Use $\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "$2\\sin\\theta\\cos\\theta = \\frac{49}{25} - 1$",
+      "$\\sin\\theta\\cos\\theta = \\frac{12}{25}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{49}{25} Use \\sin^2\\theta + \\cos^2\\theta = 1 2\\sin\\theta\\cos\\theta = \\frac{49}{25} - 1 \\sin\\theta\\cos\\theta = \\frac{12}{25}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0014",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{4}{3}$ with $\\theta$ acute, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "\\frac{48}{25}",
+      "\\frac{25}{24}",
+      "\\frac{24}{25}",
+      "\\frac{7}{25}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "24/25",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "complement"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "$\\tan^2\\theta = \\frac{16}{9}$, so $1 + \\tan^2\\theta = \\frac{25}{9}$",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{4}{3}}{\\tfrac{25}{9}} = \\frac{24}{25}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} \\tan^2\\theta = \\frac{16}{9}, so 1 + \\tan^2\\theta = \\frac{25}{9} \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{4}{3}}{\\tfrac{25}{9}} = \\frac{24}{25}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0015",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "multiple-angle-identities",
+    "prompt": "Given $\\sin\\theta = \\frac{5}{13}$, find the exact value of $\\sin 3\\theta$.",
+    "options": [
+      "- \\frac{2035}{2197}",
+      "\\frac{3035}{2197}",
+      "\\frac{4070}{2197}",
+      "\\frac{2035}{2197}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "2035/2197",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta$",
+      "$\\sin^3\\theta = \\frac{125}{2197}$, so $4\\sin^3\\theta = \\frac{500}{2197}$",
+      "$\\sin 3\\theta = \\frac{15}{13} - \\frac{500}{2197} = \\frac{2035}{2197}$"
+    ],
+    "explanation": "\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta \\sin^3\\theta = \\frac{125}{2197}, so 4\\sin^3\\theta = \\frac{500}{2197} \\sin 3\\theta = \\frac{15}{13} - \\frac{500}{2197} = \\frac{2035}{2197}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0016",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta - \\cos\\theta = \\frac{5}{3}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "- \\frac{8}{9}",
+      "- \\frac{16}{9}",
+      "\\frac{16}{9}",
+      "\\frac{8}{9}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "-8/9",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{25}{9}$",
+      "$1 - 2\\sin\\theta\\cos\\theta = \\frac{25}{9}$",
+      "$\\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{25}{9}}{2} = - \\frac{8}{9}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{25}{9} 1 - 2\\sin\\theta\\cos\\theta = \\frac{25}{9} \\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{25}{9}}{2} = - \\frac{8}{9}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0017",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{8}{5}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "- \\frac{39}{50}",
+      "\\frac{39}{50}",
+      "\\frac{39}{25}",
+      "\\frac{89}{50}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "39/50",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{64}{25}$",
+      "Use $\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "$2\\sin\\theta\\cos\\theta = \\frac{64}{25} - 1$",
+      "$\\sin\\theta\\cos\\theta = \\frac{39}{50}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{64}{25} Use \\sin^2\\theta + \\cos^2\\theta = 1 2\\sin\\theta\\cos\\theta = \\frac{64}{25} - 1 \\sin\\theta\\cos\\theta = \\frac{39}{50}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0018",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{3}{4}$ with $\\theta$ acute, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "\\frac{25}{24}",
+      "- \\frac{7}{25}",
+      "\\frac{48}{25}",
+      "\\frac{24}{25}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "24/25",
+    "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
+      "1": {
+        "kind": "complement"
+      },
+      "2": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "$\\tan^2\\theta = \\frac{9}{16}$, so $1 + \\tan^2\\theta = \\frac{25}{16}$",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{3}{4}}{\\tfrac{25}{16}} = \\frac{24}{25}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} \\tan^2\\theta = \\frac{9}{16}, so 1 + \\tan^2\\theta = \\frac{25}{16} \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{3}{4}}{\\tfrac{25}{16}} = \\frac{24}{25}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0019",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{13}{12}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "\\frac{25}{144}",
+      "- \\frac{25}{288}",
+      "\\frac{313}{288}",
+      "\\frac{25}{288}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "25/288",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{169}{144}$",
+      "Use $\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "$2\\sin\\theta\\cos\\theta = \\frac{169}{144} - 1$",
+      "$\\sin\\theta\\cos\\theta = \\frac{25}{288}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{169}{144} Use \\sin^2\\theta + \\cos^2\\theta = 1 2\\sin\\theta\\cos\\theta = \\frac{169}{144} - 1 \\sin\\theta\\cos\\theta = \\frac{25}{288}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0020",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta - \\cos\\theta = \\frac{9}{7}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "\\frac{32}{49}",
+      "- \\frac{16}{49}",
+      "- \\frac{32}{49}",
+      "\\frac{16}{49}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "-16/49",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{81}{49}$",
+      "$1 - 2\\sin\\theta\\cos\\theta = \\frac{81}{49}$",
+      "$\\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{81}{49}}{2} = - \\frac{16}{49}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{81}{49} 1 - 2\\sin\\theta\\cos\\theta = \\frac{81}{49} \\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{81}{49}}{2} = - \\frac{16}{49}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0021",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{6}{5}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "\\frac{61}{50}",
+      "\\frac{11}{25}",
+      "- \\frac{11}{50}",
+      "\\frac{11}{50}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "11/50",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{36}{25}$",
+      "Use $\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "$2\\sin\\theta\\cos\\theta = \\frac{36}{25} - 1$",
+      "$\\sin\\theta\\cos\\theta = \\frac{11}{50}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{36}{25} Use \\sin^2\\theta + \\cos^2\\theta = 1 2\\sin\\theta\\cos\\theta = \\frac{36}{25} - 1 \\sin\\theta\\cos\\theta = \\frac{11}{50}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0022",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{5}{12}$ with $\\theta$ acute, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "\\frac{240}{169}",
+      "\\frac{120}{169}",
+      "\\frac{169}{120}",
+      "- \\frac{119}{169}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "120/169",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "complement"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "$\\tan^2\\theta = \\frac{25}{144}$, so $1 + \\tan^2\\theta = \\frac{169}{144}$",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{5}{12}}{\\tfrac{169}{144}} = \\frac{120}{169}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} \\tan^2\\theta = \\frac{25}{144}, so 1 + \\tan^2\\theta = \\frac{169}{144} \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{5}{12}}{\\tfrac{169}{144}} = \\frac{120}{169}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0023",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\cos\\theta = \\frac{24}{25}$, find the exact value of $\\cos 2\\theta$.",
+    "options": [
+      "\\frac{23}{25}",
+      "- \\frac{49}{625}",
+      "- \\frac{527}{625}",
+      "\\frac{527}{625}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "527/625",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "half-angle"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$\\cos^2\\theta = \\frac{576}{625}$",
+      "$\\cos 2\\theta = 2\\left(\\frac{576}{625}\\right) - 1 = \\frac{527}{625}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 \\cos^2\\theta = \\frac{576}{625} \\cos 2\\theta = 2(\\frac{576}{625}) - 1 = \\frac{527}{625}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0024",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "multiple-angle-identities",
+    "prompt": "Given $\\sin\\theta = \\frac{8}{17}$, find the exact value of $\\sin 3\\theta$.",
+    "options": [
+      "\\frac{8984}{4913}",
+      "\\frac{4888}{4913}",
+      "- \\frac{4888}{4913}",
+      "\\frac{9776}{4913}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "4888/4913",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta$",
+      "$\\sin^3\\theta = \\frac{512}{4913}$, so $4\\sin^3\\theta = \\frac{2048}{4913}$",
+      "$\\sin 3\\theta = \\frac{24}{17} - \\frac{2048}{4913} = \\frac{4888}{4913}$"
+    ],
+    "explanation": "\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta \\sin^3\\theta = \\frac{512}{4913}, so 4\\sin^3\\theta = \\frac{2048}{4913} \\sin 3\\theta = \\frac{24}{17} - \\frac{2048}{4913} = \\frac{4888}{4913}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0025",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta - \\cos\\theta = \\frac{8}{5}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "- \\frac{39}{50}",
+      "- \\frac{39}{25}",
+      "\\frac{39}{50}",
+      "\\frac{39}{25}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "-39/50",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{64}{25}$",
+      "$1 - 2\\sin\\theta\\cos\\theta = \\frac{64}{25}$",
+      "$\\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{64}{25}}{2} = - \\frac{39}{50}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{64}{25} 1 - 2\\sin\\theta\\cos\\theta = \\frac{64}{25} \\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{64}{25}}{2} = - \\frac{39}{50}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0026",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{9}{7}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "\\frac{16}{49}",
+      "\\frac{65}{49}",
+      "- \\frac{16}{49}",
+      "\\frac{32}{49}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "16/49",
+    "distractors": {
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{81}{49}$",
+      "Use $\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "$2\\sin\\theta\\cos\\theta = \\frac{81}{49} - 1$",
+      "$\\sin\\theta\\cos\\theta = \\frac{16}{49}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{81}{49} Use \\sin^2\\theta + \\cos^2\\theta = 1 2\\sin\\theta\\cos\\theta = \\frac{81}{49} - 1 \\sin\\theta\\cos\\theta = \\frac{16}{49}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0027",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\cos\\theta = \\frac{3}{5}$, find the exact value of $\\cos 2\\theta$.",
+    "options": [
+      "\\frac{1}{5}",
+      "- \\frac{16}{25}",
+      "\\frac{7}{25}",
+      "- \\frac{7}{25}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "-7/25",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "half-angle"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$\\cos^2\\theta = \\frac{9}{25}$",
+      "$\\cos 2\\theta = 2\\left(\\frac{9}{25}\\right) - 1 = - \\frac{7}{25}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 \\cos^2\\theta = \\frac{9}{25} \\cos 2\\theta = 2(\\frac{9}{25}) - 1 = - \\frac{7}{25}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0028",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{11}{9}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "- \\frac{20}{81}",
+      "\\frac{40}{81}",
+      "\\frac{20}{81}",
+      "\\frac{101}{81}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "20/81",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{121}{81}$",
+      "Use $\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "$2\\sin\\theta\\cos\\theta = \\frac{121}{81} - 1$",
+      "$\\sin\\theta\\cos\\theta = \\frac{20}{81}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{121}{81} Use \\sin^2\\theta + \\cos^2\\theta = 1 2\\sin\\theta\\cos\\theta = \\frac{121}{81} - 1 \\sin\\theta\\cos\\theta = \\frac{20}{81}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0029",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{8}{15}$ with $\\theta$ acute, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "\\frac{240}{289}",
+      "- \\frac{161}{289}",
+      "\\frac{289}{240}",
+      "\\frac{480}{289}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "240/289",
+    "distractors": {
+      "1": {
+        "kind": "complement"
+      },
+      "2": {
+        "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "$\\tan^2\\theta = \\frac{64}{225}$, so $1 + \\tan^2\\theta = \\frac{289}{225}$",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{8}{15}}{\\tfrac{289}{225}} = \\frac{240}{289}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} \\tan^2\\theta = \\frac{64}{225}, so 1 + \\tan^2\\theta = \\frac{289}{225} \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{8}{15}}{\\tfrac{289}{225}} = \\frac{240}{289}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0030",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta - \\cos\\theta = \\frac{5}{4}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "\\frac{9}{32}",
+      "- \\frac{9}{32}",
+      "- \\frac{9}{16}",
+      "\\frac{9}{16}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "-9/32",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{25}{16}$",
+      "$1 - 2\\sin\\theta\\cos\\theta = \\frac{25}{16}$",
+      "$\\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{25}{16}}{2} = - \\frac{9}{32}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{25}{16} 1 - 2\\sin\\theta\\cos\\theta = \\frac{25}{16} \\sin\\theta\\cos\\theta = \\dfrac{1 - \\frac{25}{16}}{2} = - \\frac{9}{32}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0031",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\cos\\theta = \\frac{7}{25}$, find the exact value of $\\cos 2\\theta$.",
+    "options": [
+      "- \\frac{576}{625}",
+      "- \\frac{527}{625}",
+      "\\frac{527}{625}",
+      "- \\frac{11}{25}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "-527/625",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "half-angle"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$\\cos^2\\theta = \\frac{49}{625}$",
+      "$\\cos 2\\theta = 2\\left(\\frac{49}{625}\\right) - 1 = - \\frac{527}{625}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 \\cos^2\\theta = \\frac{49}{625} \\cos 2\\theta = 2(\\frac{49}{625}) - 1 = - \\frac{527}{625}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0032",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\cos\\theta = \\frac{12}{13}$, find the exact value of $\\cos 2\\theta$.",
+    "options": [
+      "\\frac{119}{169}",
+      "\\frac{11}{13}",
+      "- \\frac{119}{169}",
+      "- \\frac{25}{169}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "119/169",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "half-angle"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$\\cos^2\\theta = \\frac{144}{169}$",
+      "$\\cos 2\\theta = 2\\left(\\frac{144}{169}\\right) - 1 = \\frac{119}{169}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 \\cos^2\\theta = \\frac{144}{169} \\cos 2\\theta = 2(\\frac{144}{169}) - 1 = \\frac{119}{169}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0033",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{17}{13}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "\\frac{60}{169}",
+      "\\frac{120}{169}",
+      "- \\frac{60}{169}",
+      "\\frac{229}{169}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "60/169",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{289}{169}$",
+      "Use $\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "$2\\sin\\theta\\cos\\theta = \\frac{289}{169} - 1$",
+      "$\\sin\\theta\\cos\\theta = \\frac{60}{169}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{289}{169} Use \\sin^2\\theta + \\cos^2\\theta = 1 2\\sin\\theta\\cos\\theta = \\frac{289}{169} - 1 \\sin\\theta\\cos\\theta = \\frac{60}{169}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0034",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{15}{8}$ with $\\theta$ acute, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "\\frac{289}{240}",
+      "\\frac{161}{289}",
+      "\\frac{240}{289}",
+      "\\frac{480}{289}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "240/289",
+    "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
+      "1": {
+        "kind": "complement"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "$\\tan^2\\theta = \\frac{225}{64}$, so $1 + \\tan^2\\theta = \\frac{289}{64}$",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{15}{8}}{\\tfrac{289}{64}} = \\frac{240}{289}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} \\tan^2\\theta = \\frac{225}{64}, so 1 + \\tan^2\\theta = \\frac{289}{64} \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{15}{8}}{\\tfrac{289}{64}} = \\frac{240}{289}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0035",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{5}{3}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "- \\frac{8}{9}",
+      "\\frac{17}{9}",
+      "\\frac{16}{9}",
+      "\\frac{8}{9}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "8/9",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{25}{9}$",
+      "Use $\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "$2\\sin\\theta\\cos\\theta = \\frac{25}{9} - 1$",
+      "$\\sin\\theta\\cos\\theta = \\frac{8}{9}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{25}{9} Use \\sin^2\\theta + \\cos^2\\theta = 1 2\\sin\\theta\\cos\\theta = \\frac{25}{9} - 1 \\sin\\theta\\cos\\theta = \\frac{8}{9}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0036",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "multiple-angle-identities",
+    "prompt": "Given $\\sin\\theta = \\frac{12}{13}$, find the exact value of $\\sin 3\\theta$.",
+    "options": [
+      "- \\frac{1656}{2197}",
+      "\\frac{12996}{2197}",
+      "- \\frac{828}{2197}",
+      "\\frac{828}{2197}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "-828/2197",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta$",
+      "$\\sin^3\\theta = \\frac{1728}{2197}$, so $4\\sin^3\\theta = \\frac{6912}{2197}$",
+      "$\\sin 3\\theta = \\frac{36}{13} - \\frac{6912}{2197} = - \\frac{828}{2197}$"
+    ],
+    "explanation": "\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta \\sin^3\\theta = \\frac{1728}{2197}, so 4\\sin^3\\theta = \\frac{6912}{2197} \\sin 3\\theta = \\frac{36}{13} - \\frac{6912}{2197} = - \\frac{828}{2197}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0037",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "multiple-angle-identities",
+    "prompt": "Given $\\sin\\theta = \\frac{15}{17}$, find the exact value of $\\sin 3\\theta$.",
+    "options": [
+      "- \\frac{990}{4913}",
+      "\\frac{26505}{4913}",
+      "\\frac{495}{4913}",
+      "- \\frac{495}{4913}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "-495/4913",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta$",
+      "$\\sin^3\\theta = \\frac{3375}{4913}$, so $4\\sin^3\\theta = \\frac{13500}{4913}$",
+      "$\\sin 3\\theta = \\frac{45}{17} - \\frac{13500}{4913} = - \\frac{495}{4913}$"
+    ],
+    "explanation": "\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta \\sin^3\\theta = \\frac{3375}{4913}, so 4\\sin^3\\theta = \\frac{13500}{4913} \\sin 3\\theta = \\frac{45}{17} - \\frac{13500}{4913} = - \\frac{495}{4913}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0038",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{7}{24}$ with $\\theta$ acute, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "\\frac{672}{625}",
+      "- \\frac{527}{625}",
+      "\\frac{625}{336}",
+      "\\frac{336}{625}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "336/625",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "complement"
+      },
+      "2": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "$\\tan^2\\theta = \\frac{49}{576}$, so $1 + \\tan^2\\theta = \\frac{625}{576}$",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{7}{24}}{\\tfrac{625}{576}} = \\frac{336}{625}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} \\tan^2\\theta = \\frac{49}{576}, so 1 + \\tan^2\\theta = \\frac{625}{576} \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{7}{24}}{\\tfrac{625}{576}} = \\frac{336}{625}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0039",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "pythagorean-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{13}{10}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+    "options": [
+      "\\frac{269}{200}",
+      "- \\frac{69}{200}",
+      "\\frac{69}{200}",
+      "\\frac{69}{100}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "69/200",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "Square both sides: $\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{169}{100}$",
+      "Use $\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "$2\\sin\\theta\\cos\\theta = \\frac{169}{100} - 1$",
+      "$\\sin\\theta\\cos\\theta = \\frac{69}{200}$"
+    ],
+    "explanation": "Square both sides: \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{169}{100} Use \\sin^2\\theta + \\cos^2\\theta = 1 2\\sin\\theta\\cos\\theta = \\frac{169}{100} - 1 \\sin\\theta\\cos\\theta = \\frac{69}{200}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l2-0040",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 2,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\cos\\theta = \\frac{21}{29}$, find the exact value of $\\cos 2\\theta$.",
+    "options": [
+      "\\frac{13}{29}",
+      "- \\frac{400}{841}",
+      "- \\frac{41}{841}",
+      "\\frac{41}{841}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "41/841",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "half-angle"
+      }
+    },
+    "timeTargetSec": 120,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$\\cos^2\\theta = \\frac{441}{841}$",
+      "$\\cos 2\\theta = 2\\left(\\frac{441}{841}\\right) - 1 = \\frac{41}{841}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 \\cos^2\\theta = \\frac{441}{841} \\cos 2\\theta = 2(\\frac{441}{841}) - 1 = \\frac{41}{841}",
+    "sourceRef": "generated:procedural-v2"
+  }
+]

@@ -1,0 +1,1433 @@
+[
+  {
+    "id": "trig-l4-0001",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\arcsin\\left(\\sin\\left(\\dfrac{11\\pi}{6}\\right)\\right)$.",
+    "options": [
+      "\\frac{4 \\pi}{3}",
+      "- \\frac{5 \\pi}{6}",
+      "\\frac{5 \\pi}{6}",
+      "\\frac{17 \\pi}{6}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "-5*pi/6",
+    "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\arcsin$ returns a value in $\\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right]$",
+      "$\\dfrac{11\\pi}{6}$ lies outside that range",
+      "$\\sin\\left(\\dfrac{11\\pi}{6}\\right) = \\sin\\left(\\pi - \\dfrac{11\\pi}{6}\\right)$",
+      "so the answer is $- \\frac{5 \\pi}{6}$"
+    ],
+    "explanation": "\\arcsin returns a value in [-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}] \\dfrac{11\\pi}{6} lies outside that range \\sin(\\dfrac{11\\pi}{6}) = \\sin(\\pi - \\dfrac{11\\pi}{6}) so the answer is - \\frac{5 \\pi}{6}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0002",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\sin\\left(\\arccos\\left(\\frac{3}{5}\\right)\\right)$.",
+    "options": [
+      "\\frac{4}{5}",
+      "\\frac{3}{5}",
+      "- \\frac{4}{5}",
+      "\\frac{5}{4}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "4/5",
+    "distractors": {
+      "1": {
+        "kind": "complement"
+      },
+      "2": {
+        "kind": "quadrant-miss"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arccos\\left(\\frac{3}{5}\\right)$, so $\\cos\\alpha = \\frac{3}{5}$ and $\\alpha \\in [0, \\pi]$",
+      "$\\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{16}{25}}$",
+      "$\\alpha$ is in the upper half plane, so $\\sin\\alpha = \\frac{4}{5}$",
+      "the value of the expression is $\\frac{4}{5}$"
+    ],
+    "explanation": "Let \\alpha = \\arccos(\\frac{3}{5}), so \\cos\\alpha = \\frac{3}{5} and \\alpha \\in [0, \\pi] \\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{16}{25}} \\alpha is in the upper half plane, so \\sin\\alpha = \\frac{4}{5} the value of the expression is \\frac{4}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0003",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\cos\\left(2\\arctan\\left(\\frac{2}{3}\\right)\\right)$.",
+    "options": [
+      "- \\frac{5}{13}",
+      "\\frac{5}{13}",
+      "\\frac{13}{5}",
+      "\\frac{12}{13}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "5/13",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "double-angle"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arctan\\left(\\frac{2}{3}\\right)$, so $\\tan\\alpha = \\frac{2}{3}$",
+      "$\\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha}$",
+      "$\\tan^2\\alpha = \\frac{4}{9}$",
+      "$\\cos 2\\alpha = \\dfrac{1 - \\frac{4}{9}}{1 + \\frac{4}{9}} = \\frac{5}{13}$"
+    ],
+    "explanation": "Let \\alpha = \\arctan(\\frac{2}{3}), so \\tan\\alpha = \\frac{2}{3} \\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha} \\tan^2\\alpha = \\frac{4}{9} \\cos 2\\alpha = \\dfrac{1 - \\frac{4}{9}}{1 + \\frac{4}{9}} = \\frac{5}{13}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0004",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "cosine-rule",
+    "prompt": "In $\\triangle ABC$, $a = 4$, $b = 7$ and $C = 60^\\circ$. Find the exact value of $c$.",
+    "options": [
+      "\\sqrt{37}",
+      "\\sqrt{93}",
+      "\\sqrt{65}",
+      "2 \\sqrt{37}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "sqrt(37)",
+    "distractors": {
+      "1": {
+        "kind": "cosine-sign"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$c^2 = a^2 + b^2 - 2ab\\cos C$",
+      "$\\cos 60^\\circ = \\frac{1}{2}$",
+      "$c^2 = 16 + 49 - 2(4)(7)\\left(\\frac{1}{2}\\right) = 37$",
+      "$c = \\sqrt{37}$"
+    ],
+    "explanation": "c^2 = a^2 + b^2 - 2ab\\cos C \\cos 60^\\circ = \\frac{1}{2} c^2 = 16 + 49 - 2(4)(7)(\\frac{1}{2}) = 37 c = \\sqrt{37}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0005",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "triangle-area",
+    "prompt": "In $\\triangle ABC$, $a = 4$, $b = 9$ and $C = 30^\\circ$. Find the exact area of the triangle.",
+    "options": [
+      "\\frac{9}{2}",
+      "18",
+      "9",
+      "-9"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "9",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\text{Area} = \\dfrac{1}{2}ab\\sin C$",
+      "$\\sin 30^\\circ = \\frac{1}{2}$",
+      "$\\text{Area} = \\dfrac{1}{2}(4)(9)\\left(\\frac{1}{2}\\right) = 9$"
+    ],
+    "explanation": "\\text{Area} = \\dfrac{1}{2}ab\\sin C \\sin 30^\\circ = \\frac{1}{2} \\text{Area} = \\dfrac{1}{2}(4)(9)(\\frac{1}{2}) = 9",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0006",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\arccos\\left(\\cos\\left(\\dfrac{5\\pi}{4}\\right)\\right)$.",
+    "options": [
+      "\\frac{5 \\pi}{4}",
+      "\\frac{3 \\pi}{4}",
+      "- \\frac{3 \\pi}{4}",
+      "\\frac{\\pi}{4}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "3*pi/4",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "quadrant-miss"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\arccos$ always returns a value in $[0, \\pi]$",
+      "$\\dfrac{5\\pi}{4}$ is outside $[0, \\pi]$",
+      "$\\cos\\left(\\dfrac{5\\pi}{4}\\right) = \\cos\\left(2\\pi - \\dfrac{5\\pi}{4}\\right)$",
+      "so the answer is $\\frac{3 \\pi}{4}$"
+    ],
+    "explanation": "\\arccos always returns a value in [0, \\pi] \\dfrac{5\\pi}{4} is outside [0, \\pi] \\cos(\\dfrac{5\\pi}{4}) = \\cos(2\\pi - \\dfrac{5\\pi}{4}) so the answer is \\frac{3 \\pi}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0007",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\arcsin\\left(\\sin\\left(\\dfrac{7\\pi}{6}\\right)\\right)$.",
+    "options": [
+      "- \\frac{\\pi}{6}",
+      "\\frac{13 \\pi}{6}",
+      "\\frac{\\pi}{6}",
+      "\\frac{2 \\pi}{3}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "-pi/6",
+    "distractors": {
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\arcsin$ returns a value in $\\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right]$",
+      "$\\dfrac{7\\pi}{6}$ lies outside that range",
+      "$\\sin\\left(\\dfrac{7\\pi}{6}\\right) = \\sin\\left(\\pi - \\dfrac{7\\pi}{6}\\right)$",
+      "so the answer is $- \\frac{\\pi}{6}$"
+    ],
+    "explanation": "\\arcsin returns a value in [-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}] \\dfrac{7\\pi}{6} lies outside that range \\sin(\\dfrac{7\\pi}{6}) = \\sin(\\pi - \\dfrac{7\\pi}{6}) so the answer is - \\frac{\\pi}{6}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0008",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\cos\\left(2\\arctan\\left(\\frac{1}{2}\\right)\\right)$.",
+    "options": [
+      "\\frac{4}{5}",
+      "- \\frac{3}{5}",
+      "\\frac{3}{5}",
+      "\\frac{5}{3}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "3/5",
+    "distractors": {
+      "0": {
+        "kind": "double-angle"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arctan\\left(\\frac{1}{2}\\right)$, so $\\tan\\alpha = \\frac{1}{2}$",
+      "$\\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha}$",
+      "$\\tan^2\\alpha = \\frac{1}{4}$",
+      "$\\cos 2\\alpha = \\dfrac{1 - \\frac{1}{4}}{1 + \\frac{1}{4}} = \\frac{3}{5}$"
+    ],
+    "explanation": "Let \\alpha = \\arctan(\\frac{1}{2}), so \\tan\\alpha = \\frac{1}{2} \\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha} \\tan^2\\alpha = \\frac{1}{4} \\cos 2\\alpha = \\dfrac{1 - \\frac{1}{4}}{1 + \\frac{1}{4}} = \\frac{3}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0009",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "cosine-rule",
+    "prompt": "In $\\triangle ABC$, $a = 6$, $b = 9$ and $C = 120^\\circ$. Find the exact value of $c$.",
+    "options": [
+      "- 3 \\sqrt{19}",
+      "6 \\sqrt{19}",
+      "3 \\sqrt{19}",
+      "3 \\sqrt{13}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "3*sqrt(19)",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$c^2 = a^2 + b^2 - 2ab\\cos C$",
+      "$\\cos 120^\\circ = - \\frac{1}{2}$",
+      "$c^2 = 36 + 81 - 2(6)(9)\\left(- \\frac{1}{2}\\right) = 171$",
+      "$c = 3 \\sqrt{19}$"
+    ],
+    "explanation": "c^2 = a^2 + b^2 - 2ab\\cos C \\cos 120^\\circ = - \\frac{1}{2} c^2 = 36 + 81 - 2(6)(9)(- \\frac{1}{2}) = 171 c = 3 \\sqrt{19}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0010",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\arccos\\left(\\cos\\left(\\dfrac{9\\pi}{5}\\right)\\right)$.",
+    "options": [
+      "\\frac{4 \\pi}{5}",
+      "\\frac{9 \\pi}{5}",
+      "\\frac{\\pi}{5}",
+      "- \\frac{\\pi}{5}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "pi/5",
+    "distractors": {
+      "0": {
+        "kind": "quadrant-miss"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\arccos$ always returns a value in $[0, \\pi]$",
+      "$\\dfrac{9\\pi}{5}$ is outside $[0, \\pi]$",
+      "$\\cos\\left(\\dfrac{9\\pi}{5}\\right) = \\cos\\left(2\\pi - \\dfrac{9\\pi}{5}\\right)$",
+      "so the answer is $\\frac{\\pi}{5}$"
+    ],
+    "explanation": "\\arccos always returns a value in [0, \\pi] \\dfrac{9\\pi}{5} is outside [0, \\pi] \\cos(\\dfrac{9\\pi}{5}) = \\cos(2\\pi - \\dfrac{9\\pi}{5}) so the answer is \\frac{\\pi}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0011",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\arcsin\\left(\\sin\\left(\\dfrac{4\\pi}{3}\\right)\\right)$.",
+    "options": [
+      "- \\frac{\\pi}{3}",
+      "\\frac{7 \\pi}{3}",
+      "\\frac{\\pi}{3}",
+      "\\frac{5 \\pi}{6}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "-pi/3",
+    "distractors": {
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\arcsin$ returns a value in $\\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right]$",
+      "$\\dfrac{4\\pi}{3}$ lies outside that range",
+      "$\\sin\\left(\\dfrac{4\\pi}{3}\\right) = \\sin\\left(\\pi - \\dfrac{4\\pi}{3}\\right)$",
+      "so the answer is $- \\frac{\\pi}{3}$"
+    ],
+    "explanation": "\\arcsin returns a value in [-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}] \\dfrac{4\\pi}{3} lies outside that range \\sin(\\dfrac{4\\pi}{3}) = \\sin(\\pi - \\dfrac{4\\pi}{3}) so the answer is - \\frac{\\pi}{3}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0012",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\sin\\left(\\arccos\\left(\\frac{20}{29}\\right)\\right)$.",
+    "options": [
+      "\\frac{20}{29}",
+      "\\frac{29}{21}",
+      "- \\frac{21}{29}",
+      "\\frac{21}{29}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "21/29",
+    "distractors": {
+      "0": {
+        "kind": "complement"
+      },
+      "1": {
+        "kind": "reciprocal"
+      },
+      "2": {
+        "kind": "quadrant-miss"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arccos\\left(\\frac{20}{29}\\right)$, so $\\cos\\alpha = \\frac{20}{29}$ and $\\alpha \\in [0, \\pi]$",
+      "$\\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{441}{841}}$",
+      "$\\alpha$ is in the upper half plane, so $\\sin\\alpha = \\frac{21}{29}$",
+      "the value of the expression is $\\frac{21}{29}$"
+    ],
+    "explanation": "Let \\alpha = \\arccos(\\frac{20}{29}), so \\cos\\alpha = \\frac{20}{29} and \\alpha \\in [0, \\pi] \\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{441}{841}} \\alpha is in the upper half plane, so \\sin\\alpha = \\frac{21}{29} the value of the expression is \\frac{21}{29}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0013",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\cos\\left(2\\arctan\\left(\\frac{3}{4}\\right)\\right)$.",
+    "options": [
+      "\\frac{24}{25}",
+      "\\frac{7}{25}",
+      "- \\frac{7}{25}",
+      "\\frac{25}{7}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "7/25",
+    "distractors": {
+      "0": {
+        "kind": "double-angle"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arctan\\left(\\frac{3}{4}\\right)$, so $\\tan\\alpha = \\frac{3}{4}$",
+      "$\\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha}$",
+      "$\\tan^2\\alpha = \\frac{9}{16}$",
+      "$\\cos 2\\alpha = \\dfrac{1 - \\frac{9}{16}}{1 + \\frac{9}{16}} = \\frac{7}{25}$"
+    ],
+    "explanation": "Let \\alpha = \\arctan(\\frac{3}{4}), so \\tan\\alpha = \\frac{3}{4} \\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha} \\tan^2\\alpha = \\frac{9}{16} \\cos 2\\alpha = \\dfrac{1 - \\frac{9}{16}}{1 + \\frac{9}{16}} = \\frac{7}{25}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0014",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "cosine-rule",
+    "prompt": "In $\\triangle ABC$, $a = 6$, $b = 9$ and $C = 60^\\circ$. Find the exact value of $c$.",
+    "options": [
+      "3 \\sqrt{7}",
+      "3 \\sqrt{19}",
+      "6 \\sqrt{7}",
+      "3 \\sqrt{13}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "3*sqrt(7)",
+    "distractors": {
+      "1": {
+        "kind": "cosine-sign"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$c^2 = a^2 + b^2 - 2ab\\cos C$",
+      "$\\cos 60^\\circ = \\frac{1}{2}$",
+      "$c^2 = 36 + 81 - 2(6)(9)\\left(\\frac{1}{2}\\right) = 63$",
+      "$c = 3 \\sqrt{7}$"
+    ],
+    "explanation": "c^2 = a^2 + b^2 - 2ab\\cos C \\cos 60^\\circ = \\frac{1}{2} c^2 = 36 + 81 - 2(6)(9)(\\frac{1}{2}) = 63 c = 3 \\sqrt{7}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0015",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "triangle-area",
+    "prompt": "In $\\triangle ABC$, $a = 5$, $b = 6$ and $C = 150^\\circ$. Find the exact area of the triangle.",
+    "options": [
+      "\\frac{15}{4}",
+      "\\frac{15}{2}",
+      "- \\frac{15}{2}",
+      "15"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "15/2",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\text{Area} = \\dfrac{1}{2}ab\\sin C$",
+      "$\\sin 150^\\circ = \\frac{1}{2}$",
+      "$\\text{Area} = \\dfrac{1}{2}(5)(6)\\left(\\frac{1}{2}\\right) = \\frac{15}{2}$"
+    ],
+    "explanation": "\\text{Area} = \\dfrac{1}{2}ab\\sin C \\sin 150^\\circ = \\frac{1}{2} \\text{Area} = \\dfrac{1}{2}(5)(6)(\\frac{1}{2}) = \\frac{15}{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0016",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\arcsin\\left(\\sin\\left(\\dfrac{3\\pi}{4}\\right)\\right)$.",
+    "options": [
+      "\\frac{\\pi}{4}",
+      "\\frac{7 \\pi}{4}",
+      "\\frac{\\pi}{2}",
+      "- \\frac{\\pi}{4}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "pi/4",
+    "distractors": {
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\arcsin$ returns a value in $\\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right]$",
+      "$\\dfrac{3\\pi}{4}$ lies outside that range",
+      "$\\sin\\left(\\dfrac{3\\pi}{4}\\right) = \\sin\\left(\\pi - \\dfrac{3\\pi}{4}\\right)$",
+      "so the answer is $\\frac{\\pi}{4}$"
+    ],
+    "explanation": "\\arcsin returns a value in [-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}] \\dfrac{3\\pi}{4} lies outside that range \\sin(\\dfrac{3\\pi}{4}) = \\sin(\\pi - \\dfrac{3\\pi}{4}) so the answer is \\frac{\\pi}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0017",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\sin\\left(\\arccos\\left(\\frac{15}{17}\\right)\\right)$.",
+    "options": [
+      "- \\frac{8}{17}",
+      "\\frac{17}{8}",
+      "\\frac{15}{17}",
+      "\\frac{8}{17}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "8/17",
+    "distractors": {
+      "0": {
+        "kind": "quadrant-miss"
+      },
+      "1": {
+        "kind": "reciprocal"
+      },
+      "2": {
+        "kind": "complement"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arccos\\left(\\frac{15}{17}\\right)$, so $\\cos\\alpha = \\frac{15}{17}$ and $\\alpha \\in [0, \\pi]$",
+      "$\\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{64}{289}}$",
+      "$\\alpha$ is in the upper half plane, so $\\sin\\alpha = \\frac{8}{17}$",
+      "the value of the expression is $\\frac{8}{17}$"
+    ],
+    "explanation": "Let \\alpha = \\arccos(\\frac{15}{17}), so \\cos\\alpha = \\frac{15}{17} and \\alpha \\in [0, \\pi] \\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{64}{289}} \\alpha is in the upper half plane, so \\sin\\alpha = \\frac{8}{17} the value of the expression is \\frac{8}{17}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0018",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\cos\\left(2\\arctan\\left(\\frac{1}{5}\\right)\\right)$.",
+    "options": [
+      "- \\frac{12}{13}",
+      "\\frac{5}{13}",
+      "\\frac{12}{13}",
+      "\\frac{13}{12}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "12/13",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "double-angle"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arctan\\left(\\frac{1}{5}\\right)$, so $\\tan\\alpha = \\frac{1}{5}$",
+      "$\\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha}$",
+      "$\\tan^2\\alpha = \\frac{1}{25}$",
+      "$\\cos 2\\alpha = \\dfrac{1 - \\frac{1}{25}}{1 + \\frac{1}{25}} = \\frac{12}{13}$"
+    ],
+    "explanation": "Let \\alpha = \\arctan(\\frac{1}{5}), so \\tan\\alpha = \\frac{1}{5} \\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha} \\tan^2\\alpha = \\frac{1}{25} \\cos 2\\alpha = \\dfrac{1 - \\frac{1}{25}}{1 + \\frac{1}{25}} = \\frac{12}{13}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0019",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "cosine-rule",
+    "prompt": "In $\\triangle ABC$, $a = 10$, $b = 12$ and $C = 60^\\circ$. Find the exact value of $c$.",
+    "options": [
+      "2 \\sqrt{91}",
+      "2 \\sqrt{61}",
+      "2 \\sqrt{31}",
+      "4 \\sqrt{31}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "2*sqrt(31)",
+    "distractors": {
+      "0": {
+        "kind": "cosine-sign"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$c^2 = a^2 + b^2 - 2ab\\cos C$",
+      "$\\cos 60^\\circ = \\frac{1}{2}$",
+      "$c^2 = 100 + 144 - 2(10)(12)\\left(\\frac{1}{2}\\right) = 124$",
+      "$c = 2 \\sqrt{31}$"
+    ],
+    "explanation": "c^2 = a^2 + b^2 - 2ab\\cos C \\cos 60^\\circ = \\frac{1}{2} c^2 = 100 + 144 - 2(10)(12)(\\frac{1}{2}) = 124 c = 2 \\sqrt{31}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0020",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "triangle-area",
+    "prompt": "In $\\triangle ABC$, $a = 7$, $b = 8$ and $C = 30^\\circ$. Find the exact area of the triangle.",
+    "options": [
+      "28",
+      "14",
+      "7",
+      "-14"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "14",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\text{Area} = \\dfrac{1}{2}ab\\sin C$",
+      "$\\sin 30^\\circ = \\frac{1}{2}$",
+      "$\\text{Area} = \\dfrac{1}{2}(7)(8)\\left(\\frac{1}{2}\\right) = 14$"
+    ],
+    "explanation": "\\text{Area} = \\dfrac{1}{2}ab\\sin C \\sin 30^\\circ = \\frac{1}{2} \\text{Area} = \\dfrac{1}{2}(7)(8)(\\frac{1}{2}) = 14",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0021",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\arccos\\left(\\cos\\left(\\dfrac{4\\pi}{3}\\right)\\right)$.",
+    "options": [
+      "\\frac{\\pi}{3}",
+      "\\frac{2 \\pi}{3}",
+      "- \\frac{2 \\pi}{3}",
+      "\\frac{4 \\pi}{3}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "2*pi/3",
+    "distractors": {
+      "0": {
+        "kind": "quadrant-miss"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\arccos$ always returns a value in $[0, \\pi]$",
+      "$\\dfrac{4\\pi}{3}$ is outside $[0, \\pi]$",
+      "$\\cos\\left(\\dfrac{4\\pi}{3}\\right) = \\cos\\left(2\\pi - \\dfrac{4\\pi}{3}\\right)$",
+      "so the answer is $\\frac{2 \\pi}{3}$"
+    ],
+    "explanation": "\\arccos always returns a value in [0, \\pi] \\dfrac{4\\pi}{3} is outside [0, \\pi] \\cos(\\dfrac{4\\pi}{3}) = \\cos(2\\pi - \\dfrac{4\\pi}{3}) so the answer is \\frac{2 \\pi}{3}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0022",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\sin\\left(\\arccos\\left(\\frac{12}{13}\\right)\\right)$.",
+    "options": [
+      "- \\frac{5}{13}",
+      "\\frac{5}{13}",
+      "\\frac{12}{13}",
+      "\\frac{13}{5}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "5/13",
+    "distractors": {
+      "0": {
+        "kind": "quadrant-miss"
+      },
+      "2": {
+        "kind": "complement"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arccos\\left(\\frac{12}{13}\\right)$, so $\\cos\\alpha = \\frac{12}{13}$ and $\\alpha \\in [0, \\pi]$",
+      "$\\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{25}{169}}$",
+      "$\\alpha$ is in the upper half plane, so $\\sin\\alpha = \\frac{5}{13}$",
+      "the value of the expression is $\\frac{5}{13}$"
+    ],
+    "explanation": "Let \\alpha = \\arccos(\\frac{12}{13}), so \\cos\\alpha = \\frac{12}{13} and \\alpha \\in [0, \\pi] \\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{25}{169}} \\alpha is in the upper half plane, so \\sin\\alpha = \\frac{5}{13} the value of the expression is \\frac{5}{13}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0023",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "triangle-area",
+    "prompt": "In $\\triangle ABC$, $a = 4$, $b = 9$ and $C = 150^\\circ$. Find the exact area of the triangle.",
+    "options": [
+      "\\frac{9}{2}",
+      "18",
+      "-9",
+      "9"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "9",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\text{Area} = \\dfrac{1}{2}ab\\sin C$",
+      "$\\sin 150^\\circ = \\frac{1}{2}$",
+      "$\\text{Area} = \\dfrac{1}{2}(4)(9)\\left(\\frac{1}{2}\\right) = 9$"
+    ],
+    "explanation": "\\text{Area} = \\dfrac{1}{2}ab\\sin C \\sin 150^\\circ = \\frac{1}{2} \\text{Area} = \\dfrac{1}{2}(4)(9)(\\frac{1}{2}) = 9",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0024",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\arccos\\left(\\cos\\left(\\dfrac{5\\pi}{3}\\right)\\right)$.",
+    "options": [
+      "\\frac{\\pi}{3}",
+      "\\frac{2 \\pi}{3}",
+      "- \\frac{\\pi}{3}",
+      "\\frac{5 \\pi}{3}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "pi/3",
+    "distractors": {
+      "1": {
+        "kind": "quadrant-miss"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\arccos$ always returns a value in $[0, \\pi]$",
+      "$\\dfrac{5\\pi}{3}$ is outside $[0, \\pi]$",
+      "$\\cos\\left(\\dfrac{5\\pi}{3}\\right) = \\cos\\left(2\\pi - \\dfrac{5\\pi}{3}\\right)$",
+      "so the answer is $\\frac{\\pi}{3}$"
+    ],
+    "explanation": "\\arccos always returns a value in [0, \\pi] \\dfrac{5\\pi}{3} is outside [0, \\pi] \\cos(\\dfrac{5\\pi}{3}) = \\cos(2\\pi - \\dfrac{5\\pi}{3}) so the answer is \\frac{\\pi}{3}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0025",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\sin\\left(\\arccos\\left(\\frac{7}{25}\\right)\\right)$.",
+    "options": [
+      "\\frac{7}{25}",
+      "\\frac{24}{25}",
+      "- \\frac{24}{25}",
+      "\\frac{25}{24}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "24/25",
+    "distractors": {
+      "0": {
+        "kind": "complement"
+      },
+      "2": {
+        "kind": "quadrant-miss"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arccos\\left(\\frac{7}{25}\\right)$, so $\\cos\\alpha = \\frac{7}{25}$ and $\\alpha \\in [0, \\pi]$",
+      "$\\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{576}{625}}$",
+      "$\\alpha$ is in the upper half plane, so $\\sin\\alpha = \\frac{24}{25}$",
+      "the value of the expression is $\\frac{24}{25}$"
+    ],
+    "explanation": "Let \\alpha = \\arccos(\\frac{7}{25}), so \\cos\\alpha = \\frac{7}{25} and \\alpha \\in [0, \\pi] \\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{576}{625}} \\alpha is in the upper half plane, so \\sin\\alpha = \\frac{24}{25} the value of the expression is \\frac{24}{25}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0026",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "cosine-rule",
+    "prompt": "In $\\triangle ABC$, $a = 4$, $b = 7$ and $C = 120^\\circ$. Find the exact value of $c$.",
+    "options": [
+      "\\sqrt{93}",
+      "2 \\sqrt{93}",
+      "\\sqrt{65}",
+      "- \\sqrt{93}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "sqrt(93)",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$c^2 = a^2 + b^2 - 2ab\\cos C$",
+      "$\\cos 120^\\circ = - \\frac{1}{2}$",
+      "$c^2 = 16 + 49 - 2(4)(7)\\left(- \\frac{1}{2}\\right) = 93$",
+      "$c = \\sqrt{93}$"
+    ],
+    "explanation": "c^2 = a^2 + b^2 - 2ab\\cos C \\cos 120^\\circ = - \\frac{1}{2} c^2 = 16 + 49 - 2(4)(7)(- \\frac{1}{2}) = 93 c = \\sqrt{93}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0027",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "triangle-area",
+    "prompt": "In $\\triangle ABC$, $a = 8$, $b = 12$ and $C = 150^\\circ$. Find the exact area of the triangle.",
+    "options": [
+      "-24",
+      "48",
+      "24",
+      "12"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "24",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\text{Area} = \\dfrac{1}{2}ab\\sin C$",
+      "$\\sin 150^\\circ = \\frac{1}{2}$",
+      "$\\text{Area} = \\dfrac{1}{2}(8)(12)\\left(\\frac{1}{2}\\right) = 24$"
+    ],
+    "explanation": "\\text{Area} = \\dfrac{1}{2}ab\\sin C \\sin 150^\\circ = \\frac{1}{2} \\text{Area} = \\dfrac{1}{2}(8)(12)(\\frac{1}{2}) = 24",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0028",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\arcsin\\left(\\sin\\left(\\dfrac{9\\pi}{5}\\right)\\right)$.",
+    "options": [
+      "\\frac{13 \\pi}{10}",
+      "- \\frac{4 \\pi}{5}",
+      "\\frac{4 \\pi}{5}",
+      "\\frac{14 \\pi}{5}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "-4*pi/5",
+    "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\arcsin$ returns a value in $\\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right]$",
+      "$\\dfrac{9\\pi}{5}$ lies outside that range",
+      "$\\sin\\left(\\dfrac{9\\pi}{5}\\right) = \\sin\\left(\\pi - \\dfrac{9\\pi}{5}\\right)$",
+      "so the answer is $- \\frac{4 \\pi}{5}$"
+    ],
+    "explanation": "\\arcsin returns a value in [-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}] \\dfrac{9\\pi}{5} lies outside that range \\sin(\\dfrac{9\\pi}{5}) = \\sin(\\pi - \\dfrac{9\\pi}{5}) so the answer is - \\frac{4 \\pi}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0029",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "cosine-rule",
+    "prompt": "In $\\triangle ABC$, $a = 8$, $b = 11$ and $C = 60^\\circ$. Find the exact value of $c$.",
+    "options": [
+      "2 \\sqrt{97}",
+      "\\sqrt{97}",
+      "\\sqrt{185}",
+      "\\sqrt{273}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "sqrt(97)",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "cosine-sign"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$c^2 = a^2 + b^2 - 2ab\\cos C$",
+      "$\\cos 60^\\circ = \\frac{1}{2}$",
+      "$c^2 = 64 + 121 - 2(8)(11)\\left(\\frac{1}{2}\\right) = 97$",
+      "$c = \\sqrt{97}$"
+    ],
+    "explanation": "c^2 = a^2 + b^2 - 2ab\\cos C \\cos 60^\\circ = \\frac{1}{2} c^2 = 64 + 121 - 2(8)(11)(\\frac{1}{2}) = 97 c = \\sqrt{97}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0030",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "triangle-area",
+    "prompt": "In $\\triangle ABC$, $a = 8$, $b = 12$ and $C = 60^\\circ$. Find the exact area of the triangle.",
+    "options": [
+      "24 \\sqrt{3}",
+      "- 24 \\sqrt{3}",
+      "48 \\sqrt{3}",
+      "36"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "24*sqrt(3)",
+    "distractors": {
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\text{Area} = \\dfrac{1}{2}ab\\sin C$",
+      "$\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$",
+      "$\\text{Area} = \\dfrac{1}{2}(8)(12)\\left(\\frac{\\sqrt{3}}{2}\\right) = 24 \\sqrt{3}$"
+    ],
+    "explanation": "\\text{Area} = \\dfrac{1}{2}ab\\sin C \\sin 60^\\circ = \\frac{\\sqrt{3}}{2} \\text{Area} = \\dfrac{1}{2}(8)(12)(\\frac{\\sqrt{3}}{2}) = 24 \\sqrt{3}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0031",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\sin\\left(\\arccos\\left(\\frac{8}{17}\\right)\\right)$.",
+    "options": [
+      "\\frac{8}{17}",
+      "- \\frac{15}{17}",
+      "\\frac{17}{15}",
+      "\\frac{15}{17}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "15/17",
+    "distractors": {
+      "0": {
+        "kind": "complement"
+      },
+      "1": {
+        "kind": "quadrant-miss"
+      },
+      "2": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arccos\\left(\\frac{8}{17}\\right)$, so $\\cos\\alpha = \\frac{8}{17}$ and $\\alpha \\in [0, \\pi]$",
+      "$\\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{225}{289}}$",
+      "$\\alpha$ is in the upper half plane, so $\\sin\\alpha = \\frac{15}{17}$",
+      "the value of the expression is $\\frac{15}{17}$"
+    ],
+    "explanation": "Let \\alpha = \\arccos(\\frac{8}{17}), so \\cos\\alpha = \\frac{8}{17} and \\alpha \\in [0, \\pi] \\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{225}{289}} \\alpha is in the upper half plane, so \\sin\\alpha = \\frac{15}{17} the value of the expression is \\frac{15}{17}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0032",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\cos\\left(2\\arctan\\left(\\frac{1}{3}\\right)\\right)$.",
+    "options": [
+      "\\frac{5}{4}",
+      "- \\frac{4}{5}",
+      "\\frac{3}{5}",
+      "\\frac{4}{5}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "4/5",
+    "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "double-angle"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arctan\\left(\\frac{1}{3}\\right)$, so $\\tan\\alpha = \\frac{1}{3}$",
+      "$\\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha}$",
+      "$\\tan^2\\alpha = \\frac{1}{9}$",
+      "$\\cos 2\\alpha = \\dfrac{1 - \\frac{1}{9}}{1 + \\frac{1}{9}} = \\frac{4}{5}$"
+    ],
+    "explanation": "Let \\alpha = \\arctan(\\frac{1}{3}), so \\tan\\alpha = \\frac{1}{3} \\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha} \\tan^2\\alpha = \\frac{1}{9} \\cos 2\\alpha = \\dfrac{1 - \\frac{1}{9}}{1 + \\frac{1}{9}} = \\frac{4}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0033",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "cosine-rule",
+    "prompt": "In $\\triangle ABC$, $a = 7$, $b = 8$ and $C = 120^\\circ$. Find the exact value of $c$.",
+    "options": [
+      "-13",
+      "26",
+      "\\sqrt{113}",
+      "13"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "13",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$c^2 = a^2 + b^2 - 2ab\\cos C$",
+      "$\\cos 120^\\circ = - \\frac{1}{2}$",
+      "$c^2 = 49 + 64 - 2(7)(8)\\left(- \\frac{1}{2}\\right) = 169$",
+      "$c = 13$"
+    ],
+    "explanation": "c^2 = a^2 + b^2 - 2ab\\cos C \\cos 120^\\circ = - \\frac{1}{2} c^2 = 49 + 64 - 2(7)(8)(- \\frac{1}{2}) = 169 c = 13",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0034",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "triangle-area",
+    "prompt": "In $\\triangle ABC$, $a = 3$, $b = 7$ and $C = 60^\\circ$. Find the exact area of the triangle.",
+    "options": [
+      "- \\frac{21 \\sqrt{3}}{4}",
+      "\\frac{21 \\sqrt{3}}{4}",
+      "\\frac{21 \\sqrt{3}}{2}",
+      "\\frac{63}{8}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "21*sqrt(3)/4",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\text{Area} = \\dfrac{1}{2}ab\\sin C$",
+      "$\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$",
+      "$\\text{Area} = \\dfrac{1}{2}(3)(7)\\left(\\frac{\\sqrt{3}}{2}\\right) = \\frac{21 \\sqrt{3}}{4}$"
+    ],
+    "explanation": "\\text{Area} = \\dfrac{1}{2}ab\\sin C \\sin 60^\\circ = \\frac{\\sqrt{3}}{2} \\text{Area} = \\dfrac{1}{2}(3)(7)(\\frac{\\sqrt{3}}{2}) = \\frac{21 \\sqrt{3}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0035",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\sin\\left(\\arccos\\left(\\frac{5}{13}\\right)\\right)$.",
+    "options": [
+      "\\frac{13}{12}",
+      "- \\frac{12}{13}",
+      "\\frac{12}{13}",
+      "\\frac{5}{13}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "12/13",
+    "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
+      "1": {
+        "kind": "quadrant-miss"
+      },
+      "3": {
+        "kind": "complement"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "Let $\\alpha = \\arccos\\left(\\frac{5}{13}\\right)$, so $\\cos\\alpha = \\frac{5}{13}$ and $\\alpha \\in [0, \\pi]$",
+      "$\\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{144}{169}}$",
+      "$\\alpha$ is in the upper half plane, so $\\sin\\alpha = \\frac{12}{13}$",
+      "the value of the expression is $\\frac{12}{13}$"
+    ],
+    "explanation": "Let \\alpha = \\arccos(\\frac{5}{13}), so \\cos\\alpha = \\frac{5}{13} and \\alpha \\in [0, \\pi] \\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{\\dfrac{144}{169}} \\alpha is in the upper half plane, so \\sin\\alpha = \\frac{12}{13} the value of the expression is \\frac{12}{13}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0036",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\arccos\\left(\\cos\\left(\\dfrac{3\\pi}{2}\\right)\\right)$.",
+    "options": [
+      "\\frac{3 \\pi}{2}",
+      "\\pi",
+      "- \\frac{\\pi}{2}",
+      "\\frac{\\pi}{2}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "pi/2",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\arccos$ always returns a value in $[0, \\pi]$",
+      "$\\dfrac{3\\pi}{2}$ is outside $[0, \\pi]$",
+      "$\\cos\\left(\\dfrac{3\\pi}{2}\\right) = \\cos\\left(2\\pi - \\dfrac{3\\pi}{2}\\right)$",
+      "so the answer is $\\frac{\\pi}{2}$"
+    ],
+    "explanation": "\\arccos always returns a value in [0, \\pi] \\dfrac{3\\pi}{2} is outside [0, \\pi] \\cos(\\dfrac{3\\pi}{2}) = \\cos(2\\pi - \\dfrac{3\\pi}{2}) so the answer is \\frac{\\pi}{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0037",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "triangle-area",
+    "prompt": "In $\\triangle ABC$, $a = 9$, $b = 11$ and $C = 45^\\circ$. Find the exact area of the triangle.",
+    "options": [
+      "\\frac{99 \\sqrt{2}}{2}",
+      "\\frac{99}{4}",
+      "\\frac{99 \\sqrt{2}}{4}",
+      "- \\frac{99 \\sqrt{2}}{4}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "99*sqrt(2)/4",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\text{Area} = \\dfrac{1}{2}ab\\sin C$",
+      "$\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$",
+      "$\\text{Area} = \\dfrac{1}{2}(9)(11)\\left(\\frac{\\sqrt{2}}{2}\\right) = \\frac{99 \\sqrt{2}}{4}$"
+    ],
+    "explanation": "\\text{Area} = \\dfrac{1}{2}ab\\sin C \\sin 45^\\circ = \\frac{\\sqrt{2}}{2} \\text{Area} = \\dfrac{1}{2}(9)(11)(\\frac{\\sqrt{2}}{2}) = \\frac{99 \\sqrt{2}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0038",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "inverse-composition",
+    "prompt": "Find the exact value of $\\arccos\\left(\\cos\\left(\\dfrac{7\\pi}{4}\\right)\\right)$.",
+    "options": [
+      "\\frac{\\pi}{4}",
+      "\\frac{7 \\pi}{4}",
+      "- \\frac{\\pi}{4}",
+      "\\frac{3 \\pi}{4}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "pi/4",
+    "distractors": {
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "quadrant-miss"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\arccos$ always returns a value in $[0, \\pi]$",
+      "$\\dfrac{7\\pi}{4}$ is outside $[0, \\pi]$",
+      "$\\cos\\left(\\dfrac{7\\pi}{4}\\right) = \\cos\\left(2\\pi - \\dfrac{7\\pi}{4}\\right)$",
+      "so the answer is $\\frac{\\pi}{4}$"
+    ],
+    "explanation": "\\arccos always returns a value in [0, \\pi] \\dfrac{7\\pi}{4} is outside [0, \\pi] \\cos(\\dfrac{7\\pi}{4}) = \\cos(2\\pi - \\dfrac{7\\pi}{4}) so the answer is \\frac{\\pi}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0039",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "cosine-rule",
+    "prompt": "In $\\triangle ABC$, $a = 8$, $b = 11$ and $C = 120^\\circ$. Find the exact value of $c$.",
+    "options": [
+      "- \\sqrt{273}",
+      "\\sqrt{273}",
+      "2 \\sqrt{273}",
+      "\\sqrt{185}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "sqrt(273)",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$c^2 = a^2 + b^2 - 2ab\\cos C$",
+      "$\\cos 120^\\circ = - \\frac{1}{2}$",
+      "$c^2 = 64 + 121 - 2(8)(11)\\left(- \\frac{1}{2}\\right) = 273$",
+      "$c = \\sqrt{273}$"
+    ],
+    "explanation": "c^2 = a^2 + b^2 - 2ab\\cos C \\cos 120^\\circ = - \\frac{1}{2} c^2 = 64 + 121 - 2(8)(11)(- \\frac{1}{2}) = 273 c = \\sqrt{273}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l4-0040",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 4,
+    "subtopic": "triangle-area",
+    "prompt": "In $\\triangle ABC$, $a = 3$, $b = 7$ and $C = 30^\\circ$. Find the exact area of the triangle.",
+    "options": [
+      "\\frac{21}{8}",
+      "- \\frac{21}{4}",
+      "\\frac{21}{4}",
+      "\\frac{21}{2}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "21/4",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 165,
+    "working": [
+      "$\\text{Area} = \\dfrac{1}{2}ab\\sin C$",
+      "$\\sin 30^\\circ = \\frac{1}{2}$",
+      "$\\text{Area} = \\dfrac{1}{2}(3)(7)\\left(\\frac{1}{2}\\right) = \\frac{21}{4}$"
+    ],
+    "explanation": "\\text{Area} = \\dfrac{1}{2}ab\\sin C \\sin 30^\\circ = \\frac{1}{2} \\text{Area} = \\dfrac{1}{2}(3)(7)(\\frac{1}{2}) = \\frac{21}{4}",
+    "sourceRef": "generated:procedural-v2"
+  }
+]

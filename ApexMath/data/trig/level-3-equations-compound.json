@@ -1,0 +1,1408 @@
+[
+  {
+    "id": "trig-l3-0001",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "periodicity",
+    "prompt": "Find the period of $f(\\theta) = \\sin\\left(8\\theta\\right)$.",
+    "options": [
+      "\\frac{4}{\\pi}",
+      "\\frac{\\pi}{2}",
+      "\\frac{\\pi}{8}",
+      "\\frac{\\pi}{4}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "pi/4",
+    "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "For $\\sin(k\\theta)$ the period is $\\dfrac{2\\pi}{k}$",
+      "Here $k = 8$",
+      "Period $= \\dfrac{2\\pi}{8} = \\frac{\\pi}{4}$"
+    ],
+    "explanation": "For \\sin(k\\theta) the period is \\dfrac{2\\pi}{k} Here k = 8 Period = \\dfrac{2\\pi}{8} = \\frac{\\pi}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0002",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "How many solutions does $\\sin\\left(2\\theta\\right) = \\frac{1}{3}$ have in the interval $[0, 2\\pi)$?",
+    "options": [
+      "8",
+      "4",
+      "3",
+      "2"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "4",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "quadrant-miss"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\sin(2\\theta) = \\frac{1}{3}$ has two base positions per full cycle of the argument",
+      "$\\theta \\in [0, 2\\pi)$ means $2\\theta \\in [0, 4\\pi)$",
+      "Counting the matching positions gives $4$ solutions"
+    ],
+    "explanation": "\\sin(2\\theta) = \\frac{1}{3} has two base positions per full cycle of the argument \\theta \\in [0, 2\\pi) means 2\\theta \\in [0, 4\\pi) Counting the matching positions gives 4 solutions",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0003",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos 2\\theta = \\frac{3}{5}$ with $\\theta$ in Quadrant I, find the exact value of $\\cos\\theta$.",
+    "options": [
+      "\\frac{2 \\sqrt{5}}{5}",
+      "- \\frac{2 \\sqrt{5}}{5}",
+      "\\frac{4 \\sqrt{5}}{5}",
+      "\\frac{1}{5}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "2*sqrt(5)/5",
+    "distractors": {
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$2\\cos^2\\theta = 1 + \\frac{3}{5} = \\frac{8}{5}$",
+      "$\\cos^2\\theta = \\frac{4}{5}$",
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{2 \\sqrt{5}}{5}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 2\\cos^2\\theta = 1 + \\frac{3}{5} = \\frac{8}{5} \\cos^2\\theta = \\frac{4}{5} \\theta is in Quadrant I, so \\cos\\theta = \\frac{2 \\sqrt{5}}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0004",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{5}{12}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "- \\frac{119}{169}",
+      "\\frac{120}{169}",
+      "- \\frac{120}{169}",
+      "\\frac{169}{120}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "120/169",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "In Quadrant III both $\\sin\\theta$ and $\\cos\\theta$ are negative, so their product is positive",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{5}{12}}{\\tfrac{169}{144}} = \\frac{120}{169}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} In Quadrant III both \\sin\\theta and \\cos\\theta are negative, so their product is positive \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{5}{12}}{\\tfrac{169}{144}} = \\frac{120}{169}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0005",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "Find the smallest positive solution of $\\tan\\left(4\\theta\\right) = 1$.",
+    "options": [
+      "\\frac{\\pi}{20}",
+      "\\frac{\\pi}{16}",
+      "\\frac{\\pi}{8}",
+      "\\frac{5 \\pi}{16}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "pi/16",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "quadrant-miss"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\tan\\alpha = 1$ first occurs at $\\alpha = \\dfrac{\\pi}{4}$",
+      "Set $4\\theta = \\dfrac{\\pi}{4}$",
+      "$\\theta = \\dfrac{\\pi}{16} = \\frac{\\pi}{16}$"
+    ],
+    "explanation": "\\tan\\alpha = 1 first occurs at \\alpha = \\dfrac{\\pi}{4} Set 4\\theta = \\dfrac{\\pi}{4} \\theta = \\dfrac{\\pi}{16} = \\frac{\\pi}{16}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0006",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "Find the sum of all solutions of $\\cos\\left(\\theta\\right) = \\frac{\\sqrt{3}}{2}$ in the interval $[0, 2\\pi)$.",
+    "options": [
+      "2 \\pi",
+      "- 2 \\pi",
+      "\\pi",
+      "4 \\pi"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "2*pi",
+    "distractors": {
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos\\alpha = \\frac{\\sqrt{3}}{2}$ has solutions symmetric about $\\alpha = \\pi$",
+      "With $1\\theta \\in [0, 2\\pi)$ there are $2$ solutions",
+      "Pairing them symmetrically gives a total of $2 \\pi$"
+    ],
+    "explanation": "\\cos\\alpha = \\frac{\\sqrt{3}}{2} has solutions symmetric about \\alpha = \\pi With 1\\theta \\in [0, 2\\pi) there are 2 solutions Pairing them symmetrically gives a total of 2 \\pi",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0007",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{7}{5}$, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "\\frac{49}{25}",
+      "- \\frac{24}{25}",
+      "\\frac{24}{25}",
+      "\\frac{12}{25}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "24/25",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "half-angle"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "Square: $1 + \\sin 2\\theta = \\frac{49}{25}$",
+      "$\\sin 2\\theta = \\left(\\sin\\theta + \\cos\\theta\\right)^2 - 1$",
+      "$\\sin 2\\theta = \\frac{49}{25} - 1 = \\frac{24}{25}$"
+    ],
+    "explanation": "Square: 1 + \\sin 2\\theta = \\frac{49}{25} \\sin 2\\theta = (\\sin\\theta + \\cos\\theta)^2 - 1 \\sin 2\\theta = \\frac{49}{25} - 1 = \\frac{24}{25}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0008",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "periodicity",
+    "prompt": "Find the period of $f(\\theta) = \\sin\\left(2\\theta\\right)$.",
+    "options": [
+      "\\frac{\\pi}{2}",
+      "\\pi",
+      "\\frac{1}{\\pi}",
+      "2 \\pi"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "pi",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "For $\\sin(k\\theta)$ the period is $\\dfrac{2\\pi}{k}$",
+      "Here $k = 2$",
+      "Period $= \\dfrac{2\\pi}{2} = \\pi$"
+    ],
+    "explanation": "For \\sin(k\\theta) the period is \\dfrac{2\\pi}{k} Here k = 2 Period = \\dfrac{2\\pi}{2} = \\pi",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0009",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "How many solutions does $\\sin\\left(\\theta\\right) = \\frac{1}{2}$ have in the interval $[0, 2\\pi)$?",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "-2"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "2",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\sin(1\\theta) = \\frac{1}{2}$ has two base positions per full cycle of the argument",
+      "$\\theta \\in [0, 2\\pi)$ means $1\\theta \\in [0, 2\\pi)$",
+      "Counting the matching positions gives $2$ solutions"
+    ],
+    "explanation": "\\sin(1\\theta) = \\frac{1}{2} has two base positions per full cycle of the argument \\theta \\in [0, 2\\pi) means 1\\theta \\in [0, 2\\pi) Counting the matching positions gives 2 solutions",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0010",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos 2\\theta = - \\frac{17}{25}$ with $\\theta$ in Quadrant I, find the exact value of $\\cos\\theta$.",
+    "options": [
+      "\\frac{21}{25}",
+      "\\frac{2}{5}",
+      "- \\frac{2}{5}",
+      "\\frac{4}{5}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "2/5",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$2\\cos^2\\theta = 1 + - \\frac{17}{25} = \\frac{8}{25}$",
+      "$\\cos^2\\theta = \\frac{4}{25}$",
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{2}{5}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 2\\cos^2\\theta = 1 + - \\frac{17}{25} = \\frac{8}{25} \\cos^2\\theta = \\frac{4}{25} \\theta is in Quadrant I, so \\cos\\theta = \\frac{2}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0011",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{8}{15}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "- \\frac{240}{289}",
+      "\\frac{289}{240}",
+      "\\frac{240}{289}",
+      "- \\frac{161}{289}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "240/289",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "In Quadrant III both $\\sin\\theta$ and $\\cos\\theta$ are negative, so their product is positive",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{8}{15}}{\\tfrac{289}{225}} = \\frac{240}{289}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} In Quadrant III both \\sin\\theta and \\cos\\theta are negative, so their product is positive \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{8}{15}}{\\tfrac{289}{225}} = \\frac{240}{289}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0012",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "Find the smallest positive solution of $\\tan\\left(5\\theta\\right) = 1$.",
+    "options": [
+      "\\frac{\\pi}{20}",
+      "\\frac{\\pi}{10}",
+      "\\frac{\\pi}{4}",
+      "\\frac{\\pi}{24}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "pi/20",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "quadrant-miss"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\tan\\alpha = 1$ first occurs at $\\alpha = \\dfrac{\\pi}{4}$",
+      "Set $5\\theta = \\dfrac{\\pi}{4}$",
+      "$\\theta = \\dfrac{\\pi}{20} = \\frac{\\pi}{20}$"
+    ],
+    "explanation": "\\tan\\alpha = 1 first occurs at \\alpha = \\dfrac{\\pi}{4} Set 5\\theta = \\dfrac{\\pi}{4} \\theta = \\dfrac{\\pi}{20} = \\frac{\\pi}{20}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0013",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{17}{13}$, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "- \\frac{120}{169}",
+      "\\frac{60}{169}",
+      "\\frac{289}{169}",
+      "\\frac{120}{169}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "120/169",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "half-angle"
+      },
+      "2": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "Square: $1 + \\sin 2\\theta = \\frac{289}{169}$",
+      "$\\sin 2\\theta = \\left(\\sin\\theta + \\cos\\theta\\right)^2 - 1$",
+      "$\\sin 2\\theta = \\frac{289}{169} - 1 = \\frac{120}{169}$"
+    ],
+    "explanation": "Square: 1 + \\sin 2\\theta = \\frac{289}{169} \\sin 2\\theta = (\\sin\\theta + \\cos\\theta)^2 - 1 \\sin 2\\theta = \\frac{289}{169} - 1 = \\frac{120}{169}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0014",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "periodicity",
+    "prompt": "Find the period of $f(\\theta) = \\sin\\left(12\\theta\\right)$.",
+    "options": [
+      "\\frac{\\pi}{3}",
+      "\\frac{\\pi}{6}",
+      "\\frac{\\pi}{12}",
+      "\\frac{6}{\\pi}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "pi/6",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "For $\\sin(k\\theta)$ the period is $\\dfrac{2\\pi}{k}$",
+      "Here $k = 12$",
+      "Period $= \\dfrac{2\\pi}{12} = \\frac{\\pi}{6}$"
+    ],
+    "explanation": "For \\sin(k\\theta) the period is \\dfrac{2\\pi}{k} Here k = 12 Period = \\dfrac{2\\pi}{12} = \\frac{\\pi}{6}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0015",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "How many solutions does $\\sin\\left(2\\theta\\right) = - \\frac{1}{2}$ have in the interval $[0, 2\\pi)$?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "8"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "4",
+    "distractors": {
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "quadrant-miss"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\sin(2\\theta) = - \\frac{1}{2}$ has two base positions per full cycle of the argument",
+      "$\\theta \\in [0, 2\\pi)$ means $2\\theta \\in [0, 4\\pi)$",
+      "Counting the matching positions gives $4$ solutions"
+    ],
+    "explanation": "\\sin(2\\theta) = - \\frac{1}{2} has two base positions per full cycle of the argument \\theta \\in [0, 2\\pi) means 2\\theta \\in [0, 4\\pi) Counting the matching positions gives 4 solutions",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0016",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos 2\\theta = - \\frac{7}{25}$ with $\\theta$ in Quadrant I, find the exact value of $\\cos\\theta$.",
+    "options": [
+      "\\frac{16}{25}",
+      "\\frac{6}{5}",
+      "\\frac{3}{5}",
+      "- \\frac{3}{5}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "3/5",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$2\\cos^2\\theta = 1 + - \\frac{7}{25} = \\frac{18}{25}$",
+      "$\\cos^2\\theta = \\frac{9}{25}$",
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{3}{5}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 2\\cos^2\\theta = 1 + - \\frac{7}{25} = \\frac{18}{25} \\cos^2\\theta = \\frac{9}{25} \\theta is in Quadrant I, so \\cos\\theta = \\frac{3}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0017",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given $\\tan\\theta = \\frac{3}{4}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "- \\frac{7}{25}",
+      "- \\frac{24}{25}",
+      "\\frac{24}{25}",
+      "\\frac{25}{24}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "24/25",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta}$",
+      "In Quadrant III both $\\sin\\theta$ and $\\cos\\theta$ are negative, so their product is positive",
+      "$\\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{3}{4}}{\\tfrac{25}{16}} = \\frac{24}{25}$"
+    ],
+    "explanation": "\\sin 2\\theta = \\dfrac{2\\tan\\theta}{1 + \\tan^2\\theta} In Quadrant III both \\sin\\theta and \\cos\\theta are negative, so their product is positive \\sin 2\\theta = \\dfrac{2 \\cdot \\tfrac{3}{4}}{\\tfrac{25}{16}} = \\frac{24}{25}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0018",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "Find the smallest positive solution of $\\tan\\left(2\\theta\\right) = 1$.",
+    "options": [
+      "\\frac{\\pi}{4}",
+      "\\frac{5 \\pi}{8}",
+      "\\frac{\\pi}{8}",
+      "\\frac{\\pi}{12}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "pi/8",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "quadrant-miss"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\tan\\alpha = 1$ first occurs at $\\alpha = \\dfrac{\\pi}{4}$",
+      "Set $2\\theta = \\dfrac{\\pi}{4}$",
+      "$\\theta = \\dfrac{\\pi}{8} = \\frac{\\pi}{8}$"
+    ],
+    "explanation": "\\tan\\alpha = 1 first occurs at \\alpha = \\dfrac{\\pi}{4} Set 2\\theta = \\dfrac{\\pi}{4} \\theta = \\dfrac{\\pi}{8} = \\frac{\\pi}{8}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0019",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "Find the sum of all solutions of $\\cos\\left(\\theta\\right) = - \\frac{1}{2}$ in the interval $[0, 2\\pi)$.",
+    "options": [
+      "- 2 \\pi",
+      "2 \\pi",
+      "4 \\pi",
+      "\\pi"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "2*pi",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos\\alpha = - \\frac{1}{2}$ has solutions symmetric about $\\alpha = \\pi$",
+      "With $1\\theta \\in [0, 2\\pi)$ there are $2$ solutions",
+      "Pairing them symmetrically gives a total of $2 \\pi$"
+    ],
+    "explanation": "\\cos\\alpha = - \\frac{1}{2} has solutions symmetric about \\alpha = \\pi With 1\\theta \\in [0, 2\\pi) there are 2 solutions Pairing them symmetrically gives a total of 2 \\pi",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0020",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{5}{3}$, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "- \\frac{16}{9}",
+      "\\frac{25}{9}",
+      "\\frac{16}{9}",
+      "\\frac{8}{9}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "16/9",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "half-angle"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "Square: $1 + \\sin 2\\theta = \\frac{25}{9}$",
+      "$\\sin 2\\theta = \\left(\\sin\\theta + \\cos\\theta\\right)^2 - 1$",
+      "$\\sin 2\\theta = \\frac{25}{9} - 1 = \\frac{16}{9}$"
+    ],
+    "explanation": "Square: 1 + \\sin 2\\theta = \\frac{25}{9} \\sin 2\\theta = (\\sin\\theta + \\cos\\theta)^2 - 1 \\sin 2\\theta = \\frac{25}{9} - 1 = \\frac{16}{9}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0021",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "periodicity",
+    "prompt": "Find the period of $f(\\theta) = \\sin\\left(3\\theta\\right)$.",
+    "options": [
+      "\\frac{\\pi}{3}",
+      "\\frac{4 \\pi}{3}",
+      "\\frac{3}{2 \\pi}",
+      "\\frac{2 \\pi}{3}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "2*pi/3",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "For $\\sin(k\\theta)$ the period is $\\dfrac{2\\pi}{k}$",
+      "Here $k = 3$",
+      "Period $= \\dfrac{2\\pi}{3} = \\frac{2 \\pi}{3}$"
+    ],
+    "explanation": "For \\sin(k\\theta) the period is \\dfrac{2\\pi}{k} Here k = 3 Period = \\dfrac{2\\pi}{3} = \\frac{2 \\pi}{3}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0022",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "How many solutions does $\\sin\\left(3\\theta\\right) = - \\frac{1}{2}$ have in the interval $[0, 2\\pi)$?",
+    "options": [
+      "6",
+      "12",
+      "5",
+      "3"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "6",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "quadrant-miss"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\sin(3\\theta) = - \\frac{1}{2}$ has two base positions per full cycle of the argument",
+      "$\\theta \\in [0, 2\\pi)$ means $3\\theta \\in [0, 6\\pi)$",
+      "Counting the matching positions gives $6$ solutions"
+    ],
+    "explanation": "\\sin(3\\theta) = - \\frac{1}{2} has two base positions per full cycle of the argument \\theta \\in [0, 2\\pi) means 3\\theta \\in [0, 6\\pi) Counting the matching positions gives 6 solutions",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0023",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos 2\\theta = \\frac{17}{25}$ with $\\theta$ in Quadrant I, find the exact value of $\\cos\\theta$.",
+    "options": [
+      "\\frac{\\sqrt{21}}{5}",
+      "\\frac{2 \\sqrt{21}}{5}",
+      "- \\frac{\\sqrt{21}}{5}",
+      "\\frac{4}{25}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "sqrt(21)/5",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$2\\cos^2\\theta = 1 + \\frac{17}{25} = \\frac{42}{25}$",
+      "$\\cos^2\\theta = \\frac{21}{25}$",
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{\\sqrt{21}}{5}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 2\\cos^2\\theta = 1 + \\frac{17}{25} = \\frac{42}{25} \\cos^2\\theta = \\frac{21}{25} \\theta is in Quadrant I, so \\cos\\theta = \\frac{\\sqrt{21}}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0024",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "Find the smallest positive solution of $\\tan\\left(3\\theta\\right) = 1$.",
+    "options": [
+      "\\frac{\\pi}{12}",
+      "\\frac{\\pi}{6}",
+      "\\frac{\\pi}{16}",
+      "\\frac{5 \\pi}{12}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "pi/12",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "quadrant-miss"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\tan\\alpha = 1$ first occurs at $\\alpha = \\dfrac{\\pi}{4}$",
+      "Set $3\\theta = \\dfrac{\\pi}{4}$",
+      "$\\theta = \\dfrac{\\pi}{12} = \\frac{\\pi}{12}$"
+    ],
+    "explanation": "\\tan\\alpha = 1 first occurs at \\alpha = \\dfrac{\\pi}{4} Set 3\\theta = \\dfrac{\\pi}{4} \\theta = \\dfrac{\\pi}{12} = \\frac{\\pi}{12}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0025",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "Find the sum of all solutions of $\\cos\\left(2\\theta\\right) = \\frac{1}{2}$ in the interval $[0, 2\\pi)$.",
+    "options": [
+      "4 \\pi",
+      "8 \\pi",
+      "2 \\pi",
+      "- 4 \\pi"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "4*pi",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos\\alpha = \\frac{1}{2}$ has solutions symmetric about $\\alpha = \\pi$",
+      "With $2\\theta \\in [0, 4\\pi)$ there are $4$ solutions",
+      "Pairing them symmetrically gives a total of $4 \\pi$"
+    ],
+    "explanation": "\\cos\\alpha = \\frac{1}{2} has solutions symmetric about \\alpha = \\pi With 2\\theta \\in [0, 4\\pi) there are 4 solutions Pairing them symmetrically gives a total of 4 \\pi",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0026",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "periodicity",
+    "prompt": "Find the period of $f(\\theta) = \\sin\\left(5\\theta\\right)$.",
+    "options": [
+      "\\frac{4 \\pi}{5}",
+      "\\frac{\\pi}{5}",
+      "\\frac{5}{2 \\pi}",
+      "\\frac{2 \\pi}{5}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "2*pi/5",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "For $\\sin(k\\theta)$ the period is $\\dfrac{2\\pi}{k}$",
+      "Here $k = 5$",
+      "Period $= \\dfrac{2\\pi}{5} = \\frac{2 \\pi}{5}$"
+    ],
+    "explanation": "For \\sin(k\\theta) the period is \\dfrac{2\\pi}{k} Here k = 5 Period = \\dfrac{2\\pi}{5} = \\frac{2 \\pi}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0027",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "How many solutions does $\\sin\\left(2\\theta\\right) = \\frac{1}{2}$ have in the interval $[0, 2\\pi)$?",
+    "options": [
+      "3",
+      "2",
+      "8",
+      "4"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "4",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "quadrant-miss"
+      },
+      "2": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\sin(2\\theta) = \\frac{1}{2}$ has two base positions per full cycle of the argument",
+      "$\\theta \\in [0, 2\\pi)$ means $2\\theta \\in [0, 4\\pi)$",
+      "Counting the matching positions gives $4$ solutions"
+    ],
+    "explanation": "\\sin(2\\theta) = \\frac{1}{2} has two base positions per full cycle of the argument \\theta \\in [0, 2\\pi) means 2\\theta \\in [0, 4\\pi) Counting the matching positions gives 4 solutions",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0028",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos 2\\theta = - \\frac{3}{5}$ with $\\theta$ in Quadrant I, find the exact value of $\\cos\\theta$.",
+    "options": [
+      "\\frac{\\sqrt{5}}{5}",
+      "- \\frac{\\sqrt{5}}{5}",
+      "\\frac{2 \\sqrt{5}}{5}",
+      "\\frac{4}{5}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "sqrt(5)/5",
+    "distractors": {
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$2\\cos^2\\theta = 1 + - \\frac{3}{5} = \\frac{2}{5}$",
+      "$\\cos^2\\theta = \\frac{1}{5}$",
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{\\sqrt{5}}{5}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 2\\cos^2\\theta = 1 + - \\frac{3}{5} = \\frac{2}{5} \\cos^2\\theta = \\frac{1}{5} \\theta is in Quadrant I, so \\cos\\theta = \\frac{\\sqrt{5}}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0029",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "Find the sum of all solutions of $\\cos\\left(2\\theta\\right) = \\frac{\\sqrt{3}}{2}$ in the interval $[0, 2\\pi)$.",
+    "options": [
+      "4 \\pi",
+      "8 \\pi",
+      "2 \\pi",
+      "- 4 \\pi"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "4*pi",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos\\alpha = \\frac{\\sqrt{3}}{2}$ has solutions symmetric about $\\alpha = \\pi$",
+      "With $2\\theta \\in [0, 4\\pi)$ there are $4$ solutions",
+      "Pairing them symmetrically gives a total of $4 \\pi$"
+    ],
+    "explanation": "\\cos\\alpha = \\frac{\\sqrt{3}}{2} has solutions symmetric about \\alpha = \\pi With 2\\theta \\in [0, 4\\pi) there are 4 solutions Pairing them symmetrically gives a total of 4 \\pi",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0030",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "periodicity",
+    "prompt": "Find the period of $f(\\theta) = \\sin\\left(15\\theta\\right)$.",
+    "options": [
+      "\\frac{4 \\pi}{15}",
+      "\\frac{\\pi}{15}",
+      "\\frac{15}{2 \\pi}",
+      "\\frac{2 \\pi}{15}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "2*pi/15",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "For $\\sin(k\\theta)$ the period is $\\dfrac{2\\pi}{k}$",
+      "Here $k = 15$",
+      "Period $= \\dfrac{2\\pi}{15} = \\frac{2 \\pi}{15}$"
+    ],
+    "explanation": "For \\sin(k\\theta) the period is \\dfrac{2\\pi}{k} Here k = 15 Period = \\dfrac{2\\pi}{15} = \\frac{2 \\pi}{15}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0031",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "How many solutions does $\\sin\\left(\\theta\\right) = - \\frac{1}{2}$ have in the interval $[0, 2\\pi)$?",
+    "options": [
+      "1",
+      "4",
+      "-2",
+      "2"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "2",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\sin(1\\theta) = - \\frac{1}{2}$ has two base positions per full cycle of the argument",
+      "$\\theta \\in [0, 2\\pi)$ means $1\\theta \\in [0, 2\\pi)$",
+      "Counting the matching positions gives $2$ solutions"
+    ],
+    "explanation": "\\sin(1\\theta) = - \\frac{1}{2} has two base positions per full cycle of the argument \\theta \\in [0, 2\\pi) means 1\\theta \\in [0, 2\\pi) Counting the matching positions gives 2 solutions",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0032",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos 2\\theta = \\frac{7}{25}$ with $\\theta$ in Quadrant I, find the exact value of $\\cos\\theta$.",
+    "options": [
+      "\\frac{4}{5}",
+      "\\frac{9}{25}",
+      "\\frac{8}{5}",
+      "- \\frac{4}{5}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "4/5",
+    "distractors": {
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos 2\\theta = 2\\cos^2\\theta - 1$",
+      "$2\\cos^2\\theta = 1 + \\frac{7}{25} = \\frac{32}{25}$",
+      "$\\cos^2\\theta = \\frac{16}{25}$",
+      "$\\theta$ is in Quadrant I, so $\\cos\\theta = \\frac{4}{5}$"
+    ],
+    "explanation": "\\cos 2\\theta = 2\\cos^2\\theta - 1 2\\cos^2\\theta = 1 + \\frac{7}{25} = \\frac{32}{25} \\cos^2\\theta = \\frac{16}{25} \\theta is in Quadrant I, so \\cos\\theta = \\frac{4}{5}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0033",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{9}{7}$, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "- \\frac{32}{49}",
+      "\\frac{16}{49}",
+      "\\frac{32}{49}",
+      "\\frac{81}{49}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "32/49",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "half-angle"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "Square: $1 + \\sin 2\\theta = \\frac{81}{49}$",
+      "$\\sin 2\\theta = \\left(\\sin\\theta + \\cos\\theta\\right)^2 - 1$",
+      "$\\sin 2\\theta = \\frac{81}{49} - 1 = \\frac{32}{49}$"
+    ],
+    "explanation": "Square: 1 + \\sin 2\\theta = \\frac{81}{49} \\sin 2\\theta = (\\sin\\theta + \\cos\\theta)^2 - 1 \\sin 2\\theta = \\frac{81}{49} - 1 = \\frac{32}{49}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0034",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "periodicity",
+    "prompt": "Find the period of $f(\\theta) = \\sin\\left(16\\theta\\right)$.",
+    "options": [
+      "\\frac{\\pi}{8}",
+      "\\frac{\\pi}{4}",
+      "\\frac{\\pi}{16}",
+      "\\frac{8}{\\pi}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "pi/8",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "For $\\sin(k\\theta)$ the period is $\\dfrac{2\\pi}{k}$",
+      "Here $k = 16$",
+      "Period $= \\dfrac{2\\pi}{16} = \\frac{\\pi}{8}$"
+    ],
+    "explanation": "For \\sin(k\\theta) the period is \\dfrac{2\\pi}{k} Here k = 16 Period = \\dfrac{2\\pi}{16} = \\frac{\\pi}{8}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0035",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "Find the sum of all solutions of $\\cos\\left(\\theta\\right) = \\frac{1}{2}$ in the interval $[0, 2\\pi)$.",
+    "options": [
+      "2 \\pi",
+      "4 \\pi",
+      "- 2 \\pi",
+      "\\pi"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "2*pi",
+    "distractors": {
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos\\alpha = \\frac{1}{2}$ has solutions symmetric about $\\alpha = \\pi$",
+      "With $1\\theta \\in [0, 2\\pi)$ there are $2$ solutions",
+      "Pairing them symmetrically gives a total of $2 \\pi$"
+    ],
+    "explanation": "\\cos\\alpha = \\frac{1}{2} has solutions symmetric about \\alpha = \\pi With 1\\theta \\in [0, 2\\pi) there are 2 solutions Pairing them symmetrically gives a total of 2 \\pi",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0036",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "Find the sum of all solutions of $\\cos\\left(2\\theta\\right) = - \\frac{1}{2}$ in the interval $[0, 2\\pi)$.",
+    "options": [
+      "2 \\pi",
+      "4 \\pi",
+      "- 4 \\pi",
+      "8 \\pi"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "4*pi",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\cos\\alpha = - \\frac{1}{2}$ has solutions symmetric about $\\alpha = \\pi$",
+      "With $2\\theta \\in [0, 4\\pi)$ there are $4$ solutions",
+      "Pairing them symmetrically gives a total of $4 \\pi$"
+    ],
+    "explanation": "\\cos\\alpha = - \\frac{1}{2} has solutions symmetric about \\alpha = \\pi With 2\\theta \\in [0, 4\\pi) there are 4 solutions Pairing them symmetrically gives a total of 4 \\pi",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0037",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "double-angle-identities",
+    "prompt": "Given that $\\sin\\theta + \\cos\\theta = \\frac{11}{9}$, find the exact value of $\\sin 2\\theta$.",
+    "options": [
+      "\\frac{40}{81}",
+      "- \\frac{40}{81}",
+      "\\frac{121}{81}",
+      "\\frac{20}{81}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "40/81",
+    "distractors": {
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "half-angle"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "Square: $1 + \\sin 2\\theta = \\frac{121}{81}$",
+      "$\\sin 2\\theta = \\left(\\sin\\theta + \\cos\\theta\\right)^2 - 1$",
+      "$\\sin 2\\theta = \\frac{121}{81} - 1 = \\frac{40}{81}$"
+    ],
+    "explanation": "Square: 1 + \\sin 2\\theta = \\frac{121}{81} \\sin 2\\theta = (\\sin\\theta + \\cos\\theta)^2 - 1 \\sin 2\\theta = \\frac{121}{81} - 1 = \\frac{40}{81}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0038",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "periodicity",
+    "prompt": "Find the period of $f(\\theta) = \\sin\\left(6\\theta\\right)$.",
+    "options": [
+      "\\frac{\\pi}{3}",
+      "\\frac{\\pi}{6}",
+      "\\frac{3}{\\pi}",
+      "\\frac{2 \\pi}{3}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "pi/3",
+    "distractors": {
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "reciprocal"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "For $\\sin(k\\theta)$ the period is $\\dfrac{2\\pi}{k}$",
+      "Here $k = 6$",
+      "Period $= \\dfrac{2\\pi}{6} = \\frac{\\pi}{3}$"
+    ],
+    "explanation": "For \\sin(k\\theta) the period is \\dfrac{2\\pi}{k} Here k = 6 Period = \\dfrac{2\\pi}{6} = \\frac{\\pi}{3}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0039",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "Find the smallest positive solution of $\\tan\\theta = 1$.",
+    "options": [
+      "\\frac{\\pi}{8}",
+      "\\frac{\\pi}{2}",
+      "\\frac{5 \\pi}{4}",
+      "\\frac{\\pi}{4}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "pi/4",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "quadrant-miss"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\tan\\alpha = 1$ first occurs at $\\alpha = \\dfrac{\\pi}{4}$",
+      "Set $1\\theta = \\dfrac{\\pi}{4}$",
+      "$\\theta = \\dfrac{\\pi}{4} = \\frac{\\pi}{4}$"
+    ],
+    "explanation": "\\tan\\alpha = 1 first occurs at \\alpha = \\dfrac{\\pi}{4} Set 1\\theta = \\dfrac{\\pi}{4} \\theta = \\dfrac{\\pi}{4} = \\frac{\\pi}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l3-0040",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 3,
+    "subtopic": "trigonometric-equations",
+    "prompt": "How many solutions does $\\sin\\left(4\\theta\\right) = \\frac{1}{2}$ have in the interval $[0, 2\\pi)$?",
+    "options": [
+      "7",
+      "8",
+      "16",
+      "4"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "8",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "quadrant-miss"
+      }
+    },
+    "timeTargetSec": 150,
+    "working": [
+      "$\\sin(4\\theta) = \\frac{1}{2}$ has two base positions per full cycle of the argument",
+      "$\\theta \\in [0, 2\\pi)$ means $4\\theta \\in [0, 8\\pi)$",
+      "Counting the matching positions gives $8$ solutions"
+    ],
+    "explanation": "\\sin(4\\theta) = \\frac{1}{2} has two base positions per full cycle of the argument \\theta \\in [0, 2\\pi) means 4\\theta \\in [0, 8\\pi) Counting the matching positions gives 8 solutions",
+    "sourceRef": "generated:procedural-v2"
+  }
+]

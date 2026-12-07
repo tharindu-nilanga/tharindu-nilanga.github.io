@@ -1,0 +1,1436 @@
+[
+  {
+    "id": "trig-l5-0001",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\sin 105^\\circ + \\sin 15^\\circ$.",
+    "options": [
+      "- \\frac{\\sqrt{6}}{2}",
+      "\\sqrt{6}",
+      "\\frac{\\sqrt{3}}{2}",
+      "\\frac{\\sqrt{6}}{2}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "sqrt(6)/2",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A + \\sin B = 2\\sin\\left(\\dfrac{A + B}{2}\\right)\\cos\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 60^\\circ$ and $\\dfrac{A - B}{2} = 45^\\circ$",
+      "$= 2\\left(\\frac{\\sqrt{3}}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right)$",
+      "$= \\frac{\\sqrt{6}}{2}$"
+    ],
+    "explanation": "\\sin A + \\sin B = 2\\sin(\\dfrac{A + B}{2})\\cos(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 60^\\circ and \\dfrac{A - B}{2} = 45^\\circ = 2(\\frac{\\sqrt{3}}{2})(\\frac{\\sqrt{2}}{2}) = \\frac{\\sqrt{6}}{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0002",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos\\theta = - \\frac{24}{25}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\dfrac{\\theta}{2}$.",
+    "options": [
+      "- \\frac{7 \\sqrt{2}}{10}",
+      "\\frac{7 \\sqrt{2}}{10}",
+      "\\frac{\\sqrt{2}}{10}",
+      "\\frac{7 \\sqrt{2}}{5}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "7*sqrt(2)/10",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "complement"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}}$",
+      "$1 - \\cos\\theta = \\frac{49}{25}$",
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{49}{50}} = \\frac{7 \\sqrt{2}}{10}$",
+      "$\\dfrac{\\theta}{2}$ lands in Quadrant II, where sine is positive"
+    ],
+    "explanation": "\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}} 1 - \\cos\\theta = \\frac{49}{25} \\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{49}{50}} = \\frac{7 \\sqrt{2}}{10} \\dfrac{\\theta}{2} lands in Quadrant II, where sine is positive",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0003",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\cos 15^\\circ - \\cos 75^\\circ$.",
+    "options": [
+      "\\frac{\\sqrt{6}}{2}",
+      "\\frac{\\sqrt{2}}{2}",
+      "\\sqrt{2}",
+      "- \\frac{\\sqrt{2}}{2}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "sqrt(2)/2",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A - \\cos B = -2\\sin\\left(\\dfrac{A + B}{2}\\right)\\sin\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 45^\\circ$ and $\\dfrac{A - B}{2} = -30^\\circ$",
+      "$= -2\\left(\\frac{\\sqrt{2}}{2}\\right)\\left(- \\frac{1}{2}\\right)$",
+      "$= \\frac{\\sqrt{2}}{2}$"
+    ],
+    "explanation": "\\cos A - \\cos B = -2\\sin(\\dfrac{A + B}{2})\\sin(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 45^\\circ and \\dfrac{A - B}{2} = -30^\\circ = -2(\\frac{\\sqrt{2}}{2})(- \\frac{1}{2}) = \\frac{\\sqrt{2}}{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0004",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "half-angle-identities",
+    "prompt": "Find the exact value of $\\tan\\left(\\dfrac{\\pi}{6}\\right)$.",
+    "options": [
+      "\\frac{2 \\sqrt{3}}{3}",
+      "- \\frac{\\sqrt{3}}{3}",
+      "\\sqrt{3}",
+      "\\frac{\\sqrt{3}}{3}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "sqrt(3)/3",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "Write $\\dfrac{\\pi}{6}$ as a half angle: $2\\alpha = \\dfrac{\\pi}{3}$",
+      "$\\tan\\alpha = \\dfrac{1 - \\cos 2\\alpha}{\\sin 2\\alpha}$",
+      "$\\cos\\left(\\dfrac{\\pi}{3}\\right) = \\frac{1}{2}$ and $\\sin\\left(\\dfrac{\\pi}{3}\\right) = \\frac{\\sqrt{3}}{2}$",
+      "$\\tan\\alpha = \\frac{\\sqrt{3}}{3}$"
+    ],
+    "explanation": "Write \\dfrac{\\pi}{6} as a half angle: 2\\alpha = \\dfrac{\\pi}{3} \\tan\\alpha = \\dfrac{1 - \\cos 2\\alpha}{\\sin 2\\alpha} \\cos(\\dfrac{\\pi}{3}) = \\frac{1}{2} and \\sin(\\dfrac{\\pi}{3}) = \\frac{\\sqrt{3}}{2} \\tan\\alpha = \\frac{\\sqrt{3}}{3}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0005",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "exact-values",
+    "prompt": "Find the exact value of $\\tan\\left(\\dfrac{\\pi}{8}\\right)$.",
+    "options": [
+      "-1 + \\sqrt{2}",
+      "1 - \\sqrt{2}",
+      "-2 + 2 \\sqrt{2}",
+      "1 + \\sqrt{2}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "-1 + sqrt(2)",
+    "distractors": {
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "complement"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\dfrac{\\pi}{8}$ is a standard position",
+      "Evaluate $\\tan$ there exactly, keeping the result in radical form",
+      "$\\tan\\left(\\dfrac{\\pi}{8}\\right) = -1 + \\sqrt{2}$"
+    ],
+    "explanation": "\\dfrac{\\pi}{8} is a standard position Evaluate \\tan there exactly, keeping the result in radical form \\tan(\\dfrac{\\pi}{8}) = -1 + \\sqrt{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0006",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\cos 75^\\circ\\cos 15^\\circ$.",
+    "options": [
+      "- \\frac{1}{4}",
+      "\\frac{1}{2}",
+      "\\frac{1}{4}",
+      "4"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "1/4",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A\\cos B = \\dfrac{1}{2}\\left[\\cos(A - B) + \\cos(A + B)\\right]$",
+      "$A - B = 60^\\circ$ and $A + B = 90^\\circ$",
+      "$= \\dfrac{1}{2}\\left[\\frac{1}{2} + 0\\right]$",
+      "$= \\frac{1}{4}$"
+    ],
+    "explanation": "\\cos A\\cos B = \\dfrac{1}{2}[\\cos(A - B) + \\cos(A + B)] A - B = 60^\\circ and A + B = 90^\\circ = \\dfrac{1}{2}[\\frac{1}{2} + 0] = \\frac{1}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0007",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\sin 105^\\circ\\sin 15^\\circ$.",
+    "options": [
+      "\\frac{\\sqrt{3}}{4}",
+      "\\frac{1}{4}",
+      "- \\frac{1}{4}",
+      "\\frac{1}{2}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "1/4",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A\\sin B = \\dfrac{1}{2}\\left[\\cos(A - B) - \\cos(A + B)\\right]$",
+      "$A - B = 90^\\circ$ and $A + B = 120^\\circ$",
+      "$\\sin 105^\\circ\\sin 15^\\circ = \\dfrac{1}{2}\\left[0 - - \\frac{1}{2}\\right]$",
+      "$= \\frac{1}{4}$"
+    ],
+    "explanation": "\\sin A\\sin B = \\dfrac{1}{2}[\\cos(A - B) - \\cos(A + B)] A - B = 90^\\circ and A + B = 120^\\circ \\sin 105^\\circ\\sin 15^\\circ = \\dfrac{1}{2}[0 - - \\frac{1}{2}] = \\frac{1}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0008",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos\\theta = - \\frac{4}{5}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\dfrac{\\theta}{2}$.",
+    "options": [
+      "\\frac{\\sqrt{10}}{10}",
+      "\\frac{3 \\sqrt{10}}{10}",
+      "- \\frac{3 \\sqrt{10}}{10}",
+      "\\frac{3 \\sqrt{10}}{5}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "3*sqrt(10)/10",
+    "distractors": {
+      "0": {
+        "kind": "complement"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}}$",
+      "$1 - \\cos\\theta = \\frac{9}{5}$",
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{9}{10}} = \\frac{3 \\sqrt{10}}{10}$",
+      "$\\dfrac{\\theta}{2}$ lands in Quadrant II, where sine is positive"
+    ],
+    "explanation": "\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}} 1 - \\cos\\theta = \\frac{9}{5} \\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{9}{10}} = \\frac{3 \\sqrt{10}}{10} \\dfrac{\\theta}{2} lands in Quadrant II, where sine is positive",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0009",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\cos 120^\\circ - \\cos 60^\\circ$.",
+    "options": [
+      "0",
+      "-1",
+      "1",
+      "-2"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "-1",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A - \\cos B = -2\\sin\\left(\\dfrac{A + B}{2}\\right)\\sin\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 90^\\circ$ and $\\dfrac{A - B}{2} = 30^\\circ$",
+      "$= -2\\left(1\\right)\\left(\\frac{1}{2}\\right)$",
+      "$= -1$"
+    ],
+    "explanation": "\\cos A - \\cos B = -2\\sin(\\dfrac{A + B}{2})\\sin(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 90^\\circ and \\dfrac{A - B}{2} = 30^\\circ = -2(1)(\\frac{1}{2}) = -1",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0010",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "half-angle-identities",
+    "prompt": "Find the exact value of $\\tan\\left(\\dfrac{\\pi}{12}\\right)$.",
+    "options": [
+      "\\sqrt{3} + 2",
+      "2 - \\sqrt{3}",
+      "4 - 2 \\sqrt{3}",
+      "-2 + \\sqrt{3}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "2 - sqrt(3)",
+    "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "Write $\\dfrac{\\pi}{12}$ as a half angle: $2\\alpha = \\dfrac{\\pi}{6}$",
+      "$\\tan\\alpha = \\dfrac{1 - \\cos 2\\alpha}{\\sin 2\\alpha}$",
+      "$\\cos\\left(\\dfrac{\\pi}{6}\\right) = \\frac{\\sqrt{3}}{2}$ and $\\sin\\left(\\dfrac{\\pi}{6}\\right) = \\frac{1}{2}$",
+      "$\\tan\\alpha = 2 - \\sqrt{3}$"
+    ],
+    "explanation": "Write \\dfrac{\\pi}{12} as a half angle: 2\\alpha = \\dfrac{\\pi}{6} \\tan\\alpha = \\dfrac{1 - \\cos 2\\alpha}{\\sin 2\\alpha} \\cos(\\dfrac{\\pi}{6}) = \\frac{\\sqrt{3}}{2} and \\sin(\\dfrac{\\pi}{6}) = \\frac{1}{2} \\tan\\alpha = 2 - \\sqrt{3}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0011",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "exact-values",
+    "prompt": "Find the exact value of $\\sin\\left(\\dfrac{\\pi}{8}\\right)$.",
+    "options": [
+      "- \\frac{\\sqrt{2 - \\sqrt{2}}}{2}",
+      "\\frac{\\sqrt{2 - \\sqrt{2}}}{2}",
+      "\\sqrt{2 - \\sqrt{2}}",
+      "\\frac{\\sqrt{\\sqrt{2} + 2}}{2}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "sqrt(2 - sqrt(2))/2",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "complement"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\dfrac{\\pi}{8}$ is a standard position",
+      "Evaluate $\\sin$ there exactly, keeping the result in radical form",
+      "$\\sin\\left(\\dfrac{\\pi}{8}\\right) = \\frac{\\sqrt{2 - \\sqrt{2}}}{2}$"
+    ],
+    "explanation": "\\dfrac{\\pi}{8} is a standard position Evaluate \\sin there exactly, keeping the result in radical form \\sin(\\dfrac{\\pi}{8}) = \\frac{\\sqrt{2 - \\sqrt{2}}}{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0012",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\cos 75^\\circ\\cos 45^\\circ$.",
+    "options": [
+      "- \\frac{1}{4} + \\frac{\\sqrt{3}}{4}",
+      "\\frac{1}{4} + \\frac{\\sqrt{3}}{4}",
+      "- \\frac{1}{2} + \\frac{\\sqrt{3}}{2}",
+      "\\frac{1}{4} - \\frac{\\sqrt{3}}{4}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "-1/4 + sqrt(3)/4",
+    "distractors": {
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A\\cos B = \\dfrac{1}{2}\\left[\\cos(A - B) + \\cos(A + B)\\right]$",
+      "$A - B = 30^\\circ$ and $A + B = 120^\\circ$",
+      "$= \\dfrac{1}{2}\\left[\\frac{\\sqrt{3}}{2} + - \\frac{1}{2}\\right]$",
+      "$= - \\frac{1}{4} + \\frac{\\sqrt{3}}{4}$"
+    ],
+    "explanation": "\\cos A\\cos B = \\dfrac{1}{2}[\\cos(A - B) + \\cos(A + B)] A - B = 30^\\circ and A + B = 120^\\circ = \\dfrac{1}{2}[\\frac{\\sqrt{3}}{2} + - \\frac{1}{2}] = - \\frac{1}{4} + \\frac{\\sqrt{3}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0013",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\sin 30^\\circ\\sin 120^\\circ$.",
+    "options": [
+      "\\frac{1}{4}",
+      "\\frac{\\sqrt{3}}{2}",
+      "- \\frac{\\sqrt{3}}{4}",
+      "\\frac{\\sqrt{3}}{4}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "sqrt(3)/4",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A\\sin B = \\dfrac{1}{2}\\left[\\cos(A - B) - \\cos(A + B)\\right]$",
+      "$A - B = -90^\\circ$ and $A + B = 150^\\circ$",
+      "$\\sin 30^\\circ\\sin 120^\\circ = \\dfrac{1}{2}\\left[0 - - \\frac{\\sqrt{3}}{2}\\right]$",
+      "$= \\frac{\\sqrt{3}}{4}$"
+    ],
+    "explanation": "\\sin A\\sin B = \\dfrac{1}{2}[\\cos(A - B) - \\cos(A + B)] A - B = -90^\\circ and A + B = 150^\\circ \\sin 30^\\circ\\sin 120^\\circ = \\dfrac{1}{2}[0 - - \\frac{\\sqrt{3}}{2}] = \\frac{\\sqrt{3}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0014",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\sin 135^\\circ + \\sin 45^\\circ$.",
+    "options": [
+      "0",
+      "- \\sqrt{2}",
+      "\\sqrt{2}",
+      "2 \\sqrt{2}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "sqrt(2)",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A + \\sin B = 2\\sin\\left(\\dfrac{A + B}{2}\\right)\\cos\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 90^\\circ$ and $\\dfrac{A - B}{2} = 45^\\circ$",
+      "$= 2\\left(1\\right)\\left(\\frac{\\sqrt{2}}{2}\\right)$",
+      "$= \\sqrt{2}$"
+    ],
+    "explanation": "\\sin A + \\sin B = 2\\sin(\\dfrac{A + B}{2})\\cos(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 90^\\circ and \\dfrac{A - B}{2} = 45^\\circ = 2(1)(\\frac{\\sqrt{2}}{2}) = \\sqrt{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0015",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\cos 165^\\circ - \\cos 45^\\circ$.",
+    "options": [
+      "- \\frac{3 \\sqrt{2}}{2} - \\frac{\\sqrt{6}}{2}",
+      "\\frac{\\sqrt{6}}{4} + \\frac{3 \\sqrt{2}}{4}",
+      "- \\frac{\\sqrt{6}}{4} + \\frac{\\sqrt{2}}{4}",
+      "- \\frac{3 \\sqrt{2}}{4} - \\frac{\\sqrt{6}}{4}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "-3*sqrt(2)/4 - sqrt(6)/4",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A - \\cos B = -2\\sin\\left(\\dfrac{A + B}{2}\\right)\\sin\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 105^\\circ$ and $\\dfrac{A - B}{2} = 60^\\circ$",
+      "$= -2\\left(\\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}\\right)\\left(\\frac{\\sqrt{3}}{2}\\right)$",
+      "$= - \\frac{3 \\sqrt{2}}{4} - \\frac{\\sqrt{6}}{4}$"
+    ],
+    "explanation": "\\cos A - \\cos B = -2\\sin(\\dfrac{A + B}{2})\\sin(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 105^\\circ and \\dfrac{A - B}{2} = 60^\\circ = -2(\\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4})(\\frac{\\sqrt{3}}{2}) = - \\frac{3 \\sqrt{2}}{4} - \\frac{\\sqrt{6}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0016",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "half-angle-identities",
+    "prompt": "Find the exact value of $\\tan\\left(\\dfrac{\\pi}{24}\\right)$.",
+    "options": [
+      "\\frac{1}{-2 - \\sqrt{3} + \\sqrt{2} + \\sqrt{6}}",
+      "- \\sqrt{6} - \\sqrt{2} + \\sqrt{3} + 2",
+      "-2 - \\sqrt{3} + \\sqrt{2} + \\sqrt{6}",
+      "-4 - 2 \\sqrt{3} + 2 \\sqrt{2} + 2 \\sqrt{6}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "-2 - sqrt(3) + sqrt(2) + sqrt(6)",
+    "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "Write $\\dfrac{\\pi}{24}$ as a half angle: $2\\alpha = \\dfrac{\\pi}{12}$",
+      "$\\tan\\alpha = \\dfrac{1 - \\cos 2\\alpha}{\\sin 2\\alpha}$",
+      "$\\cos\\left(\\dfrac{\\pi}{12}\\right) = \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}$ and $\\sin\\left(\\dfrac{\\pi}{12}\\right) = - \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}$",
+      "$\\tan\\alpha = -2 - \\sqrt{3} + \\sqrt{2} + \\sqrt{6}$"
+    ],
+    "explanation": "Write \\dfrac{\\pi}{24} as a half angle: 2\\alpha = \\dfrac{\\pi}{12} \\tan\\alpha = \\dfrac{1 - \\cos 2\\alpha}{\\sin 2\\alpha} \\cos(\\dfrac{\\pi}{12}) = \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4} and \\sin(\\dfrac{\\pi}{12}) = - \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4} \\tan\\alpha = -2 - \\sqrt{3} + \\sqrt{2} + \\sqrt{6}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0017",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "exact-values",
+    "prompt": "Find the exact value of $\\cos\\left(\\dfrac{\\pi}{12}\\right)$.",
+    "options": [
+      "\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}",
+      "\\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}",
+      "- \\frac{\\sqrt{6}}{4} - \\frac{\\sqrt{2}}{4}",
+      "- \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "sqrt(2)/4 + sqrt(6)/4",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "complement"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\dfrac{\\pi}{12}$ is a standard position, built from $\\dfrac{\\pi}{3}$ and $\\dfrac{\\pi}{4}$",
+      "Evaluate $\\cos$ there exactly, keeping the result in radical form",
+      "$\\cos\\left(\\dfrac{\\pi}{12}\\right) = \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}$"
+    ],
+    "explanation": "\\dfrac{\\pi}{12} is a standard position, built from \\dfrac{\\pi}{3} and \\dfrac{\\pi}{4} Evaluate \\cos there exactly, keeping the result in radical form \\cos(\\dfrac{\\pi}{12}) = \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0018",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\cos 60^\\circ\\cos 30^\\circ$.",
+    "options": [
+      "\\frac{4 \\sqrt{3}}{3}",
+      "- \\frac{\\sqrt{3}}{4}",
+      "\\frac{\\sqrt{3}}{4}",
+      "\\frac{\\sqrt{3}}{2}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "sqrt(3)/4",
+    "distractors": {
+      "0": {
+        "kind": "reciprocal"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A\\cos B = \\dfrac{1}{2}\\left[\\cos(A - B) + \\cos(A + B)\\right]$",
+      "$A - B = 30^\\circ$ and $A + B = 90^\\circ$",
+      "$= \\dfrac{1}{2}\\left[\\frac{\\sqrt{3}}{2} + 0\\right]$",
+      "$= \\frac{\\sqrt{3}}{4}$"
+    ],
+    "explanation": "\\cos A\\cos B = \\dfrac{1}{2}[\\cos(A - B) + \\cos(A + B)] A - B = 30^\\circ and A + B = 90^\\circ = \\dfrac{1}{2}[\\frac{\\sqrt{3}}{2} + 0] = \\frac{\\sqrt{3}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0019",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\sin 75^\\circ\\sin 15^\\circ$.",
+    "options": [
+      "\\frac{1}{2}",
+      "- \\frac{1}{4}",
+      "\\frac{1}{4}",
+      "4"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "1/4",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A\\sin B = \\dfrac{1}{2}\\left[\\cos(A - B) - \\cos(A + B)\\right]$",
+      "$A - B = 60^\\circ$ and $A + B = 90^\\circ$",
+      "$\\sin 75^\\circ\\sin 15^\\circ = \\dfrac{1}{2}\\left[\\frac{1}{2} - 0\\right]$",
+      "$= \\frac{1}{4}$"
+    ],
+    "explanation": "\\sin A\\sin B = \\dfrac{1}{2}[\\cos(A - B) - \\cos(A + B)] A - B = 60^\\circ and A + B = 90^\\circ \\sin 75^\\circ\\sin 15^\\circ = \\dfrac{1}{2}[\\frac{1}{2} - 0] = \\frac{1}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0020",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\sin 165^\\circ + \\sin 15^\\circ$.",
+    "options": [
+      "- \\frac{\\sqrt{6}}{2} + \\frac{\\sqrt{2}}{2}",
+      "- \\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}",
+      "0",
+      "- \\sqrt{2} + \\sqrt{6}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "-sqrt(2)/2 + sqrt(6)/2",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A + \\sin B = 2\\sin\\left(\\dfrac{A + B}{2}\\right)\\cos\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 90^\\circ$ and $\\dfrac{A - B}{2} = 75^\\circ$",
+      "$= 2\\left(1\\right)\\left(- \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}\\right)$",
+      "$= - \\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}$"
+    ],
+    "explanation": "\\sin A + \\sin B = 2\\sin(\\dfrac{A + B}{2})\\cos(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 90^\\circ and \\dfrac{A - B}{2} = 75^\\circ = 2(1)(- \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}) = - \\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0021",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos\\theta = - \\frac{7}{25}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\dfrac{\\theta}{2}$.",
+    "options": [
+      "\\frac{3}{5}",
+      "- \\frac{4}{5}",
+      "\\frac{4}{5}",
+      "\\frac{8}{5}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "4/5",
+    "distractors": {
+      "0": {
+        "kind": "complement"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}}$",
+      "$1 - \\cos\\theta = \\frac{32}{25}$",
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{16}{25}} = \\frac{4}{5}$",
+      "$\\dfrac{\\theta}{2}$ lands in Quadrant II, where sine is positive"
+    ],
+    "explanation": "\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}} 1 - \\cos\\theta = \\frac{32}{25} \\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{16}{25}} = \\frac{4}{5} \\dfrac{\\theta}{2} lands in Quadrant II, where sine is positive",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0022",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\cos 60^\\circ - \\cos 120^\\circ$.",
+    "options": [
+      "2",
+      "1",
+      "-1",
+      "0"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "1",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A - \\cos B = -2\\sin\\left(\\dfrac{A + B}{2}\\right)\\sin\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 90^\\circ$ and $\\dfrac{A - B}{2} = -30^\\circ$",
+      "$= -2\\left(1\\right)\\left(- \\frac{1}{2}\\right)$",
+      "$= 1$"
+    ],
+    "explanation": "\\cos A - \\cos B = -2\\sin(\\dfrac{A + B}{2})\\sin(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 90^\\circ and \\dfrac{A - B}{2} = -30^\\circ = -2(1)(- \\frac{1}{2}) = 1",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0023",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "exact-values",
+    "prompt": "Find the exact value of $\\sin\\left(\\dfrac{\\pi}{12}\\right)$.",
+    "options": [
+      "- \\frac{\\sqrt{6}}{4} + \\frac{\\sqrt{2}}{4}",
+      "\\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}",
+      "- \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}",
+      "- \\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "-sqrt(2)/4 + sqrt(6)/4",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "complement"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\dfrac{\\pi}{12}$ is a standard position, built from $\\dfrac{\\pi}{3}$ and $\\dfrac{\\pi}{4}$",
+      "Evaluate $\\sin$ there exactly, keeping the result in radical form",
+      "$\\sin\\left(\\dfrac{\\pi}{12}\\right) = - \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}$"
+    ],
+    "explanation": "\\dfrac{\\pi}{12} is a standard position, built from \\dfrac{\\pi}{3} and \\dfrac{\\pi}{4} Evaluate \\sin there exactly, keeping the result in radical form \\sin(\\dfrac{\\pi}{12}) = - \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0024",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\cos 165^\\circ\\cos 15^\\circ$.",
+    "options": [
+      "-1 - \\frac{\\sqrt{3}}{2}",
+      "\\frac{\\sqrt{3}}{4} + \\frac{1}{2}",
+      "\\frac{1}{2} - \\frac{\\sqrt{3}}{4}",
+      "- \\frac{1}{2} - \\frac{\\sqrt{3}}{4}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "-1/2 - sqrt(3)/4",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A\\cos B = \\dfrac{1}{2}\\left[\\cos(A - B) + \\cos(A + B)\\right]$",
+      "$A - B = 150^\\circ$ and $A + B = 180^\\circ$",
+      "$= \\dfrac{1}{2}\\left[- \\frac{\\sqrt{3}}{2} + -1\\right]$",
+      "$= - \\frac{1}{2} - \\frac{\\sqrt{3}}{4}$"
+    ],
+    "explanation": "\\cos A\\cos B = \\dfrac{1}{2}[\\cos(A - B) + \\cos(A + B)] A - B = 150^\\circ and A + B = 180^\\circ = \\dfrac{1}{2}[- \\frac{\\sqrt{3}}{2} + -1] = - \\frac{1}{2} - \\frac{\\sqrt{3}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0025",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\sin 105^\\circ\\sin 45^\\circ$.",
+    "options": [
+      "\\frac{1}{4}",
+      "\\frac{1}{4} + \\frac{\\sqrt{3}}{4}",
+      "\\frac{1}{2} + \\frac{\\sqrt{3}}{2}",
+      "- \\frac{\\sqrt{3}}{4} - \\frac{1}{4}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "1/4 + sqrt(3)/4",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A\\sin B = \\dfrac{1}{2}\\left[\\cos(A - B) - \\cos(A + B)\\right]$",
+      "$A - B = 60^\\circ$ and $A + B = 150^\\circ$",
+      "$\\sin 105^\\circ\\sin 45^\\circ = \\dfrac{1}{2}\\left[\\frac{1}{2} - - \\frac{\\sqrt{3}}{2}\\right]$",
+      "$= \\frac{1}{4} + \\frac{\\sqrt{3}}{4}$"
+    ],
+    "explanation": "\\sin A\\sin B = \\dfrac{1}{2}[\\cos(A - B) - \\cos(A + B)] A - B = 60^\\circ and A + B = 150^\\circ \\sin 105^\\circ\\sin 45^\\circ = \\dfrac{1}{2}[\\frac{1}{2} - - \\frac{\\sqrt{3}}{2}] = \\frac{1}{4} + \\frac{\\sqrt{3}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0026",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\sin 150^\\circ + \\sin 30^\\circ$.",
+    "options": [
+      "0",
+      "2",
+      "-1",
+      "1"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "1",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A + \\sin B = 2\\sin\\left(\\dfrac{A + B}{2}\\right)\\cos\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 90^\\circ$ and $\\dfrac{A - B}{2} = 60^\\circ$",
+      "$= 2\\left(1\\right)\\left(\\frac{1}{2}\\right)$",
+      "$= 1$"
+    ],
+    "explanation": "\\sin A + \\sin B = 2\\sin(\\dfrac{A + B}{2})\\cos(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 90^\\circ and \\dfrac{A - B}{2} = 60^\\circ = 2(1)(\\frac{1}{2}) = 1",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0027",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos\\theta = - \\frac{3}{5}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\dfrac{\\theta}{2}$.",
+    "options": [
+      "\\frac{4 \\sqrt{5}}{5}",
+      "- \\frac{2 \\sqrt{5}}{5}",
+      "\\frac{2 \\sqrt{5}}{5}",
+      "\\frac{\\sqrt{5}}{5}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "2*sqrt(5)/5",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "complement"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}}$",
+      "$1 - \\cos\\theta = \\frac{8}{5}$",
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{4}{5}} = \\frac{2 \\sqrt{5}}{5}$",
+      "$\\dfrac{\\theta}{2}$ lands in Quadrant II, where sine is positive"
+    ],
+    "explanation": "\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}} 1 - \\cos\\theta = \\frac{8}{5} \\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{4}{5}} = \\frac{2 \\sqrt{5}}{5} \\dfrac{\\theta}{2} lands in Quadrant II, where sine is positive",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0028",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\cos 150^\\circ - \\cos 30^\\circ$.",
+    "options": [
+      "0",
+      "- 2 \\sqrt{3}",
+      "\\sqrt{3}",
+      "- \\sqrt{3}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "-sqrt(3)",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A - \\cos B = -2\\sin\\left(\\dfrac{A + B}{2}\\right)\\sin\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 90^\\circ$ and $\\dfrac{A - B}{2} = 60^\\circ$",
+      "$= -2\\left(1\\right)\\left(\\frac{\\sqrt{3}}{2}\\right)$",
+      "$= - \\sqrt{3}$"
+    ],
+    "explanation": "\\cos A - \\cos B = -2\\sin(\\dfrac{A + B}{2})\\sin(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 90^\\circ and \\dfrac{A - B}{2} = 60^\\circ = -2(1)(\\frac{\\sqrt{3}}{2}) = - \\sqrt{3}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0029",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\cos 150^\\circ\\cos 30^\\circ$.",
+    "options": [
+      "- \\frac{3}{2}",
+      "\\frac{3}{4}",
+      "- \\frac{3}{4}",
+      "\\frac{1}{4}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "-3/4",
+    "distractors": {
+      "0": {
+        "kind": "factor-two"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A\\cos B = \\dfrac{1}{2}\\left[\\cos(A - B) + \\cos(A + B)\\right]$",
+      "$A - B = 120^\\circ$ and $A + B = 180^\\circ$",
+      "$= \\dfrac{1}{2}\\left[- \\frac{1}{2} + -1\\right]$",
+      "$= - \\frac{3}{4}$"
+    ],
+    "explanation": "\\cos A\\cos B = \\dfrac{1}{2}[\\cos(A - B) + \\cos(A + B)] A - B = 120^\\circ and A + B = 180^\\circ = \\dfrac{1}{2}[- \\frac{1}{2} + -1] = - \\frac{3}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0030",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\sin 60^\\circ\\sin 30^\\circ$.",
+    "options": [
+      "- \\frac{\\sqrt{3}}{4}",
+      "\\frac{1}{2}",
+      "\\frac{\\sqrt{3}}{4}",
+      "\\frac{\\sqrt{3}}{2}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "sqrt(3)/4",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A\\sin B = \\dfrac{1}{2}\\left[\\cos(A - B) - \\cos(A + B)\\right]$",
+      "$A - B = 30^\\circ$ and $A + B = 90^\\circ$",
+      "$\\sin 60^\\circ\\sin 30^\\circ = \\dfrac{1}{2}\\left[\\frac{\\sqrt{3}}{2} - 0\\right]$",
+      "$= \\frac{\\sqrt{3}}{4}$"
+    ],
+    "explanation": "\\sin A\\sin B = \\dfrac{1}{2}[\\cos(A - B) - \\cos(A + B)] A - B = 30^\\circ and A + B = 90^\\circ \\sin 60^\\circ\\sin 30^\\circ = \\dfrac{1}{2}[\\frac{\\sqrt{3}}{2} - 0] = \\frac{\\sqrt{3}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0031",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\sin 30^\\circ + \\sin 90^\\circ$.",
+    "options": [
+      "\\frac{\\sqrt{3}}{2}",
+      "- \\frac{3}{2}",
+      "3",
+      "\\frac{3}{2}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "3/2",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A + \\sin B = 2\\sin\\left(\\dfrac{A + B}{2}\\right)\\cos\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 60^\\circ$ and $\\dfrac{A - B}{2} = -30^\\circ$",
+      "$= 2\\left(\\frac{\\sqrt{3}}{2}\\right)\\left(\\frac{\\sqrt{3}}{2}\\right)$",
+      "$= \\frac{3}{2}$"
+    ],
+    "explanation": "\\sin A + \\sin B = 2\\sin(\\dfrac{A + B}{2})\\cos(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 60^\\circ and \\dfrac{A - B}{2} = -30^\\circ = 2(\\frac{\\sqrt{3}}{2})(\\frac{\\sqrt{3}}{2}) = \\frac{3}{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0032",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos\\theta = - \\frac{5}{13}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\dfrac{\\theta}{2}$.",
+    "options": [
+      "- \\frac{3 \\sqrt{13}}{13}",
+      "\\frac{3 \\sqrt{13}}{13}",
+      "\\frac{2 \\sqrt{13}}{13}",
+      "\\frac{6 \\sqrt{13}}{13}"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "3*sqrt(13)/13",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "complement"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}}$",
+      "$1 - \\cos\\theta = \\frac{18}{13}$",
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{9}{13}} = \\frac{3 \\sqrt{13}}{13}$",
+      "$\\dfrac{\\theta}{2}$ lands in Quadrant II, where sine is positive"
+    ],
+    "explanation": "\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}} 1 - \\cos\\theta = \\frac{18}{13} \\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{9}{13}} = \\frac{3 \\sqrt{13}}{13} \\dfrac{\\theta}{2} lands in Quadrant II, where sine is positive",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0033",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "exact-values",
+    "prompt": "Find the exact value of $\\sin\\left(\\dfrac{\\pi}{4}\\right)$.",
+    "options": [
+      "- \\frac{\\sqrt{2}}{2}",
+      "\\frac{\\sqrt{2}}{2} + 1",
+      "\\sqrt{2}",
+      "\\frac{\\sqrt{2}}{2}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "sqrt(2)/2",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\dfrac{\\pi}{4}$ is a standard position",
+      "Evaluate $\\sin$ there exactly, keeping the result in radical form",
+      "$\\sin\\left(\\dfrac{\\pi}{4}\\right) = \\frac{\\sqrt{2}}{2}$"
+    ],
+    "explanation": "\\dfrac{\\pi}{4} is a standard position Evaluate \\sin there exactly, keeping the result in radical form \\sin(\\dfrac{\\pi}{4}) = \\frac{\\sqrt{2}}{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0034",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\cos 120^\\circ\\cos 60^\\circ$.",
+    "options": [
+      "\\frac{3}{4}",
+      "- \\frac{1}{2}",
+      "- \\frac{1}{4}",
+      "\\frac{1}{4}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "-1/4",
+    "distractors": {
+      "0": {
+        "kind": "arithmetic"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "sign-flip"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A\\cos B = \\dfrac{1}{2}\\left[\\cos(A - B) + \\cos(A + B)\\right]$",
+      "$A - B = 60^\\circ$ and $A + B = 180^\\circ$",
+      "$= \\dfrac{1}{2}\\left[\\frac{1}{2} + -1\\right]$",
+      "$= - \\frac{1}{4}$"
+    ],
+    "explanation": "\\cos A\\cos B = \\dfrac{1}{2}[\\cos(A - B) + \\cos(A + B)] A - B = 60^\\circ and A + B = 180^\\circ = \\dfrac{1}{2}[\\frac{1}{2} + -1] = - \\frac{1}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0035",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\sin 60^\\circ + \\sin 30^\\circ$.",
+    "options": [
+      "\\frac{1}{2} + \\frac{\\sqrt{3}}{2}",
+      "- \\frac{\\sqrt{3}}{2} - \\frac{1}{2}",
+      "1 + \\sqrt{3}",
+      "1"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "1/2 + sqrt(3)/2",
+    "distractors": {
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A + \\sin B = 2\\sin\\left(\\dfrac{A + B}{2}\\right)\\cos\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 45^\\circ$ and $\\dfrac{A - B}{2} = 15^\\circ$",
+      "$= 2\\left(\\frac{\\sqrt{2}}{2}\\right)\\left(\\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}\\right)$",
+      "$= \\frac{1}{2} + \\frac{\\sqrt{3}}{2}$"
+    ],
+    "explanation": "\\sin A + \\sin B = 2\\sin(\\dfrac{A + B}{2})\\cos(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 45^\\circ and \\dfrac{A - B}{2} = 15^\\circ = 2(\\frac{\\sqrt{2}}{2})(\\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}) = \\frac{1}{2} + \\frac{\\sqrt{3}}{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0036",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\cos 105^\\circ\\cos 15^\\circ$.",
+    "options": [
+      "\\frac{1}{4}",
+      "- \\frac{1}{2}",
+      "-4",
+      "- \\frac{1}{4}"
+    ],
+    "correctIndex": 3,
+    "answerExpr": "-1/4",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "2": {
+        "kind": "reciprocal"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A\\cos B = \\dfrac{1}{2}\\left[\\cos(A - B) + \\cos(A + B)\\right]$",
+      "$A - B = 90^\\circ$ and $A + B = 120^\\circ$",
+      "$= \\dfrac{1}{2}\\left[0 + - \\frac{1}{2}\\right]$",
+      "$= - \\frac{1}{4}$"
+    ],
+    "explanation": "\\cos A\\cos B = \\dfrac{1}{2}[\\cos(A - B) + \\cos(A + B)] A - B = 90^\\circ and A + B = 120^\\circ = \\dfrac{1}{2}[0 + - \\frac{1}{2}] = - \\frac{1}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0037",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "product-to-sum",
+    "prompt": "Find the exact value of $\\sin 45^\\circ\\sin 15^\\circ$.",
+    "options": [
+      "- \\frac{1}{4} + \\frac{\\sqrt{3}}{4}",
+      "\\frac{1}{4} - \\frac{\\sqrt{3}}{4}",
+      "- \\frac{1}{2} + \\frac{\\sqrt{3}}{2}",
+      "\\frac{\\sqrt{3}}{4}"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "-1/4 + sqrt(3)/4",
+    "distractors": {
+      "1": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin A\\sin B = \\dfrac{1}{2}\\left[\\cos(A - B) - \\cos(A + B)\\right]$",
+      "$A - B = 30^\\circ$ and $A + B = 60^\\circ$",
+      "$\\sin 45^\\circ\\sin 15^\\circ = \\dfrac{1}{2}\\left[\\frac{\\sqrt{3}}{2} - \\frac{1}{2}\\right]$",
+      "$= - \\frac{1}{4} + \\frac{\\sqrt{3}}{4}$"
+    ],
+    "explanation": "\\sin A\\sin B = \\dfrac{1}{2}[\\cos(A - B) - \\cos(A + B)] A - B = 30^\\circ and A + B = 60^\\circ \\sin 45^\\circ\\sin 15^\\circ = \\dfrac{1}{2}[\\frac{\\sqrt{3}}{2} - \\frac{1}{2}] = - \\frac{1}{4} + \\frac{\\sqrt{3}}{4}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0038",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "half-angle-identities",
+    "prompt": "Given $\\cos\\theta = - \\frac{20}{29}$ with $\\theta$ in Quadrant III, find the exact value of $\\sin\\dfrac{\\theta}{2}$.",
+    "options": [
+      "- \\frac{7 \\sqrt{58}}{58}",
+      "\\frac{7 \\sqrt{58}}{29}",
+      "\\frac{7 \\sqrt{58}}{58}",
+      "\\frac{3 \\sqrt{58}}{58}"
+    ],
+    "correctIndex": 2,
+    "answerExpr": "7*sqrt(58)/58",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "1": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "complement"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}}$",
+      "$1 - \\cos\\theta = \\frac{49}{29}$",
+      "$\\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{49}{58}} = \\frac{7 \\sqrt{58}}{58}$",
+      "$\\dfrac{\\theta}{2}$ lands in Quadrant II, where sine is positive"
+    ],
+    "explanation": "\\sin\\dfrac{\\theta}{2} = \\sqrt{\\dfrac{1 - \\cos\\theta}{2}} 1 - \\cos\\theta = \\frac{49}{29} \\sin\\dfrac{\\theta}{2} = \\sqrt{\\frac{49}{58}} = \\frac{7 \\sqrt{58}}{58} \\dfrac{\\theta}{2} lands in Quadrant II, where sine is positive",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0039",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "sum-to-product",
+    "prompt": "Find the exact value of $\\cos 36^\\circ - \\cos 72^\\circ$.",
+    "options": [
+      "\\frac{1}{2}",
+      "\\frac{\\sqrt{5}}{2}",
+      "- \\frac{1}{2}",
+      "1"
+    ],
+    "correctIndex": 0,
+    "answerExpr": "1/2",
+    "distractors": {
+      "1": {
+        "kind": "arithmetic"
+      },
+      "2": {
+        "kind": "sign-flip"
+      },
+      "3": {
+        "kind": "factor-two"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\cos A - \\cos B = -2\\sin\\left(\\dfrac{A + B}{2}\\right)\\sin\\left(\\dfrac{A - B}{2}\\right)$",
+      "$\\dfrac{A + B}{2} = 54^\\circ$ and $\\dfrac{A - B}{2} = -18^\\circ$",
+      "$= -2\\left(\\frac{1}{4} + \\frac{\\sqrt{5}}{4}\\right)\\left(\\frac{1}{4} - \\frac{\\sqrt{5}}{4}\\right)$",
+      "$= \\frac{1}{2}$"
+    ],
+    "explanation": "\\cos A - \\cos B = -2\\sin(\\dfrac{A + B}{2})\\sin(\\dfrac{A - B}{2}) \\dfrac{A + B}{2} = 54^\\circ and \\dfrac{A - B}{2} = -18^\\circ = -2(\\frac{1}{4} + \\frac{\\sqrt{5}}{4})(\\frac{1}{4} - \\frac{\\sqrt{5}}{4}) = \\frac{1}{2}",
+    "sourceRef": "generated:procedural-v2"
+  },
+  {
+    "id": "trig-l5-0040",
+    "schemaVersion": 2,
+    "topic": "trigonometry",
+    "level": 5,
+    "subtopic": "exact-values",
+    "prompt": "Find the exact value of $\\cos\\left(\\dfrac{\\pi}{4}\\right)$.",
+    "options": [
+      "- \\frac{\\sqrt{2}}{2}",
+      "\\frac{\\sqrt{2}}{2}",
+      "\\sqrt{2}",
+      "\\frac{\\sqrt{2}}{2} + 1"
+    ],
+    "correctIndex": 1,
+    "answerExpr": "sqrt(2)/2",
+    "distractors": {
+      "0": {
+        "kind": "sign-flip"
+      },
+      "2": {
+        "kind": "factor-two"
+      },
+      "3": {
+        "kind": "arithmetic"
+      }
+    },
+    "timeTargetSec": 180,
+    "working": [
+      "$\\dfrac{\\pi}{4}$ is a standard position",
+      "Evaluate $\\cos$ there exactly, keeping the result in radical form",
+      "$\\cos\\left(\\dfrac{\\pi}{4}\\right) = \\frac{\\sqrt{2}}{2}$"
+    ],
+    "explanation": "\\dfrac{\\pi}{4} is a standard position Evaluate \\cos there exactly, keeping the result in radical form \\cos(\\dfrac{\\pi}{4}) = \\frac{\\sqrt{2}}{2}",
+    "sourceRef": "generated:procedural-v2"
+  }
+]

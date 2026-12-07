@@ -44,7 +44,7 @@ export function runDrill({ root, records, level, count, seed, onFinish }) {
         ),
         h('div', { class: 'match-round' }, 'drill'),
         h('div', { class: 'match-side right' },
-          h('span', { class: 'match-score num' }, String(questions.length - index - (answered ? 0 : 1))),
+          h('span', { class: 'match-score num' }, String(Math.max(0, questions.length - index - 1))),
           h('span', { class: 'match-name' }, 'left')
         )
       )

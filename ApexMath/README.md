@@ -3,8 +3,8 @@
 A fast, minimalist competitive math platform. Solve multi-line problems on paper,
 then commit to one answer under a clock. Trigonometry comes first.
 
-**Status:** playable. Drills and head-to-head lockstep duels work; the question bank
-currently ships level 1 (12 verified questions).
+**Status:** playable. Drills and head-to-head lockstep duels work, with 200 verified
+questions across all five trigonometry levels (40 each).
 
 ## Run it
 
@@ -48,8 +48,8 @@ index.html          entry point
 css/                theme tokens + layout
 js/                 app, bank, drills, duel, net, feedback, ui, audio, storage
 shared/             balance, scoring, seed, errorKinds  (pure, node-testable)
-data/trig/          the question bank
-tools/              bank generator and verifier
+data/trig/          200 questions, five levels, machine-verified
+tools/              bank generator, TeX parser and verifier
 tests/              node --test suites
 vendor/             KaTeX and PeerJS, vendored (no CDN at runtime)
 SPEC.md             the full architecture and build specification
