@@ -8,12 +8,13 @@
 .topbar {
   position: sticky; top: 0; z-index: 30;
   display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
-  height: 60px; padding: 0 var(--s-4);
+  height: 60px;
+  /* same box as .app, so the brand and the gear land on the content edge */
+  padding: 0 max(var(--s-4), calc((100% - 1120px) / 2));
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: saturate(140%) blur(12px);
   border-bottom: 1px solid var(--line);
 }
-@media (min-width: 960px) { .topbar { padding: 0 var(--s-7); } }
 
 .brand { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--text); }
 .brand:hover { text-decoration: none; }
@@ -34,18 +35,18 @@
   height: 32px; min-height: 32px; padding: 0 10px;
   white-space: nowrap;
   border-radius: var(--r-full); border: 1px solid var(--line);
-  font-family: var(--font-num); font-size: .6875rem; letter-spacing: .06em;
-  color: var(--text-2); text-transform: uppercase;
+  font-family: var(--font-num); font-size: .8125rem; letter-spacing: 0;
+  color: var(--text-2); text-transform: none;
 }
-.streak-chip .dots { display: inline-flex; gap: 3px; }
+.streak-chip .dots { display: inline-flex; gap: 5px; margin-right: 2px; }
 .streak-chip .dots i {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: transparent; box-shadow: inset 0 0 0 1px var(--text-3);
+  width: 8px; height: 8px; border-radius: 50%;
+  background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-3);
 }
 .streak-chip .dots i.on { background: var(--pencil); box-shadow: none; }
 
 .rating-chip {
-  display: inline-flex; align-items: baseline; gap: 6px;
+  display: inline-flex; align-items: center; gap: 6px;
   height: 32px; min-height: 32px; padding: 0 12px;
   white-space: nowrap;
   border-radius: var(--r-full); border: 1px solid var(--line);
@@ -54,10 +55,12 @@
   cursor: pointer;
 }
 .rating-chip:hover { background: var(--surface); border-color: var(--line-2); }
-.rating-chip .tier { font-family: var(--font-ui); font-size: .6875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+.rating-chip .num { font-family: var(--font-num); font-size: .875rem; font-weight: 700; color: var(--text); letter-spacing: 0; line-height: 1; }
+.rating-chip .dot { color: var(--text-3); font-weight: 400; line-height: 1; }
+.rating-chip .tier { font-family: var(--font-num); font-size: .8125rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-2); line-height: 1; }
 
 .app { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--s-5) var(--s-4) var(--s-8); }
-@media (min-width: 960px) { .app { padding: var(--s-7) var(--s-8) var(--s-8); } }
+@media (min-width: 960px) { .app { padding: var(--s-7) 0 var(--s-8); } .app.play { padding: var(--s-7) var(--s-4); } }
 .app.play { max-width: 720px; }
 
 .footer {
@@ -127,21 +130,30 @@
 :root[data-motion="reduced"] .hero-copy h1 .accent path { animation: none; stroke-dashoffset: 0; }
 
 .hero-copy p { font-size: 1rem; color: var(--text-2); max-width: 42ch; margin-bottom: var(--s-4); }
-.hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
-.hero-actions .btn { width: 100%; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.hero-actions .btn { flex: 0 0 auto; }
 
 /* rank card */
-.rank-card { display: flex; flex-direction: column; gap: var(--s-3); }
+/* a card on the hero: its own surface and hairline, lifted off the grid */
+.rank-card {
+  display: flex; flex-direction: column; gap: var(--s-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+}
 .rank-top { display: flex; align-items: center; gap: var(--s-3); }
 .crest {
-  width: 44px; height: 44px; border-radius: var(--r-md);
+  width: 42px; height: 42px; border-radius: var(--r-md);
   border: 1px solid var(--line-2);
   display: grid; place-items: center;
-  background: var(--surface-2);
+  background: transparent;
   flex: none;
 }
-.rank-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.1; }
-.rank-rating { font-family: var(--font-num); font-weight: 700; font-size: 2.125rem; letter-spacing: -.03em; line-height: 1; }
+.rank-id { flex: 1; min-width: 0; }
+.rank-id .k { font-family: var(--font-num); font-size: .625rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-3); line-height: 1.4; }
+.rank-name { font-family: var(--font-display); font-weight: 700; font-size: 1.4375rem; line-height: 1.1; letter-spacing: -.02em; }
+.rank-rating { font-family: var(--font-num); font-weight: 700; font-size: 2rem; letter-spacing: -.03em; line-height: 1; margin-left: auto; }
 
 .xp { display: flex; flex-direction: column; gap: 6px; }
 .xp-track { height: 10px; border-radius: var(--r-full); background: color-mix(in srgb, var(--line-2) 45%, var(--surface)); overflow: hidden; }
@@ -149,46 +161,51 @@
 .xp-label { display: flex; justify-content: space-between; font-family: var(--font-num); font-size: .6875rem; color: var(--text-3); letter-spacing: .04em; }
 
 .stat-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
-.stat-tile { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-2) var(--s-3); }
+.stat-tile { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px var(--s-3) 12px; }
 .stat-tile .k { font-family: var(--font-num); font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
-.stat-tile .v { font-family: var(--font-num); font-weight: 700; font-size: 1.125rem; }
+.stat-tile .v { font-family: var(--font-num); font-weight: 700; font-size: 1.5rem; line-height: 1.2; }
 
 /* daily card (§6.10) */
 .daily {
   display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap;
   padding: var(--s-3) var(--s-4);
   background: var(--surface);
-  border: 1px solid var(--pencil);
+  border: 1px solid color-mix(in srgb, var(--pencil) 38%, var(--line));
   border-radius: var(--r-lg);
 }
 .daily-copy { flex: 1 1 auto; min-width: 180px; }
 .daily-actions { display: flex; align-items: center; gap: var(--s-3); }
-.daily-dots { display: flex; gap: 5px; }
+.daily-dots { display: flex; gap: 7px; }
 .daily-dots i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--text-3); }
 .daily-dots i.on { background: var(--pencil); box-shadow: none; }
-.daily-time { font-family: var(--font-num); font-size: .75rem; color: var(--text-3); }
+.daily-time { font-family: var(--font-num); font-size: .75rem; color: var(--text-3); white-space: nowrap; }
 
 /* mode row */
-.mode-row { display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: stretch; padding-top: 8px; }
+.mode-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: stretch; margin-top: var(--s-4); }
 .mode-tile {
-  display: flex; flex-direction: column; gap: 4px; align-items: flex-start;
+  display: flex; flex-direction: column; gap: 5px;
+  min-height: 108px; justify-content: flex-start; align-items: flex-start;
   padding: var(--s-3) var(--s-4);
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
   color: var(--text); text-align: left;
 }
 .mode-tile:hover:not(:disabled) { background: var(--surface-2); border-color: var(--line-2); }
 .mode-tile .eyebrow { color: var(--text-3); }
-.mode-tile .t { font-weight: 600; font-size: .9375rem; }
-.mode-tile .d { font-size: .75rem; color: var(--text-3); }
-.mode-tile.raised { transform: translateY(-8px); border-color: var(--line-2); }
+.mode-tile .t { font-weight: 600; font-size: 1.1875rem; letter-spacing: -.01em; }
+.mode-tile .d { font-size: .78125rem; color: var(--text-3); line-height: 1.45; }
+/* COMPETE is emphasised by fill and border, not by moving: in the design all
+   three tiles share one baseline (y 600-695 in Home@1x.png) */
+.mode-tile.raised { border-color: var(--line-2); background: var(--surface-2); }
 .mode-tile .t { display: flex; align-items: center; gap: 8px; }
 
 /* level ladder (§6.11) */
-.ladder { display: grid; gap: var(--s-2); grid-template-columns: repeat(5, 1fr); align-items: end; }
+/* minmax(0, 1fr): a plain 1fr floors at the title's intrinsic width, so the
+   five cards end up different sizes and long titles never wrap */
+.ladder { display: grid; gap: var(--s-2); grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; }
 @media (max-width: 719px) { .ladder { grid-template-columns: 1fr 1fr; } }
 
 .level-card {
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 4px;
   height: var(--h, 150px);
   padding: var(--s-3);
   background: var(--surface); border: 1px solid var(--line);
@@ -198,9 +215,10 @@
 }
 .level-card:hover:not(:disabled) { background: var(--surface-2); border-color: var(--line-2); }
 .level-card.current { background: var(--surface-2); border: 2px solid var(--pencil); padding: calc(var(--s-3) - 1px); }
+.level-card .lvl-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 3px; }
 .level-card .lvl-id { font-family: var(--font-num); font-size: .6875rem; color: var(--text-3); letter-spacing: .1em; text-transform: uppercase; }
 .level-card.current .lvl-id { color: var(--pencil-text); }
-.level-card .lvl-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3125rem; line-height: 1.15; letter-spacing: -.02em; }
+.level-card .lvl-name { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.12; letter-spacing: -.025em; overflow-wrap: break-word; }
 .level-card .lvl-meta { font-family: var(--font-num); font-size: .6875rem; color: var(--text-3); }
 
 @media (max-width: 719px) {
@@ -346,18 +364,20 @@
 
 /* hand-drawn marks: only ever at resolution (§6.2) */
 .mark { position: absolute; pointer-events: none; overflow: visible; }
-/* the circle rings the answer area, starting clear of the letter badge */
-.mark.circle { left: -8px; top: -8px; width: calc(100% + 16px); height: calc(100% + 16px); }
-/* the strike goes through the maths only */
-.mark.strike { left: -7px; top: -7px; width: calc(100% + 14px); height: calc(100% + 14px); }
-.mark path {
-  fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: 1; stroke-dashoffset: 1;
-  animation: draw 280ms var(--ease-out) 60ms forwards;
-}
+.mark path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* the dash-based draw-on renders as a half-drawn line under non-scaling-stroke,
+   so the mark lands instead of drawing itself */
+.mark { animation: mark-in 150ms var(--ease-out) both; }
+@keyframes mark-in { from { opacity: 0; } to { opacity: 1; } }
+/* the circle rings the answer area, loose and a touch off-centre — a hand
+   circling a box, not a border drawn around a number */
+/* sized off the maths, not the card: a 2:1 ellipse on a phone and on a
+   1180px desktop, never a squashed oval that crosses itself */
+.mark.circle { left: -9px; top: -9px; width: calc(100% + 42px); height: calc(100% + 18px); transform: rotate(-.7deg); }
+.mark.strike { left: -10px; top: -8px; width: calc(100% + 30px); height: calc(100% + 16px); }
 .mark.circle path { stroke: var(--green); }
 .mark.strike path { stroke: var(--red); }
-:root[data-motion="reduced"] .mark path { animation: none; stroke-dashoffset: 0; }
+:root[data-motion="reduced"] .mark { animation: none; }
 
 .lock-note { display: flex; align-items: center; gap: 8px; margin-top: var(--s-3); font-size: .8125rem; color: var(--text-3); }
 
@@ -533,7 +553,7 @@
   .rating-chip { padding: 0 10px; }
   .rating-chip .tier { font-size: .5625rem; letter-spacing: .06em; }
   .brand-text { font-size: .95rem; }
-  .topbar { padding: 0 var(--s-3); gap: var(--s-2); }
+  .topbar { padding: 0 var(--s-4); gap: var(--s-2); }
 }
 
 
@@ -546,6 +566,11 @@
 
 /* ---------- phone compaction ---------- */
 @media (max-width: 599px) {
+  /* one full-width row per mode; the third was left half-empty in a 2-up grid */
+  .mode-row { grid-template-columns: 1fr; }
+  /* the top level takes the empty cell rather than sitting alone at half width */
+  .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .level-card:last-child { grid-column: span 2; }
   .rank-rating { font-size: 1.75rem; }
   .rank-name { font-size: 1.0625rem; }
   .crest { width: 36px; height: 36px; }

@@ -103,8 +103,8 @@ export function crest(tier, size = 44) {
   const color = TIER_COLOR[tier] || TIER_COLOR.Initiate;
 
   const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('width', Math.round(size * 0.55));
-  svg.setAttribute('height', Math.round(size * 0.55));
+  svg.setAttribute('width', Math.round(size * 0.62));
+  svg.setAttribute('height', Math.round(size * 0.62));
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('aria-hidden', 'true');
 
@@ -140,38 +140,54 @@ export function xpBar(rating) {
   return h('div', { class: 'xp' },
     h('div', { class: 'xp-track' }, h('div', { class: 'xp-fill', style: `width:${pct * 100}%` })),
     h('div', { class: 'xp-label' },
-      h('span', {}, `${fmt(rating)} pts`),
-      h('span', {}, i >= TIER_ORDER.length - 1 ? 'top tier' : `${fmt(to - rating)} to ${TIER_ORDER[i + 1]}`)
+      i >= TIER_ORDER.length - 1 ? 'top tier' : `${fmt(to - rating)} pts to ${TIER_ORDER[i + 1]}`
     )
   );
 }
 
 /* ---------------- hand-drawn marks (§4.4) ---------------- */
 
-function strokeSvg(className, d) {
+function strokeSvg(className, passes) {
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'mark ' + className);
   svg.setAttribute('viewBox', '0 0 100 100');
   svg.setAttribute('preserveAspectRatio', 'none');
   svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS(NS, 'path');
-  path.setAttribute('d', d);
-  path.setAttribute('pathLength', '1');
-  path.setAttribute('vector-effect', 'non-scaling-stroke');
-  svg.appendChild(path);
+  passes.forEach(({ d, w, o }) => {
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('pathLength', '1');
+    path.setAttribute('vector-effect', 'non-scaling-stroke');
+    path.setAttribute('stroke-width', String(w));
+    if (o !== undefined && o !== 1) path.setAttribute('stroke-opacity', String(o));
+    svg.appendChild(path);
+  });
   return svg;
 }
 
-/** A pen circle that overshoots a little, the way a hand does. */
+/**
+ * A pen circle: never quite closes, sits a little off-centre, and the pen
+ * presses harder on the first pass than the second (§4.4).
+ */
 export function penCircle() {
-  return strokeSvg('circle',
-    'M 7 49 C 8 25, 29 7, 51 7 C 74 7, 94 25, 94 50 C 94 75, 73 93, 50 93 ' +
-    'C 28 93, 8 76, 7 51 C 7 47, 8 43, 10 40');
+  const loop = 'M 7 54 C 5 27, 27 7, 52 6 C 78 5, 96 23, 95 50 ' +
+               'C 94 77, 71 94, 47 93 C 23 92, 6 79, 7 55 ' +
+               'C 7 50, 9 45, 13 42';
+  return strokeSvg('circle', [
+    { d: loop, w: 1.7, o: 1 },
+    { d: 'M 11 60 C 10 34, 32 14, 55 13 C 79 12, 93 28, 92 52 C 91 77, 70 91, 47 90', w: 0.9, o: 0.33 },
+  ]);
 }
 
-/** A pencil strike across the answer. */
+/**
+ * A pencil strike: heaviest where it lands, thinning as it lifts, so the
+ * left end reads as pressure and the right as a fade (§4.4).
+ */
 export function penStrike() {
-  return strokeSvg('strike', 'M 2 52 C 22 42, 44 60, 66 47 C 82 38, 91 56, 98 45');
+  return strokeSvg('strike', [
+    { d: 'M 2 52 C 26 44, 48 60, 70 50 C 85 43, 93 53, 98 47', w: 1.9, o: 0.92 },
+    { d: 'M 2 52 C 18 46, 34 55, 50 52', w: 2.6, o: 0.45 },
+  ]);
 }
 
 /** The underline under the headline word. */
@@ -205,7 +221,7 @@ export function optionCard({ index, expr, state = 'idle', disabled = false, onPi
 
   const texEl = h('span', { class: 'option-tex' }, tex(expr, { display: true }));
   const body = h('span', { class: 'option-body' }, texEl);
-  if (state === 'wrong') texEl.appendChild(penStrike());
+
 
   const card = h('button', {
     class: classes.join(' '),
@@ -220,6 +236,7 @@ export function optionCard({ index, expr, state = 'idle', disabled = false, onPi
   );
 
   if (state === 'correct') texEl.appendChild(penCircle());
+  if (state === 'wrong') texEl.appendChild(penStrike());
   return card;
 }
 

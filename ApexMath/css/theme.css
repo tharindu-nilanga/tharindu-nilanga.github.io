@@ -59,7 +59,7 @@
   --d-fast: 150ms; --d-base: 240ms; --d-roll: 400ms; --d-callout: 600ms; --d-flash: 2500ms;
   --shadow-float: 0 12px 32px rgba(0, 0, 0, .45);
 
-  --rank-initiate: #9a9282;
+  --rank-initiate: #c9a24a;
   --rank-apprentice: #d9c9a3;
   --rank-solver: #ffc83d;
   --rank-tactician: #f29e4c;
@@ -145,14 +145,14 @@ p { margin: 0 0 .8em; color: var(--text-2); }
 /* the two textures (§4) — never behind maths except the ruled card */
 .paper-grid {
   background-image:
-    linear-gradient(rgba(243, 237, 224, .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(243, 237, 224, .07) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(rgba(243, 237, 224, .085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 237, 224, .085) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 :root[data-theme="paper"] .paper-grid {
   background-image:
-    linear-gradient(rgba(23, 21, 18, .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 21, 18, .07) 1px, transparent 1px);
+    linear-gradient(rgba(23, 21, 18, .085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 21, 18, .085) 1px, transparent 1px);
 }
 
 .ruled {
@@ -189,6 +189,8 @@ button, .btn {
 button:hover:not(:disabled), .btn:hover { background: var(--surface); border-color: var(--text-3); }
 button:active:not(:disabled) { transform: translateY(1px); }
 button:disabled { opacity: .38; cursor: not-allowed; }
+.btn, .btn-sm, .i-btn, .rating-chip, .seg button { white-space: nowrap; }
+.btn { text-align: center; }
 /* compact controls opt out of the 52px button floor */
 .chip-btn, .rating-chip, .streak-chip, .seg button { min-height: 0; }
 .btn-primary:disabled { background: var(--surface-2); border-color: var(--line); color: var(--text-3); opacity: 1; }

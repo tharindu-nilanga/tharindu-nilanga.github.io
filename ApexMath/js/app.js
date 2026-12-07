@@ -36,7 +36,8 @@ function paintChrome() {
   const tier = tierFor(profile.rating);
   ratingChip.innerHTML = '';
   ratingChip.append(
-    h('span', {}, fmt(profile.rating)),
+    h('span', { class: 'num' }, fmt(profile.rating)),
+    h('span', { class: 'dot', 'aria-hidden': 'true' }, '·'),
     h('span', { class: 'tier' }, tier)
   );
 
@@ -106,24 +107,25 @@ async function home() {
     /* hero */
     const hero = h('section', { class: 'hero paper-grid' },
       h('div', { class: 'hero-copy' },
-        h('span', { class: 'eyebrow' }, 'competitive trigonometry · rated'),
+        h('span', { class: 'eyebrow' }, 'serious trigonometry'),
         h('h1', {},
           'Solve on paper. ',
           h('span', { class: 'accent' }, 'Commit once.', squiggle())
         ),
-        h('p', {}, 'Multi-line trigonometry at the clock. Work it out by hand, lock in one answer, and live with it.'),
+        h('p', {}, 'Multi-line problems worked out by hand, then one shot at the answer. A miss costs you a hit.'),
         h('div', { class: 'hero-actions' },
-          h('button', { class: 'btn btn-primary', onclick: () => lobby() }, icon('duel', 'i i-sm'), 'Play a duel'),
-          h('button', { class: 'btn', onclick: () => startDrill() }, icon('pencil', 'i i-sm'), 'Solo drill')
+          h('button', { class: 'btn btn-primary', onclick: () => lobby() }, 'Play a duel'),
+          h('button', { class: 'btn', onclick: () => startDrill() }, 'Solo drill')
         )
       ),
       h('div', { class: 'rank-card' },
         h('div', { class: 'rank-top' },
-          crest(tierFor(p.rating), 44),
-          h('div', {},
-            h('div', { class: 'rank-name' }, tierFor(p.rating)),
-            h('div', { class: 'rank-rating' }, fmt(p.rating))
-          )
+          crest(tierFor(p.rating), 40),
+          h('div', { class: 'rank-id' },
+            h('div', { class: 'k' }, 'tier'),
+            h('div', { class: 'rank-name' }, tierFor(p.rating))
+          ),
+          h('div', { class: 'rank-rating' }, fmt(p.rating))
         ),
         xpBar(p.rating),
         h('div', { class: 'stat-tiles' },
@@ -136,12 +138,13 @@ async function home() {
 
     /* daily */
     const dotWrap = h('div', { class: 'daily-dots' }, [1, 2, 3, 4, 5].map(() => h('i', {})));
-    const timeEl = h('span', { class: 'daily-time' }, clockToMidnight(msToMidnight()));
+    const clockEl = h('span', { class: 't' }, clockToMidnight(msToMidnight()));
+    const timeEl = h('span', { class: 'daily-time' }, 'Resets in ', clockEl);
     root.appendChild(
       h('div', { class: 'daily' },
         h('div', { class: 'daily-copy' },
           h('div', { class: 'eyebrow' }, "today's set"),
-          h('div', { class: 'hint' }, dailyDone ? 'Done for today. Come back tomorrow.' : '5 questions · same for everyone')
+          h('div', { class: 'hint' }, dailyDone ? 'Done for today. Come back tomorrow.' : '5 questions, same for everyone')
         ),
         h('div', { class: 'daily-actions' },
           dotWrap,
@@ -155,13 +158,32 @@ async function home() {
       )
     );
 
-    root.appendChild(h('div', { class: 'divider' }, h('div', { class: 'line' })));
+    /* modes */
+    root.appendChild(
+      h('div', { class: 'mode-row' },
+        h('button', { class: 'mode-tile', onclick: () => startDrill() },
+          h('span', { class: 'eyebrow' }, 'train'),
+          h('span', { class: 't' }, 'Drill'),
+          h('span', { class: 'd' }, 'Untimed, full working after every answer')
+        ),
+        h('button', { class: 'mode-tile raised', onclick: () => lobby() },
+          h('span', { class: 'eyebrow' }, 'compete'),
+          h('span', { class: 't' }, 'Live duel'),
+          h('span', { class: 'd' }, 'Same question, same clock, live tug-of-war')
+        ),
+        h('button', { class: 'mode-tile', onclick: () => startBotDuel('sharp') },
+          h('span', { class: 'eyebrow' }, 'practice'),
+          h('span', { class: 't' }, 'Play the bot'),
+          h('span', { class: 'd' }, 'Unrated, never touches your rating')
+        )
+      )
+    );
 
     /* level ladder */
     root.appendChild(
-      h('div', { class: 'row', style: 'justify-content:space-between;margin-bottom:var(--s-3)' },
-        h('div', { class: 'eyebrow' }, 'trigonometry · five levels'),
-        h('span', { class: 'hint' }, 'harder problems, longer clocks, more points')
+      h('div', { class: 'row', style: 'justify-content:space-between;margin:var(--s-6) 0 var(--s-3)' },
+        h('div', { class: 'eyebrow' }, 'climb the levels'),
+        h('span', { class: 'hint' }, 'Harder levels give more time and more points')
       )
     );
     const ladder = h('div', { class: 'ladder' });
@@ -180,38 +202,17 @@ async function home() {
           onclick: () => { selectedLevel = level; play('select'); home(); },
         },
           h('span', { class: 'lvl-id' }, isCurrent ? `L${level} · start here` : `L${level}`),
-          h('span', { class: 'lvl-name' }, cfg.name),
-          h('span', { class: 'lvl-meta' }, count ? `${Math.round(cfg.timeLimitMs / 1000)}s · ${cfg.basePoints} pts` : 'soon'),
-          best ? h('span', { class: 'lvl-meta' }, `best ${Math.round((best.accuracy || 0) * 100)}%`) : null
+          h('span', { class: 'lvl-bottom' },
+            h('span', { class: 'lvl-name' }, cfg.name),
+            h('span', { class: 'lvl-meta' }, count ? `${Math.round(cfg.timeLimitMs / 1000)}s · ${cfg.basePoints} pts` : 'soon'),
+            best ? h('span', { class: 'lvl-meta' }, `best ${Math.round((best.accuracy || 0) * 100)}%`) : null
+          )
         )
       );
     });
     root.appendChild(ladder);
 
-    root.appendChild(h('div', { class: 'divider' }, h('div', { class: 'line' })));
-
-    /* modes */
-    root.appendChild(
-      h('div', { class: 'mode-row' },
-        h('button', { class: 'mode-tile', onclick: () => startDrill() },
-          h('span', { class: 'eyebrow' }, 'train'),
-          h('span', { class: 't' }, icon('pencil', 'i i-sm'), 'Solo drill'),
-          h('span', { class: 'd' }, 'Untimed · full working after each answer')
-        ),
-        h('button', { class: 'mode-tile raised', onclick: () => lobby() },
-          h('span', { class: 'eyebrow' }, 'compete'),
-          h('span', { class: 't' }, icon('duel', 'i i-sm'), 'Play a duel'),
-          h('span', { class: 'd' }, 'Same question, same clock, live tug-of-war')
-        ),
-        h('button', { class: 'mode-tile', onclick: () => startBotDuel('sharp') },
-          h('span', { class: 'eyebrow' }, 'practice'),
-          h('span', { class: 't' }, icon('bot', 'i i-sm'), 'Practice vs bot'),
-          h('span', { class: 'd' }, 'Unrated · instant opponent')
-        )
-      )
-    );
-
-    const dailyTimer = setInterval(() => { timeEl.textContent = clockToMidnight(msToMidnight()); }, 1000);
+    const dailyTimer = setInterval(() => { clockEl.textContent = clockToMidnight(msToMidnight()); }, 1000);
 
     return {
       onKey() {},
