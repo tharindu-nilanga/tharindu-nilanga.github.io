@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApexMath — design lab</title>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; padding: 32px 22px 80px;
+    background: #0d0f11; color: #d7dde3;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .lab-head { max-width: 1180px; margin: 0 auto 34px; }
+  .lab-head h1 { font-size: 1.5rem; margin: 0 0 .3em; letter-spacing: -.02em; }
+  .lab-head p { color: #7d8894; margin: 0; font-size: .92rem; max-width: 70ch; }
+  .lab-head code { background: #1a1e23; padding: .1em .35em; border-radius: 4px; font-size: .85em; }
+
+  .stack { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
+  .spec { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; }
+  .spec .tag {
+    font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+    color: #59636e; font-weight: 700;
+  }
+  .spec h2 { font-size: 1.05rem; margin: 0; letter-spacing: -.01em; }
+  .spec p { margin: 0; color: #6b7683; font-size: .85rem; }
+  .frame { border: 1px solid #232a31; border-radius: 12px; overflow: hidden; }
+
+  /* ============================================================
+     A — PAPER : light, editorial, ruled. The premise is paper.
+     ============================================================ */
+  [data-theme="paper"] {
+    --ink: #17140f;
+    --ink-soft: #5c554a;
+    --ink-faint: #8d8477;
+    --paper: #f6f2ea;
+    --paper-2: #efe9dd;
+    --rule: #d9d1c1;
+    --pen: #b4361b;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 34px 34px 30px;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  [data-theme="paper"] .topline {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 6px;
+  }
+  [data-theme="paper"] .who { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+  [data-theme="paper"] .score { font-family: var(--serif); font-size: 1.9rem; font-variant-numeric: tabular-nums; }
+  [data-theme="paper"] .vs { font-family: var(--serif); font-style: italic; color: var(--ink-faint); }
+  [data-theme="paper"] .meter { height: 2px; background: var(--rule); margin: 10px 0 22px; position: relative; }
+  [data-theme="paper"] .meter i { position: absolute; left: 0; top: -3px; height: 8px; width: 6px; background: var(--pen); }
+  [data-theme="paper"] .prompt {
+    font-family: var(--serif); font-size: 1.28rem; line-height: 1.8;
+    margin: 0 0 6px; letter-spacing: .002em;
+  }
+  [data-theme="paper"] .lede { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px; }
+  [data-theme="paper"] .rows { border-top: 1px solid var(--rule); }
+  [data-theme="paper"] .row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 2px; border-bottom: 1px solid var(--rule);
+  }
+  [data-theme="paper"] .key {
+    font-family: var(--serif); font-size: .82rem; color: var(--ink-faint);
+    width: 1.4em; text-align: right;
+  }
+  [data-theme="paper"] .row.sel .key { color: var(--pen); font-weight: 700; }
+  [data-theme="paper"] .row.sel { box-shadow: inset 3px 0 0 var(--pen); padding-left: 12px; }
+  [data-theme="paper"] .footnote {
+    margin-top: 18px; font-size: .78rem; color: var(--ink-faint);
+    display: flex; gap: 10px; align-items: center;
+  }
+  [data-theme="paper"] .footnote b { color: var(--pen); letter-spacing: .14em; font-size: .7rem; }
+
+  /* ============================================================
+     B — TERMINAL : dense, monospaced, one accent, zero radius.
+     ============================================================ */
+  [data-theme="terminal"] {
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    background: #08090a;
+    color: #cfd6dd;
+    padding: 26px 26px 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  [data-theme="terminal"] .topline {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #1e242a; padding-bottom: 10px; margin-bottom: 10px;
+  }
+  [data-theme="terminal"] .who { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #5b6672; }
+  [data-theme="terminal"] .score { font-size: 1.5rem; color: #e8eef4; letter-spacing: -.02em; }
+  [data-theme="terminal"] .vs { color: #2e373f; }
+  [data-theme="terminal"] .meter { height: 1px; background: #1e242a; margin: 12px 0 22px; position: relative; }
+  [data-theme="terminal"] .meter i { position: absolute; left: 0; top: -4px; width: 8px; height: 8px; background: #35e08a; }
+  [data-theme="terminal"] .lede { color: #4d5761; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
+  [data-theme="terminal"] .prompt { font-size: 1.02rem; line-height: 1.9; margin: 0; color: #e8eef4; }
+  [data-theme="terminal"] .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #1e242a; margin-top: 20px; border: 1px solid #1e242a; }
+  [data-theme="terminal"] .row { background: #0b0d0f; padding: 13px 14px; display: flex; gap: 12px; align-items: center; }
+  [data-theme="terminal"] .key { color: #4d5761; }
+  [data-theme="terminal"] .row.sel { background: #12211a; color: #7cf0b0; }
+  [data-theme="terminal"] .row.sel .key { color: #35e08a; }
+  [data-theme="terminal"] .footnote { margin-top: 18px; color: #4d5761; font-size: .78rem; display: flex; gap: 10px; }
+  [data-theme="terminal"] .footnote b { color: #35e08a; letter-spacing: .1em; }
+
+  /* ============================================================
+     C — INK : near-black, hairline, large numerals, one accent.
+     ============================================================ */
+  [data-theme="ink"] {
+    background: #000;
+    color: #ededed;
+    padding: 30px 30px 26px;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  [data-theme="ink"] .topline {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-bottom: 16px; border-bottom: 1px solid #1a1a1a; margin-bottom: 16px;
+  }
+  [data-theme="ink"] .who { font-size: .72rem; letter-spacing: .06em; color: #6b6b6b; text-transform: uppercase; font-weight: 500; }
+  [data-theme="ink"] .score { font-size: 2.1rem; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+  [data-theme="ink"] .vs { color: #333; font-size: 1.1rem; }
+  [data-theme="ink"] .meter { height: 2px; background: #161616; margin: 0 0 26px; position: relative; border-radius: 2px; }
+  [data-theme="ink"] .meter i { position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px rgba(255,255,255,.4); }
+  [data-theme="ink"] .lede { font-size: .74rem; letter-spacing: .06em; color: #5c5c5c; margin-bottom: 10px; }
+  [data-theme="ink"] .prompt { font-size: 1.16rem; line-height: 1.75; margin: 0; color: #f2f2f2; letter-spacing: -.005em; }
+  [data-theme="ink"] .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+  [data-theme="ink"] .row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 17px; border: 1px solid #1c1c1c; border-radius: 8px; background: #050505;
+  }
+  [data-theme="ink"] .key {
+    font-size: .7rem; color: #555; border: 1px solid #222; border-radius: 4px;
+    padding: 2px 6px; font-variant-numeric: tabular-nums;
+  }
+  [data-theme="ink"] .row.sel { border-color: #fff; background: #0c0c0c; box-shadow: inset 0 0 0 1px #fff; }
+  [data-theme="ink"] .row.sel .key { color: #000; background: #fff; border-color: #fff; }
+  [data-theme="ink"] .footnote { margin-top: 20px; color: #4d4d4d; font-size: .78rem; display: flex; gap: 10px; }
+  [data-theme="ink"] .footnote b { color: #fff; letter-spacing: .06em; }
+
+  /* ============================================================
+     D — CHALK : warm dark, ruled, high-contrast amber. Board, not app.
+     ============================================================ */
+  [data-theme="chalk"] {
+    background: #171a17;
+    color: #e7e9e2;
+    padding: 30px;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  [data-theme="chalk"] .topline {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid #2c332c; padding-bottom: 12px; margin-bottom: 12px;
+  }
+  [data-theme="chalk"] .who { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #7d877c; }
+  [data-theme="chalk"] .score { font-size: 1.9rem; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #f4f1e6; }
+  [data-theme="chalk"] .vs { color: #59635a; }
+  [data-theme="chalk"] .meter { height: 3px; background: #252b25; margin: 4px 0 24px; position: relative; }
+  [data-theme="chalk"] .meter i { position: absolute; left: 0; top: -4px; width: 10px; height: 10px; background: #e4b53d; }
+  [data-theme="chalk"] .lede { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: #7d877c; margin-bottom: 12px; }
+  [data-theme="chalk"] .prompt { font-size: 1.12rem; line-height: 1.85; margin: 0; }
+  [data-theme="chalk"] .rows { margin-top: 22px; display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+  [data-theme="chalk"] .row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; background: #1e231e; border-left: 2px solid #2f362e;
+  }
+  [data-theme="chalk"] .key { color: #6f7a6e; font-size: .78rem; font-weight: 700; }
+  [data-theme="chalk"] .row.sel { background: #262d24; border-left-color: #e4b53d; }
+  [data-theme="chalk"] .row.sel .key { color: #e4b53d; }
+  [data-theme="chalk"] .footnote { margin-top: 18px; font-size: .78rem; color: #7d877c; display: flex; gap: 10px; }
+  [data-theme="chalk"] .footnote b { color: #e4b53d; letter-spacing: .12em; }
+</style>
+</head>
+<body>
+<div class="lab-head">
+  <h1>Design lab — pick a direction</h1>
+  <p>Same screen, same content, four visual languages. Not colour swaps: different type, spacing, borders and hierarchy. Tell me the letter and I'll re-theme the whole app to it — including states I already built (locked, resolved, tug-of-war, review).</p>
+</div>
+
+<div class="stack">
+
+  <!-- A -->
+  <section>
+    <div class="spec"><span class="tag">A</span><h2>Paper</h2><p>Light, serif, ruled. Takes the "solve on paper" premise literally — looks like a maths book, not a dashboard.</p></div>
+    <div class="frame">
+      <div data-theme="paper">
+        <div class="topline">
+          <div><div class="who">you</div><div class="score">1 340</div></div>
+          <div class="vs">v.</div>
+          <div style="text-align:right"><div class="who">opponent</div><div class="score">1 121</div></div>
+        </div>
+        <div class="meter"><i></i></div>
+        <div class="lede">round 4 of 8 · double angle</div>
+        <p class="prompt">Given <span class="math">\sin\theta = \frac{5}{13}</span> with <span class="math">\theta</span> in Quadrant I, find the exact value of <span class="math">\sin 2\theta + \cos 2\theta</span>.</p>
+        <div class="rows">
+          <div class="row"><span class="key">A</span><span class="math">\tfrac{169}{239}</span></div>
+          <div class="row sel"><span class="key">B</span><span class="math">\tfrac{239}{169}</span></div>
+          <div class="row"><span class="key">C</span><span class="math">-\tfrac{239}{169}</span></div>
+          <div class="row"><span class="key">D</span><span class="math">\tfrac{478}{169}</span></div>
+        </div>
+        <div class="footnote"><b>locked</b> waiting for opponent · 00:41 left</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section>
+    <div class="spec"><span class="tag">B</span><h2>Terminal</h2><p>Dense monospace, one accent, no radius. Feels like a tool you operate, not a site you browse.</p></div>
+    <div class="frame">
+      <div data-theme="terminal">
+        <div class="topline">
+          <div><div class="who">you</div><div class="score">1340</div></div>
+          <div class="vs">::</div>
+          <div style="text-align:right"><div class="who">opponent</div><div class="score">1121</div></div>
+        </div>
+        <div class="meter"><i></i></div>
+        <div class="lede">round 04/08 &nbsp; double-angle-identities</div>
+        <p class="prompt">given sin θ = 5/13 in QI, find sin 2θ + cos 2θ</p>
+        <div class="rows">
+          <div class="row"><span class="key">[A]</span><span class="math">\tfrac{169}{239}</span></div>
+          <div class="row sel"><span class="key">[B]</span><span class="math">\tfrac{239}{169}</span></div>
+          <div class="row"><span class="key">[C]</span><span class="math">-\tfrac{239}{169}</span></div>
+          <div class="row"><span class="key">[D]</span><span class="math">\tfrac{478}{169}</span></div>
+        </div>
+        <div class="footnote"><b>LOCKED</b> waiting for opponent · t-41s</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section>
+    <div class="spec"><span class="tag">C</span><h2>Ink</h2><p>True black, hairlines, oversized numerals. Quiet and expensive — closest to Linear/Vercel.</p></div>
+    <div class="frame">
+      <div data-theme="ink">
+        <div class="topline">
+          <div><div class="who">you</div><div class="score">1340</div></div>
+          <div class="vs">—</div>
+          <div style="text-align:right"><div class="who">opponent</div><div class="score">1121</div></div>
+        </div>
+        <div class="meter"><i></i></div>
+        <div class="lede">Round 4 of 8 · double angle</div>
+        <p class="prompt">Given <span class="math">\sin\theta = \frac{5}{13}</span> with <span class="math">\theta</span> in Quadrant I, find <span class="math">\sin 2\theta + \cos 2\theta</span>.</p>
+        <div class="rows">
+          <div class="row"><span class="key">A</span><span class="math">\tfrac{169}{239}</span></div>
+          <div class="row sel"><span class="key">B</span><span class="math">\tfrac{239}{169}</span></div>
+          <div class="row"><span class="key">C</span><span class="math">-\tfrac{239}{169}</span></div>
+          <div class="row"><span class="key">D</span><span class="math">\tfrac{478}{169}</span></div>
+        </div>
+        <div class="footnote"><b>LOCKED</b> waiting for opponent · 41s left</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D -->
+  <section>
+    <div class="spec"><span class="tag">D</span><h2>Chalk</h2><p>Warm dark green, ruled rows, amber accent. Reads as a blackboard rather than a game HUD.</p></div>
+    <div class="frame">
+      <div data-theme="chalk">
+        <div class="topline">
+          <div><div class="who">you</div><div class="score">1340</div></div>
+          <div class="vs">vs</div>
+          <div style="text-align:right"><div class="who">opponent</div><div class="score">1121</div></div>
+        </div>
+        <div class="meter"><i></i></div>
+        <div class="lede">round 4 of 8 · double angle</div>
+        <p class="prompt">Given <span class="math">\sin\theta = \frac{5}{13}</span> with <span class="math">\theta</span> in Quadrant I, find the exact value of <span class="math">\sin 2\theta + \cos 2\theta</span>.</p>
+        <div class="rows">
+          <div class="row"><span class="key">A</span><span class="math">\tfrac{169}{239}</span></div>
+          <div class="row sel"><span class="key">B</span><span class="math">\tfrac{239}{169}</span></div>
+          <div class="row"><span class="key">C</span><span class="math">-\tfrac{239}{169}</span></div>
+          <div class="row"><span class="key">D</span><span class="math">\tfrac{478}{169}</span></div>
+        </div>
+        <div class="footnote"><b>LOCKED</b> waiting for opponent · 00:41</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script>
+  for (const el of document.querySelectorAll('.math')) {
+    try { katex.render(el.textContent, el, { throwOnError: false }); }
+    catch { el.textContent = el.textContent; }
+  }
+</script>
+</body>
+</html>
